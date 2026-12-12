@@ -1,2 +1,3 @@
 # gesomp-site-
-GESOMP landing page (gesomp.com)
+GESOMP
+Global Education and School Operations Management Platform.
