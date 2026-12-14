@@ -86,3 +86,8 @@ details.q p{margin:0 0 15px;color:var(--mu)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--pr) 60%,transparent);outline-offset:2px}
 .top .btn{white-space:nowrap}.soc2{gap:5px}.soc2 a{width:36px;height:36px}.soc2 svg{width:17px;height:17px}
+
+.bar{gap:10px}.bar .btn{flex:1;max-width:210px}
+.pop{position:fixed;top:68px;inset-inline-end:10px;z-index:60;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:10px 14px;width:min(340px,calc(100vw - 20px))}
+.pop[hidden]{display:none}.pop .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:14px;font-weight:600;flex-wrap:wrap}
+.soc2.ctr{justify-content:center;margin-bottom:10px}.dset{border-top:1px solid var(--bd)}
