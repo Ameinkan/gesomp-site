@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Sign in to GESOMP - Global Education &amp; School Operations Management Platform.">
+  <title>Sign in - GESOMP</title>
+  <link rel="icon" href="/icon-favicon.png">
+  <script>try{var _t=localStorage.getItem("gesomp_theme");if(!_t)_t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0A192F;
+      --navy-darker: #061021;
+      --blue: #1E40AF;
+      --blue-bright: #1D4ED8;
+      --blue-light: #3B82F6;
+      --orange: #F97316;
+      --emerald: #10B981;
+
+      /* Light Theme Variables */
+      --bg-page: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-input: #FFFFFF;
+      --border-color: #E2E8F0;
+      --border-input: #CBD5E1;
+      --text-primary: #0A192F;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-placeholder: #94A3B8;
+      --shadow-card: 0 25px 50px -12px rgba(10, 25, 47, 0.16);
+
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --red-text: #B91C1C;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --green-text: #047857;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #060D1A;
+      --bg-card: #0F172A;
+      --bg-subtle: #1E293B;
+      --bg-input: #1E293B;
+      --border-color: #334155;
+      --border-input: #475569;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-placeholder: #64748B;
+      --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+
+      --red-bg: rgba(185, 28, 28, 0.18);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --red-text: #FCA5A5;
+      --green-bg: rgba(4, 120, 87, 0.18);
+      --green-border: rgba(52, 211, 153, 0.35);
+      --green-text: #6EE7B7;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Arabic Typography & Full RTL Flow */
+    html[lang="ar"] body {
+      font-family: "Segoe UI", Tahoma, "Arabic Typesetting", "Geeza Pro", Arial, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1120px;
+      background-color: var(--bg-card);
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 960px) {
+      .card {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    /* Left Column (Form Side) */
+    .left-col {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .left-col {
+        padding: 2.5rem 3rem;
+      }
+    }
+
+    /* Top Controls Bar (Language + Dark/Light Switch) */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.8rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--blue-light);
+      color: var(--text-primary);
+    }
+
+    .theme-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.8rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .lang-select:hover {
+      border-color: var(--blue-light);
+    }
+
+    .lang-select:focus {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Prominent Centered Brand Header */
+    .brand-hero {
+      text-align: center;
+      padding: 1.15rem 1rem;
+      margin-bottom: 1.65rem;
+      border-radius: 1rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .brand-logo-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+      direction: ltr; /* Keep brand mark LTR even in RTL mode */
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.85rem;
+      background-color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(10, 25, 47, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-wordmark {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-wordmark span {
+      color: var(--blue-light);
+    }
+
+    .brand-full-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.015em;
+      line-height: 1.4;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* Greeting Header */
+    .heading-wrap {
+      margin-bottom: 1.35rem;
+    }
+
+    .heading-wrap h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .heading-wrap p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      line-height: 1.5;
+    }
+
+    .alert-box {
+      display: none;
+      margin-bottom: 1.2rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .alert-box.error {
+      display: block;
+      background-color: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .alert-box.success {
+      display: block;
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    html[lang="ar"] label.field-label {
+      font-size: 0.82rem;
+      letter-spacing: 0;
+    }
+
+    .label-row label.field-label {
+      margin-bottom: 0;
+    }
+
+    .forgot-link {
+      font-size: 0.78rem;
+      color: var(--blue-light);
+      font-weight: 600;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-input);
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.25s ease;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .password-input {
+      padding-inline-end: 4.5rem !important;
+    }
+
+    .toggle-pwd {
+      position: absolute;
+      top: 50%;
+      inset-inline-end: 0.75rem;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+    }
+
+    .toggle-pwd:hover {
+      color: var(--text-primary);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-label input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--blue-light);
+      cursor: pointer;
+    }
+
+    /* Security Verification Box */
+    .security-box {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .human-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .human-check-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+
+    .human-check-left input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .human-check-left span {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .human-shield-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    html[dir="rtl"] .human-shield-badge {
+      align-items: flex-start;
+    }
+
+    .human-shield-badge strong {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .honeypot-hidden {
+      position: absolute;
+      inset-inline-start: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.92rem 1.25rem;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.28);
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background-color: var(--blue-bright);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Footer with Official Emails */
+    .footer-bar {
+      margin-top: 1.65rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item a {
+      color: var(--blue-light);
+      font-weight: 600;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Right Column (Brand Showcase) */
+    .right-col {
+      display: none;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-darker) 100%);
+      color: #FFFFFF;
+      padding: 2.75rem;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .right-col {
+        display: flex;
+      }
+    }
+
+    .glow-top {
+      position: absolute;
+      top: -80px;
+      inset-inline-end: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(29, 78, 216, 0.24);
+      filter: blur(45px);
+      pointer-events: none;
+    }
+
+    .glow-bottom {
+      position: absolute;
+      bottom: -80px;
+      inset-inline-start: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(249, 115, 22, 0.2);
+      filter: blur(45px);
+      pointer-events: none;
+    }
+
+    .right-header {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 0.32rem 0.8rem;
+      border-radius: 9999px;
+      background-color: rgba(249, 115, 22, 0.18);
+      color: var(--orange);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .right-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      color: #FFFFFF;
+    }
+
+    .right-header p {
+      color: #CBD5E1;
+      font-size: 0.825rem;
+      line-height: 1.65;
+    }
+
+    .portal-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 1.5rem 0;
+    }
+
+    .portal-item {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.orange { background-color: var(--orange); }
+    .dot.blue { background-color: #60A5FA; }
+    .dot.green { background-color: #34D399; }
+    .dot.purple { background-color: #C084FC; }
+
+    .portal-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .portal-desc {
+      font-size: 0.7rem;
+      color: #94A3B8;
+      margin-top: 0.12rem;
+    }
+
+    .right-footer {
+      position: relative;
+      z-index: 1;
+      font-size: 0.72rem;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      color: #34D399;
+      font-size: 0.85rem;
+    }
+
+    /* Forgot Password Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(6, 16, 33, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-card);
+      width: 100%;
+      max-width: 430px;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+    }
+
+    .close-modal:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-light);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      flex: 2;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: none;
+      background-color: var(--blue);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--blue-bright);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  
+    /* ===== additions (same design language) ===== */
+    a.brand-hero{display:block;text-decoration:none;color:inherit}
+    .view[hidden]{display:none}
+    .switch-row{margin-top:1.1rem;text-align:center;font-size:0.8125rem;color:var(--text-muted)}
+    .switch-row button{background:none;border:none;color:var(--blue-light);font-weight:700;font-size:inherit;cursor:pointer;padding:0 0.25rem}
+    .switch-row button:hover{text-decoration:underline}
+    .sub-hint{font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;line-height:1.5}
+    .av{width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:center;font-size:1.8rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#1E40AF,#F97316)}
+    .center{text-align:center}
+    .ws-list{display:flex;flex-direction:column;gap:0.65rem;margin-bottom:0.5rem}
+    .ws-btn{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;width:100%;text-align:start;padding:0.9rem 1rem;border-radius:0.75rem;border:1px solid var(--border-input);background:var(--bg-subtle);color:var(--text-primary);cursor:pointer;font-size:0.9rem;font-weight:700}
+    .ws-btn:hover{border-color:var(--blue-light)}
+    .ws-btn small{display:block;font-weight:500;font-size:0.75rem;color:var(--text-muted);margin-top:0.15rem}
+    .ws-btn em{font-style:normal;font-size:0.68rem;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:0.04em}
+    .code-input{text-transform:uppercase;letter-spacing:0.12em;font-weight:700}
+    .legal{display:flex;gap:1rem;flex-wrap:wrap}
+    .legal a{color:var(--text-muted);text-decoration:none}.legal a:hover{text-decoration:underline}
+    input[type="text"],input[type="email"],input[type="password"]{font-family:inherit}
+
+    .human-fallback[hidden],.view[hidden],#upMore[hidden],[data-for][hidden]{display:none!important}
+    .ts-box{min-height:0;display:flex;justify-content:center}
+    .lang-select.wide{width:100%;height:3rem;padding:0 0.75rem;font-size:0.95rem;font-weight:500}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}.two-col:has(> [hidden]:last-child){grid-template-columns:1fr}
+    @media(max-width:420px){.two-col{grid-template-columns:1fr}}
+    .opt{font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-muted);font-size:0.72rem}
+    .check-row{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.8rem;color:var(--text-secondary,var(--text-muted));margin:0.75rem 0;line-height:1.5;cursor:pointer}
+    .check-row input{margin-top:0.2rem;width:1rem;height:1rem;flex:none}
+    .check-row a{color:var(--blue-light);font-weight:600}
+    .av.pend{background:linear-gradient(135deg,#F59E0B,#F97316);font-size:2rem}
+
+    input[type="tel"]{width:100%;padding:0.85rem 1rem;border-radius:0.75rem;border:1px solid var(--border-input);color:var(--text-primary);background-color:var(--bg-input);font-size:0.875rem;outline:none;font-family:inherit}
+    input[type="tel"]::placeholder{color:var(--text-placeholder)}
+    input[type="tel"]:focus{border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(59,130,246,0.2)}
+    select.lang-select.wide{background-color:var(--bg-input);border:1px solid var(--border-input);border-radius:0.75rem;color:var(--text-primary)}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="left-col">
+      <div>
+        <div class="controls-bar">
+          <button type="button" id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode"><span id="themeIcon"></span><span id="themeLabel">Dark</span></button>
+          <select id="langSwitcher" class="lang-select" onchange="switchLanguage(this.value)" aria-label="Select Language">
+            <option value="en">English</option><option value="so">Soomaali</option><option value="ar">العربية</option>
+          </select>
+        </div>
+
+        <a class="brand-hero" href="/" aria-label="GESOMP">
+          <div class="brand-logo-row">
+            <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M26.5 11.5C24.4 9.1 21.4 7.6 18 7.6C11.7 7.6 6.6 12.7 6.6 19C6.6 25.3 11.7 30.4 18 30.4C22.4 30.4 26.2 27.9 28.1 24.3" stroke="#3B82F6" stroke-width="5.2" stroke-linecap="round"/><path d="M18.5 19H28.8V24.5C28.8 26.8 27.4 28.9 25.3 29.8" stroke="#F97316" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="brand-wordmark"><span>G</span>ESOMP</span>
+          </div>
+          <div class="brand-full-title">Global Education &amp; School Operations Management Platform</div>
+        </a>
+
+        <div id="alertBox" class="alert-box" role="alert"></div>
+
+        <!-- SIGN IN -->
+        <section class="view" id="vIn">
+          <div class="heading-wrap"><h1 data-t="title"></h1><p data-t="subtitle"></p></div>
+          <form id="loginForm" novalidate>
+            <div class="honeypot-hidden" aria-hidden="true"><label for="company_fax">Leave empty</label><input type="text" id="company_fax" tabindex="-1" autocomplete="off"></div>
+            <div class="form-group"><label for="identifier" class="field-label" data-t="emailLabel"></label>
+              <div class="input-wrap"><input type="text" id="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" data-ph="emailPlaceholder" dir="ltr"></div></div>
+            <div class="form-group"><div class="label-row"><label for="password" class="field-label" data-t="passwordLabel"></label><button type="button" id="forgotLink" class="forgot-link" data-t="forgot"></button></div>
+              <div class="input-wrap"><input type="password" id="password" class="password-input" autocomplete="current-password" placeholder="••••••••••••" dir="ltr"><button type="button" class="toggle-pwd" data-eye="password" data-t="show"></button></div></div>
+            <div class="remember-row"><label class="remember-label"><input type="checkbox" id="rememberMe"><span data-t="remember"></span></label></div>
+            <div class="security-box"><div class="ts-box" id="tsIn"></div><div class="human-fallback" id="fbIn" hidden><label class="human-check-left"><input type="checkbox" id="humanIn"><span data-t="human"></span></label><div class="human-shield-badge"><strong>GESOMP Shield</strong><span data-t="shieldSub"></span></div></div></div>
+            <button type="submit" id="submitBtn" class="submit-btn" data-t="submit"></button>
+          </form>
+          <div class="switch-row"><span data-t="noAcc"></span> <button type="button" id="toUp" data-t="createLink"></button></div>
+        </section>
+
+        <!-- SIGN UP -->
+        <section class="view" id="vUp" hidden>
+          <div class="heading-wrap"><h1 data-t="signupTitle"></h1><p data-t="signupSub"></p></div>
+          <form id="upForm" novalidate>
+            <div class="honeypot-hidden" aria-hidden="true"><label for="company_fax2">Leave empty</label><input type="text" id="company_fax2" tabindex="-1" autocomplete="off"></div>
+            <div class="form-group"><label for="upType" class="field-label" data-t="typeLabel"></label>
+              <select id="upType" class="lang-select wide"><option value="" data-t="typePh"></option>
+                <option value="teacher" data-t="t_teacher"></option><option value="accountant" data-t="t_accountant"></option><option value="student" data-t="t_student"></option><option value="parent" data-t="t_parent"></option>
+                <option value="school_owner" data-t="t_school_owner"></option><option value="school_admin" data-t="t_school_admin"></option><option value="group" data-t="t_group"></option></select></div>
+            <div id="upMore" hidden>
+              <div class="form-group" data-for="invite"><label for="upCode" class="field-label" data-t="codeLabel"></label><input type="text" id="upCode" class="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" data-ph="codePh" dir="ltr"><div class="sub-hint" data-t="codeHint"></div></div>
+              <div class="form-group" data-for="school_owner school_admin"><label for="upSchool" class="field-label" id="lblSchool"></label><input type="text" id="upSchool" maxlength="160"></div>
+              <div class="form-group" data-for="group"><label for="upOrg" class="field-label" data-t="orgNameLabel"></label><input type="text" id="upOrg" maxlength="160"></div>
+              <div class="form-group" data-for="group"><label for="upOrgType" class="field-label" data-t="orgTypeLabel"></label>
+                <select id="upOrgType" class="lang-select wide"><option value="company" data-t="ot_company"></option><option value="ngo" data-t="ot_ngo"></option><option value="foundation" data-t="ot_foundation"></option><option value="school_network" data-t="ot_school_network"></option><option value="government" data-t="ot_government"></option><option value="other" data-t="ot_other"></option></select></div>
+              <div class="form-group"><label for="upName" class="field-label" data-t="nameLabel"></label><input type="text" id="upName" autocomplete="name" maxlength="120" data-ph="namePh"></div>
+              <div class="form-group"><label for="upEmail" class="field-label" data-t="emailOnly"></label><input type="email" id="upEmail" autocomplete="email" autocapitalize="none" data-ph="emailPh" dir="ltr"></div>
+              <div class="two-col"><div class="form-group"><label for="upCountry" class="field-label"><span data-t="countryLabel"></span><span id="reqStar"></span></label><input type="text" id="upCountry" autocomplete="country-name" maxlength="80"></div>
+                <div class="form-group" data-for="school_owner"><label for="upCity" class="field-label" data-t="cityLabel"></label><input type="text" id="upCity" autocomplete="address-level2" maxlength="80"></div></div>
+              <div class="form-group"><label for="upPhone" class="field-label"><span data-t="phoneLabel"></span> <span class="opt" data-t="optional"></span></label><input type="tel" id="upPhone" autocomplete="tel" maxlength="40" dir="ltr" placeholder="+252 ..."></div>
+              <div class="form-group"><label for="upPw" class="field-label" data-t="passwordLabel"></label>
+                <div class="input-wrap"><input type="password" id="upPw" class="password-input" autocomplete="new-password" placeholder="••••••••••••" dir="ltr"><button type="button" class="toggle-pwd" data-eye="upPw" data-t="show"></button></div>
+                <div class="sub-hint" data-t="pwHint"></div></div>
+              <div class="form-group"><label for="upPw2" class="field-label" data-t="pw2Label"></label>
+                <div class="input-wrap"><input type="password" id="upPw2" class="password-input" autocomplete="new-password" placeholder="••••••••••••" dir="ltr"><button type="button" class="toggle-pwd" data-eye="upPw2" data-t="show"></button></div></div>
+              <label class="check-row" data-for="student"><input type="checkbox" id="upMinor"><span data-t="minorConsent"></span></label>
+              <label class="check-row"><input type="checkbox" id="upConsent"><span><span data-t="consentA"></span> <a href="/privacy" target="_blank" rel="noopener" data-t="privacy"></a> &amp; <a href="/terms" target="_blank" rel="noopener" data-t="terms"></a></span></label>
+              <div class="security-box"><div class="ts-box" id="tsUp"></div><div class="human-fallback" id="fbUp" hidden><label class="human-check-left"><input type="checkbox" id="humanUp"><span data-t="human"></span></label><div class="human-shield-badge"><strong>GESOMP Shield</strong><span data-t="shieldSub"></span></div></div></div>
+              <button type="submit" id="upBtn" class="submit-btn" data-t="signupBtn"></button>
+            </div>
+          </form>
+          <div class="switch-row"><span data-t="haveAcc"></span> <button type="button" id="toIn" data-t="signinLink"></button></div>
+        </section>
+
+        <!-- INVITATION CODE (signed in, no portal yet) -->
+        <section class="view" id="vCode" hidden>
+          <div class="heading-wrap"><h1 data-t="codeTitle"></h1><p data-t="codeSub"></p></div>
+          <form id="codeForm" novalidate>
+            <div class="form-group"><label for="codeIn" class="field-label" data-t="codeLabel"></label><input type="text" id="codeIn" class="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" data-ph="codePh" dir="ltr"></div>
+            <button type="submit" id="codeBtn" class="submit-btn" data-t="codeBtn"></button>
+          </form>
+          <div class="switch-row"><button type="button" id="codeOut" data-t="codeOut"></button></div>
+        </section>
+
+        <!-- REQUEST PENDING -->
+        <section class="view center" id="vPend" hidden>
+          <div class="av pend" aria-hidden="true">&#8987;</div>
+          <div class="heading-wrap"><h1 data-t="pendTitle"></h1><p data-t="pendSub"></p></div>
+          <button type="button" id="pendAgain" class="submit-btn" data-t="pendAgain"></button>
+          <div class="switch-row"><button type="button" id="pendOut" data-t="codeOut"></button></div>
+        </section>
+
+        <!-- CONTINUE AS -->
+        <section class="view center" id="vCont" hidden>
+          <div class="av" id="contAv"></div>
+          <div class="heading-wrap"><h1 id="contT"></h1><p data-t="contSub"></p></div>
+          <button type="button" id="contGo" class="submit-btn" data-t="contGo"></button>
+          <div class="switch-row"><button type="button" id="contOther" data-t="contOther"></button></div>
+        </section>
+
+        <!-- PORTAL CHOOSER -->
+        <section class="view" id="vWs" hidden>
+          <div class="heading-wrap"><h1 data-t="wsTitle"></h1><p data-t="wsSub"></p></div>
+          <div id="wsList" class="ws-list"></div>
+          <div class="switch-row"><button type="button" id="wsOut" data-t="wsOut"></button></div>
+        </section>
+      </div>
+
+      <footer class="footer-bar">
+        <div class="footer-contacts">
+          <span class="contact-item"><span data-t="infoLabel"></span> <a href="mailto:info@gesomp.com">info@gesomp.com</a></span>
+          <span class="contact-item"><span data-t="supportLabel"></span> <a href="mailto:support@gesomp.com">support@gesomp.com</a></span>
+        </div>
+        <div class="legal"><a href="/" data-t="home"></a><a href="/privacy" data-t="privacy"></a><a href="/terms" data-t="terms"></a></div>
+      </footer>
+    </section>
+
+    <aside class="right-col">
+      <div class="glow-top"></div><div class="glow-bottom"></div>
+      <div class="right-header"><span class="pill-badge" data-t="rightBadge"></span><h2 data-t="rightHeading"></h2><p data-t="rightSubheading"></p></div>
+      <div class="portal-list">
+        <div class="portal-item"><span class="dot orange"></span><div><div class="portal-title" data-t="p1Title"></div><div class="portal-desc" data-t="p1Desc"></div></div></div>
+        <div class="portal-item"><span class="dot blue"></span><div><div class="portal-title" data-t="p2Title"></div><div class="portal-desc" data-t="p2Desc"></div></div></div>
+        <div class="portal-item"><span class="dot green"></span><div><div class="portal-title" data-t="p3Title"></div><div class="portal-desc" data-t="p3Desc"></div></div></div>
+        <div class="portal-item"><span class="dot purple"></span><div><div class="portal-title" data-t="p4Title"></div><div class="portal-desc" data-t="p4Desc"></div></div></div>
+      </div>
+      <div class="right-footer"><span class="status-dot">●</span><span data-t="rightFooter"></span></div>
+    </aside>
+  </main>
+
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"><h3 data-t="resetTitle"></h3><button type="button" class="close-modal" id="resetX" aria-label="Close">&times;</button></div>
+      <p class="modal-desc" data-t="resetDesc"></p>
+      <div id="resetAlert" class="alert-box" role="alert"></div>
+      <form id="resetForm" novalidate>
+        <div class="form-group"><label for="resetEmail" class="field-label" data-t="resetEmailLabel"></label><input type="email" id="resetEmail" autocapitalize="none" data-ph="resetPlaceholder" dir="ltr"></div>
+        <div class="modal-actions"><button type="button" id="cancelResetBtn" class="btn-secondary" data-t="cancelBtn"></button><button type="submit" id="sendResetBtn" class="btn-primary" data-t="sendResetBtn"></button></div>
+      </form>
+    </div>
+  </div>
+
+<script>
+var translations = {
+      en: {
+        dir: "ltr",
+        darkMode: "Dark",
+        lightMode: "Light",
+        title: "Welcome Back",
+        subtitle: "Sign in to access your portal and manage school operations.",
+        emailLabel: "Email or User ID",
+        emailPlaceholder: "e.g. admin@gesomp.com or ID-1024",
+        passwordLabel: "Password",
+        forgot: "Forgot password?",
+        remember: "Keep me signed in",
+        human: "I am a human",
+        shieldSub: "Anti-Bot Guard",
+        submit: "Sign In to Portal",
+        infoLabel: "General Inquiries:",
+        supportLabel: "Technical Support:",
+        show: "Show",
+        hide: "Hide",
+        rightBadge: "GESOMP Global Platform",
+        rightHeading: "Global Education & School Operations Management Platform",
+        rightSubheading: "One unified system connecting school owners, administrators, teachers, accountants, students, and parents across any curriculum.",
+        p1Title: "24-Hour Support & Assistants",
+        p1Desc: "Helpers available around the clock to guide you",
+        p2Title: "School Owner & Principal",
+        p2Desc: "Executive analytics, library & transport",
+        p3Title: "Teachers & Finance",
+        p3Desc: "Attendance, exams, report cards & fees",
+        p4Title: "Students & Parents",
+        p4Desc: "Real-time grades, schedules & billing",
+        rightFooter: "Protected by Bot-Shield & Role-Based Access Control",
+        resetTitle: "Reset Your Password",
+        resetDesc: "Enter the email address associated with your GESOMP account. We will automatically send you a secure one-time link to create a new password.",
+        resetEmailLabel: "Registered Email Address",
+        resetPlaceholder: "e.g. name@school.com",
+        cancelBtn: "Cancel",
+        sendResetBtn: "Send Reset Link",
+        resetSentMsg: "If an account matches this email, a secure password reset link has been sent automatically from noreply@gesomp.com. Please check your inbox and spam folder.",
+        humanError: "Please confirm 'I am a human' before signing in.",
+        botError: "Security Alert: Automated bot activity blocked.",
+        previewMsg: "Verified! Ready to authenticate once Supabase URL & Key are connected."
+      },
+      so: {
+        dir: "ltr",
+        darkMode: "Madow",
+        lightMode: "Cadaan",
+        title: "Ku Soo Dhawaaw",
+        subtitle: "Geli xogtaada si aad u furto qaybtaada maamulka waxbarashada.",
+        emailLabel: "Iimaylka ama Lambarka Aqoonsiga (ID)",
+        emailPlaceholder: "tusaale: admin@gesomp.com ama ID-1024",
+        passwordLabel: "Furaha Sirta ah (Password)",
+        forgot: "Ma ilowday furaha?",
+        remember: "I xasuusnow",
+        human: "Waxaan ahay qof dhab ah",
+        shieldSub: "Ilaaliyaha Robot-yada",
+        submit: "Gal Nidaamka",
+        infoLabel: "Weydiimaha Guud:",
+        supportLabel: "Caawinta Farsamada:",
+        show: "Muuji",
+        hide: "Qari",
+        rightBadge: "Nidaamka Caalamiga ah ee GESOMP",
+        rightHeading: "Global Education & School Operations Management Platform",
+        rightSubheading: "Hal nidaam oo mideysan oo isku xira milkiilayaasha dugsiyada, maamulka, macallimiinta, xisaabiyayaasha, ardayda, iyo waalidiinta.",
+        p1Title: "Caawiyayaal 24 Saac",
+        p1Desc: "Caawiyayaal 24 saacadood diyaar ah oo kuu hagaya",
+        p2Title: "School Owner & Principal",
+        p2Desc: "Warbixinnada sare, maktabadda & gaadiidka",
+        p3Title: "Macallimiinta & Maaliyadda",
+        p3Desc: "Imaanshaha, imtixaanaadka, shahaadooyinka & lacagaha",
+        p4Title: "Ardayda & Waalidiinta",
+        p4Desc: "Natiijooyinka tooska ah, jadwalka & biilasha",
+        rightFooter: "Waxaa ilaaliya Bot-Shield & Xeerarka Awoodda (RBAC)",
+        resetTitle: "Dib u Deji Furaha Sirta ah",
+        resetDesc: "Geli ciwaanka Email-ka ee ku diiwaangashan akoonkaaga GESOMP. Nidaamku wuxuu si toos ah kuugu soo diri doonaa link ammaan ah oo aad furaha ku beddesho.",
+        resetEmailLabel: "Ciwaanka Email-ka ee Diiwaangashan",
+        resetPlaceholder: "tusaale: magac@dugsiga.com",
+        cancelBtn: "Ka Noqo",
+        sendResetBtn: "Dir Link-ga Beddelidda",
+        resetSentMsg: "Haddii Email-kan uu ku diiwaangashan yahay nidaamka, waxaan si toos ah kuugu soo dirnay link-ga aad ku beddelayso furaha sirta ah. Fadlan hubi Inbox-kaaga.",
+        humanError: "Fadlan xaqiiji 'Waxaan ahay qof dhab ah' ka hor intaadan gelin.",
+        botError: "Digniin Amni: Dhaqdhaqaaq robot ah ayaa la joojiyay.",
+        previewMsg: "Waa la xaqiijiyay! Nidaamku wuxuu diyaar u yahay inuu ku xirmo Supabase."
+      },
+      ar: {
+        dir: "rtl",
+        darkMode: "داكن",
+        lightMode: "فاتح",
+        title: "مرحباً بعودتك",
+        subtitle: "سجل الدخول للوصول إلى بوابتك وإدارة العمليات المدرسية.",
+        emailLabel: "البريد الإلكتروني أو رقم المستخدم",
+        emailPlaceholder: "مثال: admin@gesomp.com أو ID-1024",
+        passwordLabel: "كلمة المرور",
+        forgot: "نسيت كلمة المرور؟",
+        remember: "تذكرني",
+        human: "أنا إنسان",
+        shieldSub: "حماية ضد الروبوتات",
+        submit: "تسجيل الدخول إلى البوابة",
+        infoLabel: "الاستفسارات العامة:",
+        supportLabel: "الدعم الفني:",
+        show: "إظهار",
+        hide: "إخفاء",
+        rightBadge: "منصة GESOMP العالمية",
+        rightHeading: "المنصة العالمية لإدارة التعليم والعمليات المدرسية",
+        rightSubheading: "نظام موحد يربط ملاك المدارس والمديرين والمعلمين والمحاسبين والطلاب وأولياء الأمور في وقت واحد ولأي منهج دراسي.",
+        p1Title: "دعم ومساعدون على مدار الساعة",
+        p1Desc: "مساعدون متاحون 24 ساعة لإرشادك",
+        p2Title: "مالك المدرسة والمدير (Owner & Principal)",
+        p2Desc: "التقارير التنفيذية، المكتبة، والنقل المدرسي",
+        p3Title: "المعلمون والمالية (Teachers & Finance)",
+        p3Desc: "الحضور، الاختبارات، الشهادات، والرسوم",
+        p4Title: "الطلاب وأولياء الأمور (Students & Parents)",
+        p4Desc: "الدرجات الفورية، الجداول، والفواتير",
+        rightFooter: "محمي بنظام مكافحة الروبوتات والتحكم في الصلاحيات",
+        resetTitle: "إعادة تعيين كلمة المرور",
+        resetDesc: "أدخل عنوان البريد الإلكتروني المرتبط بحسابك في GESOMP. سنرسل لك تلقائياً رابطاً آمناً لإنشاء كلمة مرور جديدة.",
+        resetEmailLabel: "البريد الإلكتروني المسجل",
+        resetPlaceholder: "مثال: name@school.com",
+        cancelBtn: "إلغاء",
+        sendResetBtn: "إرسال رابط التعيين",
+        resetSentMsg: "إذا كان هذا البريد الإلكتروني مسجلاً لدينا، فقد تم إرسال رابط إعادة تعيين كلمة المرور تلقائياً. يرجى التحقق من بريدك الوارد.",
+        humanError: "يرجى تحديد خيار 'أنا إنسان' قبل تسجيل الدخول.",
+        botError: "تنبيه أمني: تم حظر نشاط آلي غير مصرح به.",
+        previewMsg: "تم التحقق بنجاح! جاهز للربط مع قاعدة بيانات Supabase."
+      }
+    };
+
+    
+const EXTRA={
+en:{codeHint:"Required. Ask your school, company or administrator for it.",codeNeed:"Please enter your invitation code.",signupTitle:"Create Your Account",signupSub:"Choose your account type and fill in your details to join GESOMP.",nameLabel:"Full Name",namePh:"e.g. Amina Ali",emailOnly:"Email Address",emailPh:"e.g. name@school.com",pw2Label:"Confirm Password",pwHint:"Minimum 8 characters with letters & numbers",signupBtn:"Create Account",noAcc:"New to GESOMP?",createLink:"Create account",haveAcc:"Already have an account?",signinLink:"Sign in",nameErr:"Please enter your full name.",emailErr:"Please enter a valid email address.",pwErr:"Password must be at least 8 characters with letters and numbers.",mismatch:"Passwords do not match.",signupOk:"Account created. Check your email and tap the confirmation link, then sign in.",signupExists:"If this email can be registered, a confirmation link has been sent. Check your inbox and spam folder.",need:"Please enter your email or User ID and password.",bad:"Wrong email or password. Please try again.",net:"Connection problem. Check your internet and try again.",locked:"Too many wrong tries. Try again in {m} minutes.",opening:"Signed in. Opening your portal...",noPortal:"Signed in, but this account has no portal yet.",codeTitle:"Enter Your Invitation Code",codeSub:"Your school, company or administrator gave you a code. Enter it to open your portal.",codeLabel:"Invitation Code",codePh:"XXXX-XXXX-XXXX",codeBtn:"Join",codeBad:"This code is not valid or has expired. Please check it and try again.",codeLocked:"Too many wrong codes. Try again in 15 minutes.",codeOut:"Sign out",contTitle:"Continue as {n}",contSub:"You are already signed in on this device.",contGo:"Continue",contOther:"Not you? Use another account",wsTitle:"Choose Your Portal",wsSub:"Your account has more than one portal. Tap the one you want to open.",last:"Last used",wsOut:"Use a different account",resetSent:"If an account matches this email, a secure reset link has been sent from noreply@gesomp.com. Check your inbox and spam folder.",privacy:"Privacy",terms:"Terms",home:"Home",needMail:"Please enter a valid email address.",sending:"Sending...",going:"Signing in...",creating:"Creating...",joining:"Joining..."},
+so:{codeHint:"Waa loo baahan yahay. Weydii dugsigaaga, shirkaddaada ama maamulahaaga.",codeNeed:"Fadlan geli koodhka casuumaadda.",signupTitle:"Samee Akoonkaaga",signupSub:"Dooro nooca akoonkaaga oo buuxi xogtaada si aad ugu biirto GESOMP.",nameLabel:"Magaca Oo Dhan",namePh:"tusaale: Amina Cali",emailOnly:"Ciwaanka Email-ka",emailPh:"tusaale: magac@dugsiga.com",pw2Label:"Xaqiiji Furaha Sirta ah",pwHint:"Ugu yaraan 8 xaraf oo isugu jira xarfaha iyo lambarada",signupBtn:"Samee Akoon",noAcc:"GESOMP ma cusub tahay?",createLink:"Samee akoon",haveAcc:"Akoon ma leedahay?",signinLink:"Gal",nameErr:"Fadlan geli magacaaga oo dhan.",emailErr:"Fadlan geli email sax ah.",pwErr:"Furuhu waa inuu ahaadaa ugu yaraan 8 xaraf oo xarfo iyo lambarro leh.",mismatch:"Labada fure isma laha.",signupOk:"Akoonka waa la sameeyay. Eeg email-kaaga, taabo link-ga xaqiijinta, kadibna gal.",signupExists:"Haddii email-kan la diiwaangelin karo, link xaqiijin ah ayaa loo diray. Eeg inbox-ka iyo Spam.",need:"Fadlan geli email-ka ama User ID-ga iyo furaha sirta ah.",bad:"Email ama furaha sirta ah waa khalad. Fadlan dib isku day.",net:"Dhibaato isku xirka ah. Hubi internet-kaaga oo dib isku day.",locked:"Isku day khalad ah oo badan. Dib isku day {m} daqiiqo kadib.",opening:"Waad gashay. Portal-kaaga waa la furayaa...",noPortal:"Waad gashay, laakiin akoonkan weli portal ma leh.",codeTitle:"Geli Koodhka Casuumaadda",codeSub:"Dugsigaaga, shirkaddaada ama maamulahaaga ayaa kuu soo bixiyay koodh. Geli si aad portal-kaaga u furto.",codeLabel:"Koodhka Casuumaadda",codePh:"XXXX-XXXX-XXXX",codeBtn:"Ku Biir",codeBad:"Koodhkan ma shaqeynayo ama wuu dhacay. Hubi oo dib isku day.",codeLocked:"Koodh khalad ah oo badan. Dib isku day 15 daqiiqo kadib.",codeOut:"Ka Bax",contTitle:"Sii wad sidii {n}",contSub:"Horeba waad ku gashay qalabkan.",contGo:"Sii Wad",contOther:"Adiga ma tihid? Isticmaal akoon kale",wsTitle:"Dooro Portal-kaaga",wsSub:"Akoonkaaga wuxuu leeyahay in ka badan hal portal. Taabo kan aad rabto inaad furto.",last:"Ugu dambeyntii",wsOut:"Isticmaal akoon kale",resetSent:"Haddii akoon ku habboon email-kan uu jiro, link ammaan ah ayaa laga soo diray noreply@gesomp.com. Eeg inbox-ka iyo Spam.",privacy:"Khaaska",terms:"Shuruudaha",home:"Hoy",needMail:"Fadlan geli email sax ah.",sending:"Waa la dirayaa...",going:"Waa la galayaa...",creating:"Waa la sameynayaa...",joining:"Waa la ku biirayaa..."},
+ar:{codeHint:"مطلوب. اطلبه من مدرستك أو شركتك أو المسؤول.",codeNeed:"يرجى إدخال رمز الدعوة.",signupTitle:"إنشاء حسابك",signupSub:"اختر نوع حسابك واملأ بياناتك للانضمام إلى GESOMP.",nameLabel:"الاسم الكامل",namePh:"مثال: أمينة علي",emailOnly:"البريد الإلكتروني",emailPh:"مثال: name@school.com",pw2Label:"تأكيد كلمة المرور",pwHint:"8 أحرف على الأقل تتضمن حروفاً وأرقاماً",signupBtn:"إنشاء الحساب",noAcc:"جديد في GESOMP؟",createLink:"إنشاء حساب",haveAcc:"لديك حساب بالفعل؟",signinLink:"تسجيل الدخول",nameErr:"يرجى إدخال اسمك الكامل.",emailErr:"يرجى إدخال بريد إلكتروني صحيح.",pwErr:"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل مع حروف وأرقام.",mismatch:"كلمتا المرور غير متطابقتين.",signupOk:"تم إنشاء الحساب. تحقق من بريدك واضغط رابط التأكيد ثم سجّل الدخول.",signupExists:"إذا أمكن تسجيل هذا البريد فقد أُرسل رابط تأكيد. تحقق من البريد الوارد والرسائل غير المرغوبة.",need:"يرجى إدخال البريد أو رقم المستخدم وكلمة المرور.",bad:"البريد أو كلمة المرور غير صحيحة. حاول مرة أخرى.",net:"مشكلة في الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",locked:"محاولات خاطئة كثيرة. حاول مرة أخرى بعد {m} دقيقة.",opening:"تم الدخول. جارٍ فتح بوابتك...",noPortal:"تم تسجيل الدخول، لكن لا توجد بوابة لهذا الحساب بعد.",codeTitle:"أدخل رمز الدعوة",codeSub:"أعطتك مدرستك أو شركتك أو المسؤول رمزاً. أدخله لفتح بوابتك.",codeLabel:"رمز الدعوة",codePh:"XXXX-XXXX-XXXX",codeBtn:"انضمام",codeBad:"الرمز غير صالح أو منتهي. تحقق منه وحاول مرة أخرى.",codeLocked:"رموز خاطئة كثيرة. حاول مرة أخرى بعد 15 دقيقة.",codeOut:"تسجيل الخروج",contTitle:"المتابعة باسم {n}",contSub:"أنت مسجّل الدخول بالفعل على هذا الجهاز.",contGo:"متابعة",contOther:"لست أنت؟ استخدم حساباً آخر",wsTitle:"اختر بوابتك",wsSub:"لحسابك أكثر من بوابة. اضغط على البوابة التي تريد فتحها.",last:"آخر استخدام",wsOut:"استخدم حساباً آخر",resetSent:"إذا كان هناك حساب مطابق لهذا البريد فقد أُرسل رابط آمن من noreply@gesomp.com. تحقق من البريد الوارد والرسائل غير المرغوبة.",privacy:"الخصوصية",terms:"الشروط",home:"الرئيسية",needMail:"يرجى إدخال بريد إلكتروني صحيح.",sending:"جارٍ الإرسال...",going:"جارٍ الدخول...",creating:"جارٍ الإنشاء...",joining:"جارٍ الانضمام..."}};
+const EXTRA2={
+en:{typeLabel:"Account Type",typePh:"Choose account type",t_teacher:"Teacher",t_accountant:"Accountant",t_student:"Student",t_parent:"Parent / Guardian",t_school_owner:"School Owner",t_school_admin:"School Admin",t_group:"Group (company, NGO, network...)",
+ lblSchoolOwner:"School Name",lblSchoolAdmin:"Name of the school you will manage",orgNameLabel:"Group Name",orgTypeLabel:"Group Type",ot_company:"Company",ot_ngo:"NGO / Charity",ot_foundation:"Foundation",ot_school_network:"School network",ot_government:"Ministry / Government",ot_other:"Other",
+ countryLabel:"Country",cityLabel:"City",phoneLabel:"Phone",optional:"(optional)",minorConsent:"I am 18 or older, or my parent / guardian agrees to this account.",consentA:"I agree to the",
+ typeErr:"Please choose an account type.",schoolErr:"Please enter the school name.",orgErr:"Please enter the group name.",countryErr:"Please enter your country.",consentErr:"Please accept the Privacy Notice and Terms.",minorErr:"Please confirm you are 18 or older, or have your parent / guardian's agreement.",
+ pendTitle:"Your Request Is Being Reviewed",pendSub:"Thank you. The GESOMP team is checking your request. Your portal will open here as soon as it is approved. Tap Check again later.",pendAgain:"Check again",stillPending:"Still being reviewed. Please check again later.",
+ rejected:"Your last request was not approved.",tsWait:"Please wait for the security check to finish.",tsFail:"Security check failed. Please try again.",
+ codeHint2:"Required for this account type. Your school gives it to you.",requestSent:"Request received. We will review it."},
+so:{typeLabel:"Nooca Akoonka",typePh:"Dooro nooca akoonka",t_teacher:"Macallin",t_accountant:"Xisaabiye",t_student:"Arday",t_parent:"Waalid / Mas'uul",t_school_owner:"Milkiilaha Dugsiga",t_school_admin:"Maamulaha Dugsiga",t_group:"Group (shirkad, NGO, shabakad...)",
+ lblSchoolOwner:"Magaca Dugsiga",lblSchoolAdmin:"Magaca dugsiga aad maamuli doonto",orgNameLabel:"Magaca Group-ka",orgTypeLabel:"Nooca Group-ka",ot_company:"Shirkad",ot_ngo:"Urur samafal (NGO)",ot_foundation:"Fondation",ot_school_network:"Shabakad dugsiyo",ot_government:"Wasaarad / Dawlad",ot_other:"Kale",
+ countryLabel:"Wadanka",cityLabel:"Magaalada",phoneLabel:"Taleefan",optional:"(ikhtiyaari)",minorConsent:"Waxaan ahay 18+ jir, ama waalidkay / mas'uulkay wuu oggol yahay akoonkan.",consentA:"Waan aqbalay",
+ typeErr:"Fadlan dooro nooca akoonka.",schoolErr:"Fadlan geli magaca dugsiga.",orgErr:"Fadlan geli magaca group-ka.",countryErr:"Fadlan geli wadankaaga.",consentErr:"Fadlan aqbal Ogeysiiska Khaaska iyo Shuruudaha.",minorErr:"Fadlan xaqiiji inaad tahay 18+ jir ama waalidkaaga / mas'uulkaaga oggol yahay.",
+ pendTitle:"Codsigaaga Waa La Eegayaa",pendSub:"Mahadsanid. Kooxda GESOMP ayaa eegaysa codsigaaga. Portal-kaaga halkan ayaa laga furi doonaa marka la ogolaado. Dib u hubi mar dambe.",pendAgain:"Dib u hubi",stillPending:"Weli waa la eegayaa. Fadlan dib u hubi mar dambe.",
+ rejected:"Codsigaagii u dambeeyay lama oggolaan.",tsWait:"Fadlan sug inta hubinta amniga ay dhammaanayso.",tsFail:"Hubinta amniga way fashilantay. Fadlan dib isku day.",
+ codeHint2:"Waa loo baahan yahay nooca akoonkan. Dugsigaaga ayaa ku siinaya.",requestSent:"Codsiga waa la helay. Waan eegi doonaa."},
+ar:{typeLabel:"نوع الحساب",typePh:"اختر نوع الحساب",t_teacher:"معلم",t_accountant:"محاسب",t_student:"طالب",t_parent:"ولي أمر",t_school_owner:"مالك مدرسة",t_school_admin:"مدير مدرسة",t_group:"مجموعة (شركة، منظمة، شبكة...)",
+ lblSchoolOwner:"اسم المدرسة",lblSchoolAdmin:"اسم المدرسة التي ستديرها",orgNameLabel:"اسم المجموعة",orgTypeLabel:"نوع المجموعة",ot_company:"شركة",ot_ngo:"منظمة غير ربحية",ot_foundation:"مؤسسة",ot_school_network:"شبكة مدارس",ot_government:"وزارة / حكومة",ot_other:"أخرى",
+ countryLabel:"الدولة",cityLabel:"المدينة",phoneLabel:"الهاتف",optional:"(اختياري)",minorConsent:"عمري 18 سنة أو أكثر، أو وافق ولي أمري على هذا الحساب.",consentA:"أوافق على",
+ typeErr:"يرجى اختيار نوع الحساب.",schoolErr:"يرجى إدخال اسم المدرسة.",orgErr:"يرجى إدخال اسم المجموعة.",countryErr:"يرجى إدخال الدولة.",consentErr:"يرجى الموافقة على سياسة الخصوصية والشروط.",minorErr:"يرجى التأكيد أن عمرك 18 سنة أو أكثر، أو أن ولي أمرك موافق.",
+ pendTitle:"طلبك قيد المراجعة",pendSub:"شكراً لك. يراجع فريق GESOMP طلبك. ستفتح بوابتك هنا فور الموافقة. اضغط تحقق مجدداً لاحقاً.",pendAgain:"تحقق مجدداً",stillPending:"ما زال قيد المراجعة. يرجى التحقق لاحقاً.",
+ rejected:"لم تتم الموافقة على طلبك الأخير.",tsWait:"يرجى انتظار انتهاء التحقق الأمني.",tsFail:"فشل التحقق الأمني. حاول مرة أخرى.",
+ codeHint2:"مطلوب لهذا النوع من الحسابات. تعطيك إياه مدرستك.",requestSent:"تم استلام الطلب. سنراجعه."}};
+
+/* ============ SETTINGS ============ */
+var SB_URL="https://hshjdzzffunixpkkgfmk.supabase.co";
+var SB_KEY="sb_publishable_2f69K8vTlRVo9BwcihUsLQ_yUk05i2N"; /* publishable key only - never a secret key */
+var TURNSTILE_SITEKEY="0x4AAAAAAGt2PmWfz1yCuveB"; /* Cloudflare Turnstile SITE key (public). The secret key goes in Supabase, never here */
+var SITE="https://gesomp.com", ID_DOMAIN="@id.gesomp.com";
+var $=function(i){return document.getElementById(i)};
+var moonSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+var sunSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+Object.keys(EXTRA).forEach(function(l){Object.assign(translations[l],EXTRA[l],EXTRA2[l])});
+function L(){return $("langSwitcher").value||"en"}
+function T(k){return (translations[L()]||translations.en)[k]||translations.en[k]||k}
+function applyTheme(th){document.documentElement.setAttribute("data-theme",th);$("themeIcon").innerHTML=th==="dark"?sunSVG:moonSVG;$("themeLabel").textContent=th==="dark"?T("lightMode"):T("darkMode")}
+function toggleTheme(){var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";LS("gesomp_theme",n);applyTheme(n)}
+function switchLanguage(l){var t=translations[l]||translations.en;LS("gesomp_lang",l);document.documentElement.setAttribute("dir",t.dir);document.documentElement.setAttribute("lang",l);
+ document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(k==="show"&&e.getAttribute("data-eye")){var i=$(e.getAttribute("data-eye"));e.textContent=i&&i.type==="text"?t.hide:t.show}else if(t[k]!==undefined)e.textContent=t[k]});
+ document.querySelectorAll("[data-ph]").forEach(function(e){var v=t[e.getAttribute("data-ph")];if(v!==undefined)e.placeholder=v});
+ applyTheme(document.documentElement.getAttribute("data-theme")||"light");if(window._refreshDyn)window._refreshDyn();if(window._refreshDyn2)window._refreshDyn2()}
+function msg(text,type,id){var b=$(id||"alertBox");b.className="alert-box "+type;b.textContent=text}
+function clearMsg(){$("alertBox").className="alert-box";$("alertBox").textContent=""}
+var VIEWS=["vIn","vUp","vCode","vPend","vCont","vWs"];
+function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id});clearMsg()}
+document.querySelectorAll("[data-eye]").forEach(function(b){b.addEventListener("click",function(){var i=$(b.getAttribute("data-eye"));var show=i.type==="password";i.type=show?"text":"password";b.textContent=show?T("hide"):T("show")})});
+/* ============ API ============ */
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({"apikey":SB_KEY,"Content-Type":"application/json"},opt.headers||{});return fetch(SB_URL+path,opt)}
+function rpc(name,args,token){return api("/rest/v1/rpc/"+name,{method:"POST",headers:token?{Authorization:"Bearer "+token}:{},body:JSON.stringify(args||{})})}
+function save(s,remember){try{(remember?localStorage:sessionStorage).setItem("gesomp_session",JSON.stringify({access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at}))}catch(e){}}
+function dropSess(){try{localStorage.removeItem("gesomp_session");sessionStorage.removeItem("gesomp_session");sessionStorage.removeItem("gesomp_workspace")}catch(e){}}
+function lockMsg(secs,id){msg(T("locked").replace("{m}",Math.max(1,Math.ceil(secs/60))),"error",id)}
+function pwOk(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/[0-9]/.test(p)}
+function wname(w){var n=w.portal_name||{};return n[L()]||n.en||w.role}
+function openPortal(w,tk){rpc("set_workspace",{p_membership:w.membership_id},tk).catch(function(){});try{sessionStorage.setItem("gesomp_workspace",w.membership_id)}catch(e){}setTimeout(function(){location.href=w.path},400)}
+var CUR={tk:null,ws:[]};
+function showChooser(list,tk){CUR.tk=tk;CUR.ws=list;var box=$("wsList");box.innerHTML="";
+ list.slice().sort(function(a,b){return (b.is_last===true)-(a.is_last===true)}).forEach(function(w){var b=document.createElement("button");b.type="button";b.className="ws-btn";
+  var d=document.createElement("div");var s=document.createElement("span");s.textContent=wname(w);d.appendChild(s);var sub=w.school_name||w.organization_name;if(sub){var sm=document.createElement("small");sm.textContent=sub;d.appendChild(sm)}b.appendChild(d);
+  if(w.is_last){var em=document.createElement("em");em.textContent=T("last");b.appendChild(em)}
+  b.onclick=function(){openPortal(w,tk)};box.appendChild(b)});view("vWs")}
+var INVITE=["teacher","accountant","student","parent"];
+function getMeta(tk){return api("/auth/v1/user",{headers:{Authorization:"Bearer "+tk}}).then(function(r){return r.ok?r.json():null}).then(function(u){return(u&&u.user_metadata)||{}}).catch(function(){return{}})}
+function jsonOr(r,d){return r.ok?r.json():d}
+function noPortal(tk,meta){meta=meta||{};
+ var next=function(){return rpc("my_requests",{},tk).then(function(r){return jsonOr(r,[])}).catch(function(){return[]}).then(function(reqs){
+  if(reqs.some(function(x){return x.status==="pending"})){view("vPend");return false}
+  if(!reqs.length&&meta.request){var q=meta.request;
+   return rpc("submit_access_request",{p_type:q.type,p_school_name:q.school||null,p_org_name:q.org||null,p_org_type:q.org_type||null,p_country:q.country||null,p_city:q.city||null,p_phone:q.phone||null,p_note:null},tk).then(function(r){return jsonOr(r,"error")}).then(function(res){
+    if(res==="ok"||res==="pending"){view("vPend");return false}view("vCode");msg(T("net"),"error");return false})}
+  var last=reqs[0];view("vCode");if(last&&last.status==="rejected")msg(T("rejected")+(last.review_note?" "+last.review_note:""),"error");else msg(T("noPortal"),"success");return false})};
+ var tried=null;try{tried=localStorage.getItem("gesomp_ic_done")}catch(e){}
+ if(meta.invite_code&&tried!==meta.invite_code){try{localStorage.setItem("gesomp_ic_done",meta.invite_code)}catch(e){}
+  return rpc("redeem_invitation",{p_code:meta.invite_code},tk).then(function(r){return jsonOr(r,"invalid")}).then(function(res){
+   if(res&&res!=="invalid"&&res!=="locked")return afterLogin(tk,false,{});return next().then(function(){if(!$("vPend").hidden)return false;msg(T("codeBad"),"error");return false})})}
+ return next()}
+function afterLogin(tk,auto,meta){return rpc("my_workspaces",{},tk).then(function(r){return jsonOr(r,[])}).catch(function(){return[]}).then(function(list){
+ CUR.tk=tk;
+ if(!list||!list.length)return noPortal(tk,meta);
+ if(!auto)rpc("login_ok",{},tk).catch(function(){});
+ if(list.length===1){msg(T("opening"),"success");openPortal(list[0],tk)}else showChooser(list,tk);return true})}
+
+/* ============ TURNSTILE (security check) ============ */
+var TS={In:{id:null,tok:null},Up:{id:null,tok:null}},tsFallback=false;
+function useFallback(){tsFallback=true;["In","Up"].forEach(function(k){$("fb"+k).hidden=false;$("ts"+k).hidden=true})}
+function tsToken(k){var h=k==="In"?"humanIn":"humanUp";if(TS[k].tok)return TS[k].tok;if(tsFallback)return human(h)?"__fallback__":"";return null}
+function tsReset(k){try{TS[k].tok=null;if(window.turnstile&&TS[k].id!==null)turnstile.reset(TS[k].id)}catch(e){}}
+function renderTs(k){try{TS[k].id=turnstile.render("#ts"+k,{sitekey:TURNSTILE_SITEKEY,theme:document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light",language:"auto",
+ callback:function(t){TS[k].tok=t},"expired-callback":function(){TS[k].tok=null},"error-callback":function(){useFallback()}})}catch(e){useFallback()}}
+window.onTsLoad=function(){renderTs("In");renderTs("Up")};
+(function(){if(!TURNSTILE_SITEKEY){useFallback();return}
+ var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad";s.async=true;s.defer=true;s.onerror=useFallback;document.head.appendChild(s);
+ setTimeout(function(){if(!window.turnstile)useFallback()},9000)})();
+function secBody(k,o){var t=TS[k].tok;if(t&&t!=="__fallback__")o.gotrue_meta_security={captcha_token:t};return o}
+/* ============ FORMS ============ */
+function human(id){return $(id).checked}
+$("toUp").onclick=function(){view("vUp")};$("toIn").onclick=function(){view("vIn")};
+$("loginForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();
+ if($("company_fax").value){msg(T("botError"),"error");return}
+ var id=$("identifier").value.trim(),pw=$("password").value;if(!id||!pw){msg(T("need"),"error");return}
+ var tkn=tsToken("In");if(tkn===null){msg(T("tsWait"),"error");return}if(!tkn){msg(T("humanError"),"error");return}
+ var email=(id.indexOf("@")>0?id:id.toLowerCase()+ID_DOMAIN).toLowerCase();var btn=$("submitBtn");btn.disabled=true;btn.textContent=T("going");
+ var done=function(){btn.disabled=false;btn.textContent=T("submit")};
+ rpc("login_check",{p_email:email}).then(function(r){return r.ok?r.json():0}).catch(function(){return 0}).then(function(secs){
+  if(secs>0){lockMsg(secs);return}
+  return api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify(secBody("In",{email:email,password:pw}))}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+   tsReset("In");if(!x.ok){return rpc("login_fail",{p_email:email}).then(function(r){return r.ok?r.json():0}).catch(function(){return 0}).then(function(l){if(l>0)lockMsg(l);else msg(T("bad"),"error")})}
+   save(x.j,$("rememberMe").checked);var tk=x.j.access_token,meta=(x.j.user&&x.j.user.user_metadata)||{},nm=meta.full_name,ph=meta.phone;
+   var patch=function(col,val){return val?api("/rest/v1/profiles?id=eq."+x.j.user.id+"&"+col+"=is.null",{method:"PATCH",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal"},body:JSON.stringify(Object.fromEntries([[col,String(val).slice(0,col==="phone"?40:120)]]))}).catch(function(){}):Promise.resolve()};
+   return patch("full_name",nm).then(function(){return patch("phone",ph)}).then(function(){return afterLogin(tk,false,meta)})})
+ }).catch(function(){msg(T("net"),"error")}).then(done)});
+function reqKind(v){return INVITE.indexOf(v)>=0?"invite":v}
+function applyType(){var v=$("upType").value;$("upMore").hidden=!v;
+ document.querySelectorAll("#upMore [data-for]").forEach(function(e){var f=e.getAttribute("data-for").split(" ");e.hidden=!(f.indexOf(v)>=0||(f.indexOf("invite")>=0&&INVITE.indexOf(v)>=0))});
+ $("lblSchool").textContent=T(v==="school_admin"?"lblSchoolAdmin":"lblSchoolOwner");$("reqStar").textContent=(v==="school_owner"||v==="school_admin"||v==="group")?" *":""}
+window._refreshDyn2=applyType;
+$("upType").addEventListener("change",applyType);
+$("upForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();
+ if($("company_fax2").value){msg(T("botError"),"error");return}
+ var ty=$("upType").value,cd=$("upCode").value.trim().toUpperCase(),nm=$("upName").value.trim(),em=$("upEmail").value.trim().toLowerCase(),p1=$("upPw").value,p2=$("upPw2").value;
+ var sch=$("upSchool").value.trim(),org=$("upOrg").value.trim(),co=$("upCountry").value.trim(),ci=$("upCity").value.trim(),ph=$("upPhone").value.trim();
+ var isReq=ty==="school_owner"||ty==="school_admin"||ty==="group";
+ if(!ty){msg(T("typeErr"),"error");return}
+ if(!isReq&&cd.length<6){msg(T("codeNeed"),"error");return}
+ if((ty==="school_owner"||ty==="school_admin")&&sch.length<2){msg(T("schoolErr"),"error");return}
+ if(ty==="group"&&org.length<2){msg(T("orgErr"),"error");return}
+ if(nm.length<2){msg(T("nameErr"),"error");return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg(T("emailErr"),"error");return}
+ if(isReq&&co.length<2){msg(T("countryErr"),"error");return}
+ if(!pwOk(p1)){msg(T("pwErr"),"error");return}if(p1!==p2){msg(T("mismatch"),"error");return}
+ if(ty==="student"&&!$("upMinor").checked){msg(T("minorErr"),"error");return}
+ if(!$("upConsent").checked){msg(T("consentErr"),"error");return}
+ var tkn=tsToken("Up");if(tkn===null){msg(T("tsWait"),"error");return}if(!tkn){msg(T("humanError"),"error");return}
+ var data={full_name:nm.slice(0,120)};if(ph)data.phone=ph.slice(0,40);
+ if(isReq)data.request={type:ty,school:sch,org:org,org_type:$("upOrgType").value,country:co,city:ci};else data.invite_code=cd.slice(0,40);
+ var btn=$("upBtn");btn.disabled=true;btn.textContent=T("creating");
+ api("/auth/v1/signup?redirect_to="+encodeURIComponent(SITE+"/login"),{method:"POST",body:JSON.stringify(secBody("Up",{email:em,password:p1,data:data}))}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+  tsReset("Up");
+  if(x.ok){$("upForm").reset();applyType();view("vIn");$("identifier").value=em;msg(T("signupOk"),"success")}
+  else if(/captcha/i.test(JSON.stringify(x.j)))msg(T("tsFail"),"error");
+  else if(/password|weak|short/i.test(JSON.stringify(x.j)))msg(T("pwErr"),"error");
+  else{view("vIn");msg(T("signupExists"),"success")}
+ }).catch(function(){msg(T("net"),"error")}).then(function(){btn.disabled=false;btn.textContent=T("signupBtn")})});
+$("pendAgain").onclick=function(){var b=this;b.disabled=true;rpc("my_workspaces",{},CUR.tk).then(function(r){return jsonOr(r,[])}).then(function(l){if(l&&l.length){afterLogin(CUR.tk,false,{})}else msg(T("stillPending"),"success")}).catch(function(){msg(T("net"),"error")}).then(function(){b.disabled=false})};
+$("pendOut").onclick=function(){dropSess();view("vIn")};
+$("codeForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();var c=$("codeIn").value.trim();if(!c){msg(T("codeBad"),"error");return}
+ var btn=$("codeBtn");btn.disabled=true;btn.textContent=T("joining");
+ rpc("redeem_invitation",{p_code:c},CUR.tk).then(function(r){return r.ok?r.json():"invalid"}).then(function(res){
+  if(res==="locked")msg(T("codeLocked"),"error");else if(res==="invalid"||!res)msg(T("codeBad"),"error");else{$("codeIn").value="";return afterLogin(CUR.tk,false)}
+ }).catch(function(){msg(T("net"),"error")}).then(function(){btn.disabled=false;btn.textContent=T("codeBtn")})});
+$("codeOut").onclick=$("wsOut").onclick=function(){dropSess();view("vIn")};
+/* forgot password (modal, as in the original design) */
+function openReset(){$("resetAlert").className="alert-box";$("resetEmail").value=($("identifier").value.indexOf("@")>0?$("identifier").value.trim():"");$("resetModal").classList.add("open");$("resetEmail").focus()}
+function closeReset(){$("resetModal").classList.remove("open")}
+$("forgotLink").onclick=openReset;$("resetX").onclick=closeReset;$("cancelResetBtn").onclick=closeReset;
+$("resetModal").addEventListener("click",function(e){if(e.target===$("resetModal"))closeReset()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeReset()});
+$("resetForm").addEventListener("submit",function(e){e.preventDefault();var em=$("resetEmail").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg(T("needMail"),"error","resetAlert");return}
+ var btn=$("sendResetBtn");btn.disabled=true;btn.textContent=T("sending");
+ api("/auth/v1/recover?redirect_to="+encodeURIComponent(SITE+"/reset-password"),{method:"POST",body:JSON.stringify({email:em})}).then(function(){msg(T("resetSent"),"success","resetAlert")}).catch(function(){msg(T("net"),"error","resetAlert")}).then(function(){btn.disabled=false;btn.textContent=T("sendResetBtn")})});
+/* ============ CONTINUE AS (saved session) ============ */
+function readSess(){try{var s=localStorage.getItem("gesomp_session")||sessionStorage.getItem("gesomp_session");return s?JSON.parse(s):null}catch(e){return null}}
+function freshToken(s){if(s.expires_at&&s.expires_at-30>Date.now()/1000)return Promise.resolve(s.access_token);
+ return api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:s.refresh_token})}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){save(j,!!LS("gesomp_session"));return j.access_token})}
+/* ============ INIT ============ */
+(function(){
+ var sv=LS("gesomp_lang");$("langSwitcher").value=(sv&&translations[sv])?sv:"en";
+ var th=LS("gesomp_theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",th);
+ switchLanguage($("langSwitcher").value);
+ if(/[#?&]signup\b|mode=signup/.test(location.hash+location.search))view("vUp");
+ var m=/[?&]confirmed=1|type=signup/.test(location.search+location.hash);
+ var s=readSess();if(!s||!s.refresh_token)return;
+ var sw=/[?&]switch=1/.test(location.search);
+ freshToken(s).then(function(tk){return Promise.all([rpc("my_profile",{},tk).then(function(r){return r.ok?r.json():null}),rpc("my_workspaces",{},tk).then(function(r){return r.ok?r.json():[]})]).then(function(a){return{tk:tk,me:a[0],ws:a[1]||[]}})}).then(function(x){
+  if(!x.me)return;CUR.tk=x.tk;
+  if(!x.ws.length){getMeta(x.tk).then(function(m){noPortal(x.tk,m)});return}
+  if(sw){if(x.ws.length>1)showChooser(x.ws,x.tk);else openPortal(x.ws[0],x.tk);return}
+  var nm=x.me.full_name||x.me.email||"";$("contAv").textContent=(nm.trim().charAt(0)||"?").toUpperCase();
+  window._refreshDyn=function(){$("contT").textContent=T("contTitle").replace("{n}",nm)};window._refreshDyn();
+  $("contGo").onclick=function(){var b=this;b.disabled=true;getMeta(x.tk).then(function(m){return afterLogin(x.tk,true,m)}).then(function(){b.disabled=false})};
+  $("contOther").onclick=function(){dropSess();view("vIn")};view("vCont")}).catch(function(){dropSess()});
+})();
+
+</script>
+</body>
+</html>

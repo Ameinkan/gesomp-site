@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+<title>GESOMP - Super Admin</title><link rel="icon" href="/icon-favicon.png"><link rel="stylesheet" href="/portal.css">
+<script>try{var th=localStorage.getItem("gesomp_theme");if(!th)th=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
+</head><body><div id="app"><div class="pc-splash"></div></div>
+<script>var CFG={SB_URL:"https://hshjdzzffunixpkkgfmk.supabase.co",SB_KEY:"sb_publishable_2f69K8vTlRVo9BwcihUsLQ_yUk05i2N",PORTAL:"super_admin",SITE:"https://gesomp.com"};</script>
+<script>
+/* ===================== GESOMP PORTAL CORE (same in every portal) ===================== */
+(function(){"use strict";
+var SB_URL=CFG.SB_URL,KEY=CFG.SB_KEY,PORTAL=CFG.PORTAL;
+/* ---------- tiny helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function add(e,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(e,x)})}else e.appendChild(typeof c==="object"?c:document.createTextNode(String(c)))}
+function h(tag,attrs){var e=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else if(k==="value")e.value=v;else e.setAttribute(k,v===true?"":v)}
+ for(var i=2;i<arguments.length;i++)add(e,arguments[i]);return e}
+function clear(e){while(e.firstChild)e.removeChild(e.firstChild)}
+function sget(st,k){try{return st.getItem(k)}catch(e){return null}}
+function sset(st,k,v){try{st.setItem(k,v)}catch(e){}}
+/* ---------- translations: [English, Soomaali, العربية] ---------- */
+var D={
+loading:["Loading...","Waa la soo dejinayaa...","جارٍ التحميل..."],retry:["Try again","Isku day mar kale","حاول مرة أخرى"],
+signout:["Sign out","Ka bax","تسجيل الخروج"],account:["My account","Akoonkayga","حسابي"],switch_portal:["Switch portal","Beddel portal-ka","تبديل البوابة"],
+dark:["Dark","Madow","داكن"],light:["Light","Cadaan","فاتح"],save:["Save","Kaydi","حفظ"],cancel:["Cancel","Ka noqo","إلغاء"],close:["Close","Xir","إغلاق"],
+add:["Add","Ku dar","إضافة"],create:["Create","Abuur","إنشاء"],search:["Search...","Raadi...","بحث..."],all:["All","Dhammaan","الكل"],
+status:["Status","Xaalad","الحالة"],name:["Name","Magac","الاسم"],email:["Email","Email","البريد"],country:["Country","Wadanka","الدولة"],city:["City","Magaalada","المدينة"],
+company:["Company","Shirkad","الشركة"],school:["School","Dugsi","المدرسة"],role:["Role","Doorka","الدور"],actions:["Actions","Ficillo","إجراءات"],created:["Created","La abuuray","أُنشئ"],
+expires:["Expires","Wuu dhacayaa","ينتهي"],copy:["Copy","Koobiyee","نسخ"],copied:["Copied","Waa la koobiyeeyay","تم النسخ"],none:["None","Midna","لا شيء"],
+saved:["Saved.","Waa la kaydiyay.","تم الحفظ."],error:["Something went wrong.","Wax baa qaldamay.","حدث خطأ."],
+e_notallowed:["You are not allowed to do this.","Ma haysatid fasax aad taas ku samayso.","غير مسموح لك بهذا."],
+e_net:["Connection problem. Check your internet.","Dhibaato isku xirka ah. Hubi internet-ka.","مشكلة في الاتصال. تحقق من الإنترنت."],
+denied_t:["This account cannot open this portal","Akoonkan ma furi karo portal-kan","لا يمكن لهذا الحساب فتح هذه البوابة"],
+denied_p:["Sign in again and choose a portal you have access to.","Dib u gal oo dooro portal aad ogolaansho u leedahay.","سجّل الدخول مرة أخرى واختر بوابة لديك صلاحية لها."],
+back_login:["Go to sign in","Tag bogga gelitaanka","اذهب إلى تسجيل الدخول"],
+members:["Members","Xubnaha","الأعضاء"],schools:["Schools","Dugsiyada","المدارس"],companies:["Companies","Shirkadaha","الشركات"],
+st_active:["Active","Firfircoon","نشط"],st_pending:["Pending","La sugayo","قيد الانتظار"],st_suspended:["Suspended","La hakiyay","موقوف"],st_disabled:["Disabled","La xiray","معطّل"],
+st_open:["Open","Furan","مفتوحة"],st_used:["Used","La isticmaalay","مستخدمة"],st_expired:["Expired","Wuu dhacay","منتهية"],st_revoked:["Revoked","La buriyay","ملغاة"],
+st_live:["Live","Shaqeynaya","يعمل"],st_soon:["Soon","Dhawaan","قريباً"],st_off:["Off","Damsan","متوقف"],
+r_super_admin:["Super Admin","Super Admin","المشرف العام"],r_sub_admin:["SubAdmin","SubAdmin","مشرف فرعي"],r_company:["Company","Shirkad","شركة"],r_school_owner:["School Owner","Milkiilaha dugsiga","مالك المدرسة"],
+r_school_admin:["School Admin","Maamulaha dugsiga","مدير المدرسة"],r_teacher:["Teacher","Macallin","معلم"],r_accountant:["Accountant","Xisaabiye","محاسب"],r_student:["Student","Arday","طالب"],r_parent:["Parent / Guardian","Waalid / Ilaaliye","ولي أمر"],
+n_dashboard:["Dashboard","Dashboard","لوحة التحكم"],n_account:["My account","Akoonkayga","حسابي"],
+a_title:["My account","Akoonkayga","حسابي"],a_name:["Full name","Magaca oo dhan","الاسم الكامل"],a_email:["Email","Email","البريد"],a_uid:["User ID","User ID","معرّف المستخدم"],
+a_pw:["Change password","Beddel erayga sirta","تغيير كلمة المرور"],a_pw1:["New password","Erayga sirta cusub","كلمة المرور الجديدة"],a_pw2:["Repeat new password","Ku celi erayga sirta","أعد كتابة كلمة المرور"],
+a_pwr:["At least 8 characters, with letters and numbers.","Ugu yaraan 8 xaraf, xarfo iyo lambarro.","8 أحرف على الأقل مع حروف وأرقام."],
+a_pwweak:["Password must be at least 8 characters with letters and numbers.","Erayga sirta waa inuu ahaadaa 8 xaraf ugu yaraan, xarfo iyo lambarro.","يجب أن تكون كلمة المرور 8 أحرف على الأقل مع حروف وأرقام."],
+a_pwmis:["The two passwords do not match.","Labada eray ma isle'eg yihiin.","كلمتا المرور غير متطابقتين."],a_pwok:["Password changed.","Erayga sirta waa la beddelay.","تم تغيير كلمة المرور."],
+force_t:["Please choose a new password","Fadlan dooro eray sir cusub","يرجى اختيار كلمة مرور جديدة"],force_p:["For your security you must change the temporary password before you continue.","Amni darteed waa inaad beddesho erayga sirta ku-meel-gaarka ah ka hor intaadan sii socon.","لأمانك يجب تغيير كلمة المرور المؤقتة قبل المتابعة."],
+confirm:["Please confirm","Fadlan xaqiiji","يرجى التأكيد"],yes:["Yes","Haa","نعم"],
+d_none:["No data yet.","Weli xog ma jirto.","لا توجد بيانات بعد."]};
+var LANG=sget(localStorage,"gesomp_lang")||(navigator.language||"en").slice(0,2);if(["en","so","ar"].indexOf(LANG)<0)LANG="en";
+var LI={en:0,so:1,ar:2};
+function addDict(x){for(var k in x)D[k]=x[k]}
+function t(k){var v=D[k];if(!v)return k;return v[LI[LANG]]||v[0]}
+function tn(obj){return obj?(obj[LANG]||obj.en||""):""}
+/* ---------- theme ---------- */
+function theme(){return document.documentElement.getAttribute("data-theme")||"light"}
+function setTheme(v){document.documentElement.setAttribute("data-theme",v);sset(localStorage,"gesomp_theme",v)}
+/* ---------- session + API ---------- */
+function loadSession(){var s=sget(localStorage,"gesomp_session")||sget(sessionStorage,"gesomp_session");try{return s?JSON.parse(s):null}catch(e){return null}}
+function saveSession(x){var inL=!!sget(localStorage,"gesomp_session");sset(inL?localStorage:sessionStorage,"gesomp_session",JSON.stringify(x))}
+function dropSession(){try{localStorage.removeItem("gesomp_session");sessionStorage.removeItem("gesomp_session");sessionStorage.removeItem("gesomp_workspace")}catch(e){}}
+var refreshing=null;
+function refresh(){if(refreshing)return refreshing;var s=loadSession();if(!s||!s.refresh_token)return Promise.reject(new Error("nosession"));
+ refreshing=fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})})
+ .then(function(r){return r.ok?r.json():Promise.reject(new Error("expired"))})
+ .then(function(j){saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});return j.access_token})
+ .then(function(x){refreshing=null;return x},function(e){refreshing=null;throw e});return refreshing}
+function api(path,opt){opt=opt||{};var s=loadSession();if(!s)return Promise.reject(new Error("nosession"));
+ function go(tok){var hd={apikey:KEY,Authorization:"Bearer "+tok,"Content-Type":"application/json"};for(var k in (opt.headers||{}))hd[k]=opt.headers[k];
+  return fetch(SB_URL+path,{method:opt.method||"GET",headers:hd,body:opt.body})}
+ var p=(s.expires_at&&s.expires_at-30<Date.now()/1000)?refresh():Promise.resolve(s.access_token);
+ return p.then(go).then(function(r){return r.status===401?refresh().then(go):r})}
+function parse(r){return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+ if(!r.ok){var m=(j&&(j.message||j.msg||j.error_description))||("HTTP "+r.status);var er=new Error(m);er.status=r.status;throw er}return j})}
+function rpc(n,a){return api("/rest/v1/rpc/"+n,{method:"POST",body:JSON.stringify(a||{})}).then(parse)}
+function rest(p,o){return api("/rest/v1/"+p,o).then(parse)}
+function goLogin(sw){location.replace("/login"+(sw?"?switch=1":""))}
+function errText(e){var m=String(e&&e.message||"");if(/not allowed|permission denied|cannot|only /i.test(m))return t("e_notallowed")+" ("+m+")";if(e&&e.name==="TypeError")return t("e_net");return m||t("error")}
+/* ---------- UI parts ---------- */
+function toast(msg,kind){var x=h("div",{class:"pc-toast "+(kind||""),role:"status",text:msg});document.body.appendChild(x);setTimeout(function(){x.remove()},3800)}
+function badge(txt,tone){return h("span",{class:"pc-badge "+(tone||""),text:txt})}
+function stBadge(s){var m={active:"ok",live:"ok",open:"blue",pending:"warn",soon:"warn",used:"",expired:"bad",revoked:"bad",suspended:"bad",disabled:"bad",off:"bad"};return badge(t("st_"+s),m[s]||"")}
+function btn(txt,fn,cls){var b=h("button",{type:"button",class:"pc-btn "+(cls||""),text:txt});if(fn)b.addEventListener("click",function(){fn(b)});return b}
+function busy(b,p){b.disabled=true;return p.then(function(x){b.disabled=false;return x},function(e){b.disabled=false;throw e})}
+function fmt(iso){if(!iso)return "-";try{return new Date(iso).toLocaleDateString(LANG==="so"?"en-GB":LANG,{year:"numeric",month:"short",day:"numeric"})}catch(e){return String(iso).slice(0,10)}}
+function fmtT(iso){if(!iso)return "-";try{return new Date(iso).toLocaleString(LANG==="so"?"en-GB":LANG,{dateStyle:"medium",timeStyle:"short"})}catch(e){return String(iso)}}
+function card(title){var c=h("section",{class:"pc-card"});if(title)c.appendChild(h("h2",{text:title}));for(var i=1;i<arguments.length;i++)add(c,arguments[i]);return c}
+function stat(label,val,tone){return h("div",{class:"pc-stat "+(tone||"")},h("b",{text:String(val==null?0:val)}),h("span",{text:label}))}
+function table(cols,rows){
+ if(!rows||!rows.length)return h("div",{class:"pc-empty",text:t("d_none")});
+ var thead=h("thead",null,h("tr",null,cols.map(function(c){return h("th",{text:c.label})})));
+ var tb=h("tbody");rows.forEach(function(r){var tr=h("tr");cols.forEach(function(c){var v=c.render?c.render(r):r[c.k];
+  var td=h("td",{"data-label":c.label,class:c.acts?"acts-td":""});if(c.acts){var w=h("div",{class:"acts"});add(w,v);td.appendChild(w)}else add(td,v==null||v===""?"-":v);tr.appendChild(td)});tb.appendChild(tr)});
+ return h("div",{class:"pc-tw"},h("table",{class:"pc-t"},thead,tb))}
+function modal(title,body,actions){
+ var back=h("div",{class:"pc-mod",role:"dialog","aria-modal":"true"});var box=h("div",{class:"pc-mbox"},h("h3",{text:title}),body);
+ var api2={close:function(){back.remove();document.removeEventListener("keydown",esc)}};function esc(e){if(e.key==="Escape")api2.close()}
+ if(actions&&actions.length){var a=h("div",{class:"pc-mact"});actions.forEach(function(x){a.appendChild(x)});box.appendChild(a)}
+ back.appendChild(box);back.addEventListener("mousedown",function(e){if(e.target===back&&!api2.lock)api2.close()});document.addEventListener("keydown",esc);document.body.appendChild(back);
+ var f=back.querySelector("input,select");if(f)setTimeout(function(){try{f.focus()}catch(e){}},50);return api2}
+function ask(msg){return new Promise(function(res){var m;var yes=btn(t("yes"),function(){m.close();res(true)},"pri"),no=btn(t("cancel"),function(){m.close();res(false)});m=modal(t("confirm"),h("p",{text:msg}),[no,yes])})}
+function field(label,input,hint){return h("div",null,h("label",{text:label}),input,hint?h("div",{class:"hint",text:hint}):null)}
+function inp(type,val,ph){return h("input",{type:type||"text",value:val||"",placeholder:ph||"",autocomplete:"off"})}
+function sel(opts,val){var s=h("select");opts.forEach(function(o){var op=h("option",{value:o[0],text:o[1]});if(o[0]===val)op.selected=true;s.appendChild(op)});return s}
+function copyText(x,done){try{navigator.clipboard.writeText(x).then(done,done)}catch(e){done()}}
+/* ---------- app state ---------- */
+var WS=[],ME={},CUR=null,PAGES=[],VIEW=null,ctx={};
+function pageId(){var m=(location.hash||"").match(/^#\/([\w-]+)/);return m?m[1]:PAGES[0].id}
+function wsLabel(){return CUR?(CUR.school_name||CUR.organization_name||""):""}
+/* ---------- shell ---------- */
+function drawShell(){
+ var app=$("#app");clear(app);
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+ var burger=h("button",{type:"button",class:"pc-burger","aria-label":"Menu",text:"☰",onclick:function(){document.body.classList.toggle("nav-open")}});
+ var langSel=sel([["en","English"],["so","Soomaali"],["ar","العربية"]],LANG);langSel.setAttribute("aria-label","Language");
+ langSel.addEventListener("change",function(){LANG=langSel.value;sset(localStorage,"gesomp_lang",LANG);drawShell();route()});
+ var tb=h("button",{type:"button",class:"pc-ibtn",text:theme()==="dark"?t("light"):t("dark"),onclick:function(){setTheme(theme()==="dark"?"light":"dark");tb.textContent=theme()==="dark"?t("light"):t("dark")}});
+ var menu=h("div",{class:"pc-menu"},h("div",{class:"who"},h("b",{text:ME.full_name||ME.email||""}),ME.email||""),
+  btn0(t("account"),function(){location.hash="#/account";menu.classList.remove("open")}),
+  WS.length>1?btn0(t("switch_portal"),function(){goLogin(true)}):null,
+  btn0(t("signout"),signOut,"danger"));
+ var ub=h("button",{type:"button",class:"pc-ibtn","aria-haspopup":"true",text:"👤",onclick:function(e){e.stopPropagation();menu.classList.toggle("open")}});
+ document.addEventListener("click",function(){menu.classList.remove("open")});
+ var top=h("header",{class:"pc-top"},burger,h("a",{class:"pc-logo",href:"/",style:"text-decoration:none;color:inherit"},h("img",{class:"lg-l",src:"/logo-light.png",alt:""}),"GESOMP"),
+  h("div",{class:"pc-chip"},h("b",{text:tn(CUR.portal_name)||t("r_"+CUR.role)}),h("span",{text:wsLabel()})),h("div",{class:"pc-sp"}),langSel,tb,h("div",{class:"pc-user"},ub,menu));
+ var nav=h("nav",{class:"pc-side","aria-label":"Menu"});
+ PAGES.forEach(function(p){nav.appendChild(h("a",{href:"#/"+p.id,"data-p":p.id},h("span",{class:"ic",text:p.ico}),t(p.k)))});
+ VIEW=h("main",{class:"pc-main",id:"view"});
+ app.appendChild(top);app.appendChild(h("div",{class:"pc-wrap"},nav,VIEW));app.appendChild(h("div",{class:"pc-back",onclick:function(){document.body.classList.remove("nav-open")}}));
+}
+function btn0(txt,fn,cls){return h("button",{type:"button",class:cls||"",text:txt,onclick:fn})}
+function signOut(){var s=loadSession();var p=s?fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+s.access_token}}).catch(function(){}):Promise.resolve();
+ p.then(function(){dropSession();location.replace("/login")})}
+function route(){
+ var id=pageId();var pg=PAGES.filter(function(p){return p.id===id})[0]||PAGES[0];
+ document.querySelectorAll(".pc-side a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===pg.id)});
+ document.body.classList.remove("nav-open");clear(VIEW);window.scrollTo(0,0);
+ VIEW.appendChild(h("div",{class:"pc-empty",text:t("loading")}));
+ Promise.resolve().then(function(){var box=h("div");return Promise.resolve(pg.fn(box,ctx)).then(function(){return box})})
+ .then(function(box){if(pageId()!==pg.id&&PAGES.some(function(p){return p.id===pageId()}))return;clear(VIEW);VIEW.appendChild(box)})
+ .catch(function(e){if(e&&(e.message==="nosession"||e.message==="expired")){dropSession();goLogin();return}
+  clear(VIEW);VIEW.appendChild(card(t("error"),h("p",{text:errText(e)}),h("div",{class:"pc-mact"},btn(t("retry"),route))))})}
+function head(title,sub,right){return h("div",null,h("div",{class:"pc-h"},h("h1",{text:title}),right||null),sub?h("p",{class:"pc-sub",text:sub}):null)}
+/* ---------- shared pages: Account + forced password change ---------- */
+function validPw(a){return a.length>=8&&/[A-Za-z]/.test(a)&&/[0-9]/.test(a)}
+function changePw(newpw){return api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:newpw})}).then(parse)
+ .then(function(){return rest("profiles?id=eq."+ME.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({must_change_password:false})}).catch(function(){})})}
+function accountPage(box){
+ var name=inp("text",ME.full_name||"");name.maxLength=120;
+ var save=btn(t("save"),function(b){busy(b,rest("profiles?id=eq."+ME.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({full_name:name.value.trim()||null})}))
+  .then(function(){ME.full_name=name.value.trim();toast(t("saved"),"ok");drawShell();}).catch(function(e){toast(errText(e),"err")})},"pri");
+ box.appendChild(head(t("a_title")));
+ box.appendChild(card(null,h("div",{class:"pc-f"},field(t("a_email"),h("input",{value:ME.email||"",disabled:true})),ME.login_id?field(t("a_uid"),h("input",{value:ME.login_id,disabled:true})):null,field(t("a_name"),name),h("div",{class:"pc-mact"},save))));
+ var p1=inp("password"),p2=inp("password");p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});
+ var go=btn(t("a_pw"),function(b){er.textContent="";if(!validPw(p1.value)){er.textContent=t("a_pwweak");return}if(p1.value!==p2.value){er.textContent=t("a_pwmis");return}
+  busy(b,changePw(p1.value)).then(function(){p1.value=p2.value="";toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
+ box.appendChild(card(t("a_pw"),h("div",{class:"pc-f"},field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er,h("div",{class:"pc-mact"},go))))}
+function forcePw(){
+ var p1=inp("password"),p2=inp("password");p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});var m;
+ var go=btn(t("a_pw"),function(b){er.textContent="";if(!validPw(p1.value)){er.textContent=t("a_pwweak");return}if(p1.value!==p2.value){er.textContent=t("a_pwmis");return}
+  busy(b,changePw(p1.value)).then(function(){ME.must_change_password=false;m.close();toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
+ m=modal(t("force_t"),h("div",{class:"pc-f"},h("p",{text:t("force_p")}),field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er),[go]);m.lock=true}
+/* ---------- boot ---------- */
+function showCenter(title,text,actions){var app=$("#app");clear(app);var c=h("div",{class:"pc-center"},h("div",{class:"pc-logo"},h("img",{src:"/logo-light.png",alt:""}),"GESOMP"),h("h1",{text:title}),h("p",{text:text}));
+ var a=h("div",{class:"pc-mact",style:"justify-content:center"});(actions||[]).forEach(function(x){a.appendChild(x)});c.appendChild(a);app.appendChild(c);var sp=$("#splash");if(sp)sp.remove()}
+function start(pages){
+ PAGES=pages.concat([{id:"account",ico:"👤",k:"n_account",fn:accountPage,hidden:true}]);
+ if(!loadSession()){goLogin();return}
+ Promise.all([rpc("my_workspaces"),rpc("my_profile")]).then(function(a){
+  WS=a[0]||[];ME=a[1]||{};
+  var want=sget(sessionStorage,"gesomp_workspace");
+  CUR=WS.filter(function(w){return w.membership_id===want&&w.portal_key===PORTAL})[0]||WS.filter(function(w){return w.portal_key===PORTAL})[0];
+  if(!CUR){showCenter(t("denied_t"),t("denied_p"),[btn(t("back_login"),function(){goLogin(true)},"pri")]);return}
+  sset(sessionStorage,"gesomp_workspace",CUR.membership_id);
+  ctx={rpc:rpc,rest:rest,cur:CUR,me:ME,ws:WS};
+  drawShell();var sp=$("#splash");if(sp)sp.remove();
+  PAGES.filter(function(p){return p.hidden}).forEach(function(p){var l=document.querySelector('.pc-side a[data-p="'+p.id+'"]');if(l)l.remove()});
+  window.addEventListener("hashchange",route);route();
+  if(ME.must_change_password)forcePw();
+ }).catch(function(e){
+  if(e&&(e.message==="nosession"||e.message==="expired"||e.status===401)){dropSession();goLogin();return}
+  showCenter(t("error"),errText(e),[btn(t("retry"),function(){location.reload()},"pri")])})}
+window.GP={h:h,add:add,clear:clear,t:t,tn:tn,addDict:addDict,rpc:rpc,rest:rest,toast:toast,badge:badge,stBadge:stBadge,btn:btn,busy:busy,fmt:fmt,fmtT:fmtT,card:card,stat:stat,table:table,modal:modal,ask:ask,field:field,inp:inp,sel:sel,copyText:copyText,head:head,errText:errText,start:start,lang:function(){return LANG},route:route};
+})();
+
+</script>
+<script>
+/* ===================== SUPER ADMIN PORTAL pages ===================== */
+(function(){var G=GP,h=G.h,t=G.t;
+G.addDict({
+n_schools:["Schools","Dugsiyada","المدارس"],n_companies:["Groups","Group-yada","المجموعات"],n_users:["Users","Isticmaalayaasha","المستخدمون"],n_invites:["Invitations","Casuumaadaha","الدعوات"],
+n_sub:["SubAdmins","SubAdmins","المشرفون الفرعيون"],n_portals:["Portals","Portal-ada","البوابات"],n_audit:["Activity log","Diiwaanka dhaqdhaqaaqa","سجل النشاط"],
+d_title:["Platform overview","Soo koobid guud","نظرة عامة"],d_schools:["Schools","Dugsiyada","المدارس"],d_pending:["Waiting for approval","Sugaya ogolaansho","بانتظار الموافقة"],d_active:["Active schools","Dugsiyada firfircoon","مدارس نشطة"],
+d_susp:["Suspended","La hakiyay","موقوفة"],d_comp:["Companies","Shirkadaha","الشركات"],d_users:["People","Dadka","الأشخاص"],d_sub:["SubAdmins","SubAdmins","مشرفون فرعيون"],d_inv:["Open invitations","Casuumaado furan","دعوات مفتوحة"],
+d_recent:["Recent activity","Dhaqdhaqaaqii u dambeeyay","النشاط الأخير"],d_review:["Review pending schools","Dib u eeg dugsiyada sugaya","راجع المدارس المعلّقة"],
+s_add:["Add school","Ku dar dugsi","إضافة مدرسة"],s_name:["School name","Magaca dugsiga","اسم المدرسة"],s_link:["Link to company","Ku xidh shirkad","ربط بشركة"],s_nocomp:["No company","Shirkad ma leh","بدون شركة"],
+s_activate:["Activate","Fur","تفعيل"],s_suspend:["Suspend","Hakii","إيقاف"],s_setpending:["Set pending","Dhig sugaya","اجعلها معلّقة"],s_need2:["Please enter a name (at least 2 letters).","Fadlan geli magac (ugu yaraan 2 xaraf).","أدخل اسماً (حرفان على الأقل)."],
+s_created:["School created.","Dugsiga waa la abuuray.","تم إنشاء المدرسة."],s_confsusp:["Suspend this school? Its people will not be able to open their portal.","Ma hakinaysaa dugsigan? Dadkiisu ma furi karaan portal-kooda.","إيقاف هذه المدرسة؟ لن يتمكن أفرادها من فتح بوابتهم."],
+c_add:["Add group","Ku dar group","إضافة مجموعة"],c_name:["Group name","Magaca group-ka","اسم المجموعة"],c_schools:["Schools","Dugsiyada","المدارس"],c_team:["Team","Kooxda","الفريق"],c_created:["Company created.","Shirkadda waa la abuuray.","تم إنشاء الشركة."],
+u_search:["Search name, email or user ID...","Raadi magac, email ama user ID...","ابحث بالاسم أو البريد أو المعرّف..."],u_roles:["Roles","Doorarka","الأدوار"],u_last:["Last sign-in","Gelitaankii u dambeeyay","آخر دخول"],u_manage:["Manage access","Maamul marinka","إدارة الوصول"],
+u_disable:["Disable","Xir","تعطيل"],u_enable:["Enable","Fur","تفعيل"],u_confdis:["Disable this person? They will not be able to open any portal.","Ma xirtaa qofkan? Ma furi karo portal kasta.","تعطيل هذا الشخص؟ لن يتمكن من فتح أي بوابة."],
+i_new:["New invitation","Casuumaad cusub","دعوة جديدة"],i_role:["Role to give","Doorka la siinayo","الدور الممنوح"],i_target:["For which school / company?","Dugsi / shirkad kee?","لأي مدرسة / شركة؟"],i_valid:["Valid for","Ansax ahaanshaha","صالحة لمدة"],
+i_make:["Create code","Abuur koodh","إنشاء رمز"],i_code:["Invitation code","Koodhka casuumaadda","رمز الدعوة"],i_once:["Copy it now. For safety it is shown only once. Send it to the person; they enter it in their account.","Koobiyee hadda. Amni darteed mar keliya ayaa la tusaa. U dir qofka; wuxuu ku galiyaa akoonkiisa.","انسخه الآن. لأمانك يظهر مرة واحدة فقط. أرسله للشخص ليُدخله في حسابه."],
+i_pick:["Choose...","Dooro...","اختر..."],i_hours:["hours","saacadood","ساعة"],i_days:["days","maalmood","أيام"],i_note:["The first Super Admin is created in the database (SQL), not here.","Super Admin-ka ugu horreeya waxaa laga sameeyaa database-ka (SQL), halkan ma aha.","يُنشأ أول مشرف عام في قاعدة البيانات (SQL) وليس هنا."],
+i_state:["State","Xaalad","الحالة"],
+b_info:["A SubAdmin only sees and does what you give them here. Invite the person first (Invitations → SubAdmin), then give authority.","SubAdmin wuxuu arkaa oo sameeyaa wixii aad halkan siiso oo keliya. Marka hore casuun qofka (Casuumaadaha → SubAdmin), kadibna sii awood.","المشرف الفرعي يرى ويفعل فقط ما تمنحه هنا. ادعُ الشخص أولاً (الدعوات ← مشرف فرعي) ثم امنحه الصلاحية."],
+b_grant:["Give authority","Sii awood","منح صلاحية"],b_who:["SubAdmin","SubAdmin","المشرف الفرعي"],b_scope:["Can do","Wuxuu sameyn karaa","يستطيع"],b_where:["Where","Halka","أين"],b_until:["Until (optional)","Ilaa (ikhtiyaari)","حتى (اختياري)"],
+sc_view:["See schools","Arag dugsiyada","عرض المدارس"],sc_appr:["Approve schools","Ogolaado dugsiyada","اعتماد المدارس"],sc_users:["See people of the schools","Arag dadka dugsiyada","عرض أفراد المدارس"],
+w_all:["All schools","Dugsiyada oo dhan","كل المدارس"],w_country:["Schools in one country","Dugsiyada hal wadan","مدارس دولة واحدة"],w_school:["One school","Hal dugsi","مدرسة واحدة"],
+b_list:["Authorities","Awoodaha","الصلاحيات"],b_revoke:["Revoke","Ka noqo","إلغاء"],b_granted:["Authority given.","Awoodda waa la siiyay.","تم منح الصلاحية."],b_none:["No SubAdmins yet.","SubAdmin weli ma jiro.","لا يوجد مشرفون فرعيون بعد."],b_pick:["Choose a SubAdmin first.","Marka hore dooro SubAdmin.","اختر مشرفاً فرعياً أولاً."],
+p_info:["These are the portals the login page can offer. Only \"Live\" portals open. Turn a portal on only after its page is uploaded.","Kuwani waa portal-ada login-ku bixin karo. Kuwa \"Shaqeynaya\" oo keliya ayaa furma. Shid portal marka bogga la geliyo oo keliya.","هذه هي البوابات التي تعرضها صفحة الدخول. تفتح البوابات \"العاملة\" فقط. فعّل البوابة بعد رفع صفحتها."],
+p_page:["Page","Bogga","الصفحة"],p_confirm:["Turn this portal on? Make sure its page is uploaded, or people will see an error.","Ma shidaysaa portal-kan? Hubi in bogga la geliyay, haddii kale dadku way arki doonaan khalad.","تفعيل هذه البوابة؟ تأكد من رفع صفحتها وإلا سيرى الناس خطأ."],
+l_action:["Action","Ficil","الإجراء"],l_by:["By","Qofka","بواسطة"],l_time:["When","Goorta","متى"],l_detail:["Details","Faahfaahin","التفاصيل"]});
+var ST=["pending","active","suspended"];
+function orgOptions(orgs,first){var o=[["",first||t("s_nocomp")]];(orgs||[]).forEach(function(x){o.push([x.id,x.name])});return o}
+/* ---- dashboard ---- */
+function dashboard(box){return Promise.all([G.rpc("sa_stats"),G.rpc("sa_audit",{p_limit:8})]).then(function(a){var s=a[0],au=a[1]||[];
+ box.appendChild(G.head(t("d_title")));
+ box.appendChild(h("div",{class:"pc-grid"},G.stat(t("d_schools"),s.schools.total),G.stat(t("d_pending"),s.schools.pending,"orange"),G.stat(t("d_active"),s.schools.active,"green"),G.stat(t("d_susp"),s.schools.suspended,"red"),
+  G.stat(t("d_comp"),s.organizations),G.stat(t("d_users"),s.users),G.stat(t("d_sub"),s.sub_admins),G.stat(t("d_inv"),s.invites_open,"orange")));
+ if(s.schools.pending>0)box.appendChild(G.card(null,h("div",{class:"pc-bar",style:"margin:0;justify-content:space-between"},h("span",{text:s.schools.pending+" - "+t("d_pending")}),h("a",{class:"pc-btn pri",href:"#/schools",text:t("d_review")}))));
+ box.appendChild(G.card(t("d_recent"),G.table([{label:t("l_time"),render:function(r){return G.fmtT(r.at)}},{label:t("l_by"),k:"actor_email"},{label:t("l_action"),k:"action"}],au)))})}
+/* ---- schools ---- */
+function schools(box){var orgs=[];var holder=h("div");var q=G.inp("search","",t("search")),st=G.sel([["",t("all")]].concat(ST.map(function(x){return [x,t("st_"+x)]})),"");
+ function load(){return G.rpc("sa_list_schools",{p_search:q.value.trim()||null,p_status:st.value||null}).then(function(rows){G.clear(holder);
+  holder.appendChild(G.table([{label:t("name"),render:function(r){return h("b",{text:r.name})}},{label:t("country"),render:function(r){return [r.country,r.city].filter(Boolean).join(" / ")}},
+   {label:t("company"),k:"organization_name"},{label:t("members"),k:"members"},{label:t("status"),render:function(r){return G.stBadge(r.status)}},{label:t("created"),render:function(r){return G.fmt(r.created_at)}},
+   {label:t("actions"),acts:true,render:function(r){var a=[];
+    if(r.status!=="active")a.push(G.btn(t("s_activate"),function(b){G.busy(b,G.rpc("sa_set_school_status",{p_school:r.id,p_status:"active"})).then(load).catch(err)},"sm"));
+    if(r.status!=="suspended")a.push(G.btn(t("s_suspend"),function(b){G.ask(t("s_confsusp")).then(function(ok){if(ok)G.busy(b,G.rpc("sa_set_school_status",{p_school:r.id,p_status:"suspended"})).then(load).catch(err)})},"sm bad"));
+    if(r.status==="active")a.push(G.btn(t("s_setpending"),function(b){G.busy(b,G.rpc("sa_set_school_status",{p_school:r.id,p_status:"pending"})).then(load).catch(err)},"sm"));
+    a.push(G.btn(t("s_link"),function(){linkOrg(r)},"sm"));return a}}],rows))})}
+ function err(e){G.toast(G.errText(e),"err")}
+ function linkOrg(r){var s=G.sel(orgOptions(orgs),r.organization_id||"");var m;m=G.modal(t("s_link"),h("div",{class:"pc-f"},G.field(t("company"),s)),[G.btn(t("cancel"),function(){m.close()}),G.btn(t("save"),function(b){G.busy(b,G.rpc("sa_link_school_org",{p_school:r.id,p_org:s.value||null})).then(function(){m.close();G.toast(t("saved"),"ok");load()}).catch(err)},"pri")])}
+ function addSchool(){var n=G.inp("text"),co=G.inp("text"),ci=G.inp("text"),s=G.sel(ST.map(function(x){return [x,t("st_"+x)]}),"active"),o=G.sel(orgOptions(orgs),"");var er=h("div",{class:"pc-err"});var m;
+  m=G.modal(t("s_add"),h("div",{class:"pc-f"},G.field(t("s_name"),n),h("div",{class:"row2"},G.field(t("country"),co),G.field(t("city"),ci)),h("div",{class:"row2"},G.field(t("status"),s),G.field(t("company"),o)),er),
+  [G.btn(t("cancel"),function(){m.close()}),G.btn(t("create"),function(b){er.textContent="";if(n.value.trim().length<2){er.textContent=t("s_need2");return}
+   G.busy(b,G.rpc("sa_create_school",{p_name:n.value,p_country:co.value,p_city:ci.value,p_status:s.value,p_org:o.value||null})).then(function(){m.close();G.toast(t("s_created"),"ok");load()}).catch(function(e){er.textContent=G.errText(e)})},"pri")])}
+ box.appendChild(G.head(t("n_schools"),null,G.btn("+ "+t("s_add"),addSchool,"pri")));
+ var bar=h("div",{class:"pc-bar"},q,st);var tm;q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(load,300)});st.addEventListener("change",load);
+ box.appendChild(G.card(null,bar,holder));
+ return G.rpc("sa_list_orgs").then(function(o){orgs=o||[]}).catch(function(){}).then(load)}
+/* ---- companies ---- */
+function companies(box){var holder=h("div");function err(e){G.toast(G.errText(e),"err")}
+ function load(){return G.rpc("sa_list_orgs").then(function(rows){G.clear(holder);holder.appendChild(G.table([{label:t("name"),render:function(r){return h("b",{text:r.name})}},{label:t("rq_orgtype"),render:function(r){return t("ot_"+(r.org_type||"company"))}},{label:t("country"),k:"country"},{label:t("c_schools"),k:"schools"},{label:t("c_team"),k:"members"},
+  {label:t("status"),render:function(r){return G.stBadge(r.status)}},{label:t("created"),render:function(r){return G.fmt(r.created_at)}},
+  {label:t("actions"),acts:true,render:function(r){return [r.status!=="active"?G.btn(t("s_activate"),function(b){G.busy(b,G.rpc("sa_set_org_status",{p_org:r.id,p_status:"active"})).then(load).catch(err)},"sm"):null,
+   r.status!=="suspended"?G.btn(t("s_suspend"),function(b){G.ask(t("s_confsusp")).then(function(ok){if(ok)G.busy(b,G.rpc("sa_set_org_status",{p_org:r.id,p_status:"suspended"})).then(load).catch(err)})},"sm bad"):null]}}],rows))})}
+ function add(){var n=G.inp("text"),c=G.inp("text"),ty=G.sel(["company","ngo","foundation","school_network","government","other"].map(function(x){return [x,t("ot_"+x)]}),"company");var er=h("div",{class:"pc-err"});var m;m=G.modal(t("c_add"),h("div",{class:"pc-f"},G.field(t("c_name"),n),G.field(t("rq_orgtype"),ty),G.field(t("country"),c),er),[G.btn(t("cancel"),function(){m.close()}),
+  G.btn(t("create"),function(b){er.textContent="";if(n.value.trim().length<2){er.textContent=t("s_need2");return}G.busy(b,G.rpc("sa_create_org",{p_name:n.value,p_country:c.value,p_type:ty.value})).then(function(){m.close();G.toast(t("c_created"),"ok");load()}).catch(function(e){er.textContent=G.errText(e)})},"pri")])}
+ box.appendChild(G.head(t("n_companies"),null,G.btn("+ "+t("c_add"),add,"pri")));box.appendChild(G.card(null,holder));return load()}
+/* ---- users ---- */
+function users(box){var holder=h("div");var q=G.inp("search","",t("u_search"));function err(e){G.toast(G.errText(e),"err")}
+ function manage(u){var list=h("ul",{class:"pc-list"});function draw(){G.clear(list);(u.roles||[]).forEach(function(r){var li=h("li",null,h("div",null,h("b",{text:t("r_"+r.role)}),h("br"),h("small",{text:r.school||r.company||"-"})),
+   h("div",{class:"acts"},G.stBadge(r.status),G.btn(r.status==="active"?t("u_disable"):t("u_enable"),function(b){var ns=r.status==="active"?"disabled":"active";G.busy(b,G.rpc("sa_set_membership_status",{p_membership:r.id,p_status:ns})).then(function(){r.status=ns;draw();G.toast(t("saved"),"ok")}).catch(err)},"sm")));list.appendChild(li)})}
+  draw();var m=G.modal(t("u_manage")+" - "+(u.email||""),list,[G.btn(t("close"),function(){m.close();load()})])}
+ function load(){return G.rpc("sa_list_users",{p_search:q.value.trim()||null}).then(function(rows){G.clear(holder);holder.appendChild(G.table([
+  {label:t("name"),render:function(r){return [h("b",{text:r.full_name||"-"}),h("br"),h("small",{text:r.email})]}},{label:"User ID",k:"login_id"},
+  {label:t("u_roles"),render:function(r){return h("div",{class:"pc-chips"},(r.roles||[]).map(function(x){return G.badge(t("r_"+x.role),x.status==="active"?"blue":"bad")}))}},
+  {label:t("status"),render:function(r){return G.stBadge(r.status)}},{label:t("u_last"),render:function(r){return G.fmt(r.last_login_at)}},
+  {label:t("actions"),acts:true,render:function(r){return [G.btn(t("u_manage"),function(){manage(r)},"sm"),G.btn(r.status==="active"?t("u_disable"):t("u_enable"),function(b){
+    var go=function(){G.busy(b,G.rpc("sa_set_user_status",{p_user:r.id,p_status:r.status==="active"?"disabled":"active"})).then(load).catch(err)};
+    if(r.status==="active")G.ask(t("u_confdis")).then(function(ok){if(ok)go()});else go()},"sm "+(r.status==="active"?"bad":""))]}}],rows))})}
+ var tm;q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(load,300)});
+ box.appendChild(G.head(t("n_users")));box.appendChild(G.card(null,h("div",{class:"pc-bar"},q),holder));return load()}
+/* ---- invitations ---- */
+var ROLES=["sub_admin","company","school_owner","school_admin","teacher","accountant","student","parent"];
+function invites(box){var schools=[],orgs=[];var holder=h("div");function err(e){G.toast(G.errText(e),"err")}
+ var role=G.sel([["",t("i_pick")]].concat(ROLES.map(function(r){return [r,t("r_"+r)]})),""),target=G.sel([["",t("i_pick")]],""),hours=G.sel([["24","24 "+t("i_hours")],["72","3 "+t("i_days")],["168","7 "+t("i_days")],["720","30 "+t("i_days")]],"72");
+ var tw=h("div");var er=h("div",{class:"pc-err"});
+ function needs(){return role.value==="company"?"org":(role.value&&role.value!=="sub_admin"?"school":"")}
+ function drawTarget(){G.clear(tw);var n=needs();if(!n)return;G.clear(target);var opts=n==="org"?orgs:schools;target.appendChild(h("option",{value:"",text:t("i_pick")}));opts.forEach(function(x){target.appendChild(h("option",{value:x.id,text:x.name}))});tw.appendChild(G.field(t("i_target"),target))}
+ role.addEventListener("change",drawTarget);
+ function make(b){er.textContent="";if(!role.value){er.textContent=t("i_pick");return}var n=needs();if(n&&!target.value){er.textContent=t("i_target");return}
+  G.busy(b,G.rpc("create_invitation",{p_role:role.value,p_school:n==="school"?target.value:null,p_hours:parseInt(hours.value,10),p_org:n==="org"?target.value:null})).then(function(code){
+   var m;var cp=G.btn(t("copy"),function(x){G.copyText(code,function(){x.textContent=t("copied")})},"pri");m=G.modal(t("i_code"),h("div",null,h("div",{class:"pc-code",text:code}),h("div",{class:"pc-note",text:t("i_once")})),[cp,G.btn(t("close"),function(){m.close()})]);m.lock=true;load()}).catch(function(e){er.textContent=G.errText(e)})}
+ function load(){return G.rpc("sa_list_invitations").then(function(rows){G.clear(holder);holder.appendChild(G.table([{label:t("role"),render:function(r){return t("r_"+r.role)}},{label:t("school")+" / "+t("company"),render:function(r){return r.school_name||r.company_name}},
+  {label:t("i_state"),render:function(r){return G.stBadge(r.state)}},{label:t("expires"),render:function(r){return G.fmtT(r.expires_at)}},{label:t("created"),render:function(r){return G.fmt(r.created_at)}}],rows))})}
+ box.appendChild(G.head(t("n_invites")));
+ box.appendChild(G.card(t("i_new"),h("div",{class:"pc-f"},h("div",{class:"row2"},G.field(t("i_role"),role),G.field(t("i_valid"),hours)),tw,er,h("div",{class:"pc-note",text:t("i_note")}),h("div",{class:"pc-mact"},G.btn(t("i_make"),make,"pri")))));
+ box.appendChild(G.card(null,holder));
+ return Promise.all([G.rpc("sa_list_schools",{p_search:null,p_status:null}),G.rpc("sa_list_orgs")]).then(function(a){schools=a[0]||[];orgs=a[1]||[]}).then(load)}
+/* ---- subadmins & authority ---- */
+function subadmins(box){var subs=[],schools=[];var holder=h("div");function err(e){G.toast(G.errText(e),"err")}
+ var who=G.sel([["",t("i_pick")]],""),sc=G.sel([["schools.view",t("sc_view")],["schools.approve",t("sc_appr")],["users.view",t("sc_users")]],"schools.view"),
+  wh=G.sel([["all",t("w_all")],["country",t("w_country")],["school",t("w_school")]],"all"),ww=h("div"),until=G.inp("date"),er=h("div",{class:"pc-err"});var country=G.inp("text","",t("country")),sch=G.sel([["",t("i_pick")]],"");
+ function drawW(){G.clear(ww);if(wh.value==="country")ww.appendChild(country);if(wh.value==="school"){G.clear(sch);sch.appendChild(h("option",{value:"",text:t("i_pick")}));schools.forEach(function(s){sch.appendChild(h("option",{value:s.id,text:s.name}))});ww.appendChild(sch)}}
+ wh.addEventListener("change",drawW);
+ function grant(b){er.textContent="";if(!who.value){er.textContent=t("b_pick");return}if(wh.value==="school"&&!sch.value){er.textContent=t("i_pick");return}if(wh.value==="country"&&!country.value.trim()){er.textContent=t("country");return}
+  G.busy(b,G.rpc("sa_grant_authority",{p_user:who.value,p_scope:sc.value,p_school:wh.value==="school"?sch.value:null,p_country:wh.value==="country"?country.value:null,p_expires:until.value?new Date(until.value+"T23:59:59").toISOString():null})).then(function(){G.toast(t("b_granted"),"ok");load()}).catch(function(e){er.textContent=G.errText(e)})}
+ function load(){return G.rpc("sa_list_authorities").then(function(rows){G.clear(holder);holder.appendChild(G.table([{label:t("b_who"),render:function(r){return [h("b",{text:r.full_name||r.email}),h("br"),h("small",{text:r.email})]}},
+  {label:t("b_scope"),render:function(r){return t(r.scope==="schools.view"?"sc_view":r.scope==="schools.approve"?"sc_appr":"sc_users")}},{label:t("b_where"),render:function(r){return r.school_name||r.country||t("w_all")}},
+  {label:t("expires"),render:function(r){return r.expires_at?G.fmt(r.expires_at):"-"}},
+  {label:t("status"),render:function(r){var ex=r.expires_at&&new Date(r.expires_at)<new Date();return G.stBadge(r.revoked_at?"revoked":ex?"expired":"active")}},
+  {label:t("actions"),acts:true,render:function(r){return r.revoked_at?null:G.btn(t("b_revoke"),function(b){G.busy(b,G.rpc("sa_revoke_authority",{p_id:r.id})).then(load).catch(err)},"sm bad")}}],rows))})}
+ box.appendChild(G.head(t("n_sub")));box.appendChild(h("p",{class:"pc-sub",text:t("b_info")}));
+ var cardG=G.card(t("b_grant"),h("div",{class:"pc-f"},h("div",{class:"row2"},G.field(t("b_who"),who),G.field(t("b_scope"),sc)),h("div",{class:"row2"},G.field(t("b_where"),wh),G.field(t("b_until"),until)),ww,er,h("div",{class:"pc-mact"},G.btn(t("b_grant"),grant,"pri"))));
+ box.appendChild(cardG);box.appendChild(G.card(t("b_list"),holder));
+ return Promise.all([G.rpc("sa_list_subadmins"),G.rpc("sa_list_schools",{p_search:null,p_status:null})]).then(function(a){subs=a[0]||[];schools=a[1]||[];subs.forEach(function(s){who.appendChild(h("option",{value:s.id,text:(s.full_name?s.full_name+" - ":"")+s.email}))});
+  if(!subs.length)cardG.insertBefore(h("div",{class:"pc-note",text:t("b_none")}),cardG.children[1])}).then(load)}
+/* ---- portals ---- */
+function portals(box){return G.rest("portals?select=*&order=sort").then(function(rows){
+ box.appendChild(G.head(t("n_portals")));box.appendChild(h("p",{class:"pc-sub",text:t("p_info")}));
+ box.appendChild(G.card(null,G.table([{label:t("name"),render:function(r){return h("b",{text:G.tn(r.name)})}},{label:t("role"),render:function(r){return t("r_"+r.role)}},{label:t("p_page"),render:function(r){return h("code",{text:r.path})}},
+  {label:t("status"),render:function(r){var s=G.sel([["live",t("st_live")],["soon",t("st_soon")],["off",t("st_off")]],r.status);s.addEventListener("change",function(){var go=function(){G.rest("portals?key=eq."+encodeURIComponent(r.key),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:s.value})}).then(function(){r.status=s.value;G.toast(t("saved"),"ok")}).catch(function(e){s.value=r.status;G.toast(G.errText(e),"err")})};
+   if(s.value==="live")G.ask(t("p_confirm")).then(function(ok){if(ok)go();else s.value=r.status});else go()});return s}}],rows)))})}
+/* ---- audit ---- */
+function audit(box){return G.rpc("sa_audit",{p_limit:200}).then(function(rows){box.appendChild(G.head(t("n_audit")));
+ box.appendChild(G.card(null,G.table([{label:t("l_time"),render:function(r){return G.fmtT(r.at)}},{label:t("l_by"),k:"actor_email"},{label:t("l_action"),k:"action"},{label:t("l_detail"),render:function(r){var d=r.detail||{};var s=Object.keys(d).map(function(k){return k+": "+String(d[k]).slice(0,36)}).join(", ");return h("small",{text:s})}}],rows)))})}
+G.addDict({n_requests:["Requests","Codsiyada","الطلبات"],rq_info:["People who asked for a School Owner, School Admin or Group account. Check the details, then approve or reject.","Dadka codsaday akoon School Owner, School Admin ama Group. Hubi xogta, kadibna ogolow ama diid.","أشخاص طلبوا حساب مالك مدرسة أو مدير مدرسة أو مجموعة. تحقق من البيانات ثم وافق أو ارفض."],
+rq_pending:["Pending","La sugayo","معلّقة"],rq_approved:["Approved","La ogolaaday","مقبولة"],rq_rejected:["Rejected","La diiday","مرفوضة"],rq_all:["All","Dhammaan","الكل"],
+rq_type:["Type","Nooca","النوع"],rq_t_school_owner:["School Owner","School Owner","مالك مدرسة"],rq_t_school_admin:["School Admin","School Admin","مدير مدرسة"],rq_t_group:["Group","Group","مجموعة"],
+rq_who:["Person","Qofka","الشخص"],rq_what:["Wants","Wuxuu rabaa","يريد"],rq_where:["Place","Meesha","المكان"],rq_review:["Review","Eeg","مراجعة"],rq_approve:["Approve","Ogolow","موافقة"],rq_reject:["Reject","Diid","رفض"],
+rq_note:["Note for the person (optional)","Fariin qofka loogu dhiibayo (ikhtiyaari)","ملاحظة للشخص (اختياري)"],rq_pick:["Which school will this person manage?","Dugsiga uu maamulayo kee yahay?","أي مدرسة سيديرها؟"],
+rq_done:["Done.","Waa la dhammeeyay.","تم."],rq_none:["No requests.","Codsi ma jiro.","لا توجد طلبات."],rq_phone:["Phone","Taleefan","الهاتف"],rq_orgtype:["Group type","Nooca Group-ka","نوع المجموعة"],
+ot_company:["Company","Shirkad","شركة"],ot_ngo:["NGO / Charity","Urur samafal (NGO)","منظمة غير ربحية"],ot_foundation:["Foundation","Fondation","مؤسسة"],ot_school_network:["School network","Shabakad dugsiyo","شبكة مدارس"],ot_government:["Ministry / Government","Wasaarad / Dawlad","وزارة / حكومة"],ot_other:["Other","Kale","أخرى"]});
+function requestsPage(box){return requests(box,{listFn:"sa_list_requests",reviewFn:"sa_review_request",loadSchools:function(){return G.rpc("sa_list_schools",{p_search:null,p_status:"active"})}})}
+function requests(box,ctx){var holder=h("div"),stSel=G.sel([["pending",t("rq_pending")],["approved",t("rq_approved")],["rejected",t("rq_rejected")],["",t("rq_all")]],"pending");
+ function err(e){G.toast(G.errText(e),"err")}
+ function review(r){var note=G.inp("text","",""),er=h("div",{class:"pc-err"}),sch=null,m;
+  var body=h("div",{class:"pc-f"},h("p",null,h("b",{text:(r.full_name||"-")+" "}),h("small",{text:r.email})),
+   h("p",{text:t("rq_t_"+r.req_type)+" - "+(r.school_name||r.org_name||"")+(r.org_type?" ("+t("ot_"+r.org_type)+")":"")}),
+   h("p",null,h("small",{text:[r.country,r.city].filter(Boolean).join(" / ")+(r.phone?"  -  "+r.phone:"")})),r.note?h("p",{text:r.note}):null);
+  var go=function(ok){return function(b){er.textContent="";var args={p_id:r.id,p_approve:ok,p_note:note.value||null,p_school:sch?(sch.value||null):null};
+   if(ok&&r.req_type==="school_admin"&&!args.p_school){er.textContent=t("rq_pick");return}
+   G.busy(b,G.rpc(ctx.reviewFn,args)).then(function(){m.close();G.toast(t("rq_done"),"ok");load()}).catch(function(e){er.textContent=G.errText(e)})}};
+  (r.req_type==="school_admin"?ctx.loadSchools():Promise.resolve([])).then(function(list){
+   if(r.req_type==="school_admin"){sch=G.sel([["",t("i_pick")]].concat(list.map(function(s){return [s.id,s.name+(s.country?" ("+s.country+")":"")]})),"");body.appendChild(G.field(t("rq_pick"),sch))}
+   body.appendChild(G.field(t("rq_note"),note));body.appendChild(er);
+   m=G.modal(t("rq_review"),body,[G.btn(t("cancel"),function(){m.close()}),G.btn(t("rq_reject"),go(false),"bad"),G.btn(t("rq_approve"),go(true),"pri")])}).catch(err)}
+ function load(){return G.rpc(ctx.listFn,{p_status:stSel.value||null}).then(function(rows){G.clear(holder);holder.appendChild(G.table([
+  {label:t("rq_who"),render:function(r){return [h("b",{text:r.full_name||"-"}),h("br"),h("small",{text:r.email})]}},{label:t("rq_type"),render:function(r){return t("rq_t_"+r.req_type)}},
+  {label:t("rq_what"),render:function(r){return r.school_name||r.org_name}},{label:t("rq_where"),render:function(r){return [r.country,r.city].filter(Boolean).join(" / ")}},
+  {label:t("created"),render:function(r){return G.fmt(r.created_at)}},{label:t("status"),render:function(r){return G.stBadge(r.status)}},
+  {label:t("actions"),acts:true,render:function(r){return r.can_review?G.btn(t("rq_review"),function(){review(r)},"sm pri"):null}}],rows))})}
+ stSel.addEventListener("change",load);box.appendChild(G.head(t("n_requests")));box.appendChild(h("p",{class:"pc-sub",text:t("rq_info")}));box.appendChild(G.card(null,h("div",{class:"pc-bar"},stSel),holder));return load()}
+
+GP.start([{id:"dashboard",ico:"▦",k:"n_dashboard",fn:dashboard},{id:"schools",ico:"▤",k:"n_schools",fn:schools},{id:"companies",ico:"▣",k:"n_companies",fn:companies},{id:"users",ico:"♙",k:"n_users",fn:users},
+ {id:"requests",ico:"✋",k:"n_requests",fn:requestsPage},{id:"invites",ico:"✉",k:"n_invites",fn:invites},{id:"subadmins",ico:"◈",k:"n_sub",fn:subadmins},{id:"portals",ico:"⬡",k:"n_portals",fn:portals},{id:"audit",ico:"☰",k:"n_audit",fn:audit}]);
+})();
+
+</script></body></html>
