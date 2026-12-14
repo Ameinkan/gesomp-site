@@ -46,7 +46,7 @@ a_pwweak:["Password must be at least 8 characters with letters and numbers.","Er
 a_pwmis:["The two passwords do not match.","Labada eray ma isle'eg yihiin.","كلمتا المرور غير متطابقتين."],a_pwok:["Password changed.","Erayga sirta waa la beddelay.","تم تغيير كلمة المرور."],
 force_t:["Please choose a new password","Fadlan dooro eray sir cusub","يرجى اختيار كلمة مرور جديدة"],force_p:["For your security you must change the temporary password before you continue.","Amni darteed waa inaad beddesho erayga sirta ku-meel-gaarka ah ka hor intaadan sii socon.","لأمانك يجب تغيير كلمة المرور المؤقتة قبل المتابعة."],
 confirm:["Please confirm","Fadlan xaqiiji","يرجى التأكيد"],yes:["Yes","Haa","نعم"],
-nt_title:["Notifications","Ogeysiisyada","الإشعارات"],nt_none:["No notifications.","Ogeysiis ma jiro.","لا توجد إشعارات."],nt_markall:["Mark all as read","Ku calaamadi dhammaan la akhriyay","تحديد الكل كمقروء"],
+srch:["Search...","Raadi...","بحث..."],m_nores:["Nothing found.","Waxba lama helin.","لا نتائج."],nt_title:["Notifications","Ogeysiisyada","الإشعارات"],nt_none:["No notifications.","Ogeysiis ma jiro.","لا توجد إشعارات."],nt_markall:["Mark all as read","Ku calaamadi dhammaan la akhriyay","تحديد الكل كمقروء"],
 nt_request_approved:["Your request was approved","Codsigaaga waa la ogolaaday","تمت الموافقة على طلبك"],nt_request_rejected:["Your request was not approved","Codsigaaga lama ogolaan","لم تتم الموافقة على طلبك"],nt_request_new:["New request waiting for review","Codsi cusub ayaa sugaya eegis","طلب جديد بانتظار المراجعة"],
 nt_note:["Note","Fariin","ملاحظة"],csv:["Export CSV","Dhoofi CSV","تصدير CSV"],
 m_title:["Two-step security","Amniga labo-tallaabo","الأمان بخطوتين"],m_info:["Ask for a 6-digit code from an authenticator app (Google Authenticator, Authy, Microsoft Authenticator) every time you sign in.","Weydii koodh 6 lambar ah oo ka imaanaya app-ka xaqiijinta (Google Authenticator, Authy, Microsoft Authenticator) mar kasta oo aad gasho.","اطلب رمزاً من 6 أرقام من تطبيق المصادقة عند كل تسجيل دخول."],
@@ -133,12 +133,25 @@ function drawShell(){
  var ub=h("button",{type:"button",class:"pc-ibtn","aria-haspopup":"true",text:"👤",onclick:function(e){e.stopPropagation();menu.classList.toggle("open")}});
  document.addEventListener("click",function(){menu.classList.remove("open")});
  var top=h("header",{class:"pc-top"},burger,h("a",{class:"pc-logo",href:"/",style:"text-decoration:none;color:inherit"},h("img",{class:"lg-l",src:"/logo-light.png",alt:""}),"GESOMP"),
-  h("div",{class:"pc-chip"},h("b",{text:tn(CUR.portal_name)||t("r_"+CUR.role)}),h("span",{text:wsLabel()})),h("div",{class:"pc-sp"}),bellBtn(),langSel,tb,h("div",{class:"pc-user"},ub,menu));
+  h("div",{class:"pc-chip"},h("b",{text:tn(CUR.portal_name)||t("r_"+CUR.role)}),h("span",{text:wsLabel()})),searchBox(),h("div",{class:"pc-sp"}),bellBtn(),langSel,tb,h("div",{class:"pc-user"},ub,menu));
  var nav=h("nav",{class:"pc-side","aria-label":"Menu"});
- PAGES.forEach(function(p){nav.appendChild(h("a",{href:"#/"+p.id,"data-p":p.id},h("span",{class:"ic",text:p.ico}),t(p.k)))});
+ nav.appendChild(h("a",{class:"pc-brand",href:"/","aria-label":"GESOMP",style:"padding:0"}));
+ PAGES.forEach(function(p){if(p.sec)nav.appendChild(h("div",{class:"pc-sec",text:t(p.sec)}));nav.appendChild(h("a",{href:"#/"+p.id,"data-p":p.id},h("span",{class:"ic",text:p.ico}),t(p.k)))});
  VIEW=h("main",{class:"pc-main",id:"view"});
  app.appendChild(top);app.appendChild(h("div",{class:"pc-wrap"},nav,VIEW));app.appendChild(h("div",{class:"pc-back",onclick:function(){document.body.classList.remove("nav-open")}}));
 }
+
+/* ---------- search (pages + tools) ---------- */
+var SEARCHX=[];
+function searchBox(){var inp=h("input",{type:"search",placeholder:t("srch"),"aria-label":t("srch"),autocomplete:"off"});var box=h("div",{class:"pc-sr"});
+ function run(){var q=inp.value.trim().toLowerCase();clear(box);if(!q){box.classList.remove("open");return}
+  var all=PAGES.filter(function(p){return !p.hidden}).map(function(p){return{n:t(p.k),h:"#/"+p.id,s:""}}).concat(SEARCHX.map(function(x){return{n:x.n,h:x.h,s:x.s}}));
+  var m=all.filter(function(x){return x.n.toLowerCase().indexOf(q)>-1}).slice(0,12);
+  if(!m.length)box.appendChild(h("div",{class:"pc-empty",text:t("m_nores")||t("d_none")}));
+  m.forEach(function(x){box.appendChild(h("a",{href:x.h,onclick:function(){box.classList.remove("open");inp.value=""}},h("span",{text:x.n}),h("small",{text:x.s})))});box.classList.add("open")}
+ inp.addEventListener("input",run);inp.addEventListener("keydown",function(e){if(e.key==="Enter"){var a=box.querySelector("a");if(a){location.hash=a.getAttribute("href");box.classList.remove("open");inp.value=""}}});
+ document.addEventListener("click",function(e){if(!box.contains(e.target)&&e.target!==inp)box.classList.remove("open")});
+ return h("div",{class:"pc-srch"},inp,box)}
 function btn0(txt,fn,cls){return h("button",{type:"button",class:cls||"",text:txt,onclick:fn})}
 function signOut(){var s=loadSession();var p=s?fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+s.access_token}}).catch(function(){}):Promise.resolve();
  p.then(function(){dropSession();location.replace("/login")})}
@@ -236,7 +249,7 @@ function start(pages){
  }).catch(function(e){
   if(e&&(e.message==="nosession"||e.message==="expired"||e.status===401)){dropSession();goLogin();return}
   showCenter(t("error"),errText(e),[btn(t("retry"),function(){location.reload()},"pri")])})}
-window.GP={h:h,add:add,clear:clear,t:t,tn:tn,addDict:addDict,rpc:rpc,rest:rest,toast:toast,badge:badge,stBadge:stBadge,btn:btn,busy:busy,fmt:fmt,fmtT:fmtT,card:card,stat:stat,table:table,modal:modal,ask:ask,field:field,inp:inp,sel:sel,copyText:copyText,head:head,errText:errText,start:start,lang:function(){return LANG},route:route,mfaList:mfaList,aal:aalNow};
+window.GP={h:h,add:add,clear:clear,t:t,tn:tn,addDict:addDict,rpc:rpc,rest:rest,toast:toast,badge:badge,stBadge:stBadge,btn:btn,busy:busy,fmt:fmt,fmtT:fmtT,card:card,stat:stat,table:table,modal:modal,ask:ask,field:field,inp:inp,sel:sel,copyText:copyText,head:head,errText:errText,start:start,lang:function(){return LANG},route:route,mfaList:mfaList,aal:aalNow,searchAdd:function(a){SEARCHX=a}};
 })();
 
 </script>
@@ -244,6 +257,10 @@ window.GP={h:h,add:add,clear:clear,t:t,tn:tn,addDict:addDict,rpc:rpc,rest:rest,t
 /* ===================== SUPER ADMIN PORTAL pages ===================== */
 (function(){var G=GP,h=G.h,t=G.t;
 G.addDict({
+n_owners:["School Owners","Milkiilayaasha Dugsiyada","أصحاب المدارس"],n_tools:["All tools","Dhammaan qalabka","كل الأدوات"],
+sec_main:["Workspace","Goobta shaqada","مساحة العمل"],sec_people:["People & access","Dadka iyo marinka","الأشخاص والوصول"],sec_sys:["System","Nidaamka","النظام"],
+o_none:["No school owners yet.","Weli milkiile dugsi ma jiro.","لا يوجد أصحاب مدارس بعد."],o_school:["School","Dugsi","المدرسة"],o_name:["Name","Magac","الاسم"],o_email:["Email","Email","البريد"],o_status:["Status","Xaalad","الحالة"],
+tl_soon:["Coming soon","Dhawaan","قريباً"],tl_info:["Links in blue open a working page. Items marked Coming soon are planned.","Isku-xirka buluuga ah wuxuu furaa bog shaqeynaya. Kuwa ku qoran Dhawaan waa la qorsheeyay.","الروابط الزرقاء تفتح صفحة عاملة. العناصر المكتوب عليها قريباً مخطط لها."],
 n_schools:["Schools","Dugsiyada","المدارس"],n_companies:["Groups","Group-yada","المجموعات"],n_users:["Users","Isticmaalayaasha","المستخدمون"],n_invites:["Invitations","Casuumaadaha","الدعوات"],
 n_sub:["SubAdmins","SubAdmins","المشرفون الفرعيون"],n_portals:["Portals","Portal-ada","البوابات"],n_audit:["Activity log","Diiwaanka dhaqdhaqaaqa","سجل النشاط"],
 d_title:["Platform overview","Soo koobid guud","نظرة عامة"],d_schools:["Schools","Dugsiyada","المدارس"],d_pending:["Waiting for approval","Sugaya ogolaansho","بانتظار الموافقة"],d_active:["Active schools","Dugsiyada firfircoon","مدارس نشطة"],
@@ -393,8 +410,26 @@ function requests(box,ctx){var holder=h("div"),stSel=G.sel([["pending",t("rq_pen
   {label:t("actions"),acts:true,render:function(r){return r.can_review?G.btn(t("rq_review"),function(){review(r)},"sm pri"):null}}],rows))})}
  stSel.addEventListener("change",load);box.appendChild(G.head(t("n_requests")));box.appendChild(h("p",{class:"pc-sub",text:t("rq_info")}));box.appendChild(G.card(null,h("div",{class:"pc-bar"},stSel),holder));return load()}
 
-GP.start([{id:"dashboard",ico:"▦",k:"n_dashboard",fn:dashboard},{id:"schools",ico:"▤",k:"n_schools",fn:schools,csv:true},{id:"companies",ico:"▣",k:"n_companies",fn:companies,csv:true},{id:"users",ico:"♙",k:"n_users",fn:users,csv:true},
- {id:"requests",ico:"✋",k:"n_requests",fn:requestsPage,csv:true},{id:"invites",ico:"✉",k:"n_invites",fn:invites,csv:true},{id:"subadmins",ico:"◈",k:"n_sub",fn:subadmins},{id:"portals",ico:"⬡",k:"n_portals",fn:portals},{id:"audit",ico:"☰",k:"n_audit",fn:audit,csv:true}]);
+
+var TOOLS=[{"id": "school-control", "name": "School Control", "icon": "▤", "items": ["Add School", "View Schools", "Manage School", "Reset School Data", "Delete School", "Download School Data", "School Verification", "School Registration Management", "School Suspension & Rejection", "School Compliance & Onboarding", "School Performance & Ranking"]}, {"id": "user-access", "name": "User & Access Control", "icon": "♙", "items": ["User Management", "Suspend Account", "Reactivate Account", "Role & Permission Management", "Global User Search", "Login Session Management", "Impersonate User / View as User", "SubAdmin"]}, {"id": "security-audit", "name": "Security & Audit", "icon": "⬡", "items": ["Security & Activity Logs", "Login History", "Admin Approval System", "Emergency Lockdown", "Device & IP Security", "Security Incident Response", "SubAdmin Management"]}, {"id": "finance", "name": "Financial & Subscription Control", "icon": "＄", "items": ["Subscription & Plan Management", "School Plan Assignment", "Payment Management", "Invoice Management", "Refund Management", "Platform Revenue & Reconciliation", "Usage Limits Management"]}, {"id": "system-config", "name": "System Configuration", "icon": "⚙", "items": ["Global Settings", "Language Management", "Country Management", "Currency Management", "Maintenance Mode", "Feature Toggles", "API & Integration Management", "Platform Email & Notifications", "System Configuration Management"]}, {"id": "monitoring", "name": "Monitoring & Analytics", "icon": "▥", "items": ["System Analytics", "System Health", "Technical Operations", "Storage Management", "Platform-wide Search", "System Usage Monitoring", "School Usage Reports"]}, {"id": "support", "name": "Communication & Support", "icon": "✉", "items": ["Support & Messages", "Announcements", "School Communication", "Support Ticket Management", "Notification Templates"]}, {"id": "backup-recovery", "name": "Backup & Recovery", "icon": "◫", "items": ["Backup Management", "Restore Data", "Disaster Recovery", "Backup Schedule Management", "Restore Testing"]}, {"id": "privacy", "name": "Privacy & Data Protection", "icon": "♧", "items": ["Data Privacy Management", "Security Incident Management", "Data Breach Response Center", "Data Retention & Deletion Policies"]}];
+var TOOLMAP={"Add School":"schools","View Schools":"schools","Manage School":"schools","School Verification":"requests","School Registration Management":"requests","School Suspension & Rejection":"schools","School Compliance & Onboarding":"requests",
+"User Management":"users","Suspend Account":"users","Reactivate Account":"users","Role & Permission Management":"users","Global User Search":"users","SubAdmin":"subadmins","SubAdmin Management":"subadmins",
+"Security & Activity Logs":"audit","Login History":"audit","Admin Approval System":"requests","Data Privacy Management":"audit","Feature Toggles":"portals","Platform-wide Search":"dashboard"};
+function owners(box){function err(e){G.toast(G.errText(e),"err")}
+ box.appendChild(G.head(t("n_owners")));var holder=h("div");box.appendChild(G.card(null,holder));
+ return G.rpc("sa_list_users",{p_search:null}).then(function(rows){var list=[];(rows||[]).forEach(function(u){var rs=(u.roles||[]).filter(function(r){return r.role==="school_owner"});if(rs.length)list.push({u:u,rs:rs})});
+  G.clear(holder);if(!list.length){holder.appendChild(h("div",{class:"pc-empty",text:t("o_none")}));return}
+  holder.appendChild(G.table([{k:"u",label:t("o_name"),render:function(x){return x.u.full_name||"-"}},{k:"e",label:t("o_email"),render:function(x){return x.u.email}},
+   {k:"s",label:t("o_school"),render:function(x){return x.rs.map(function(r){return r.school||"-"}).join(", ")}},
+   {k:"st",label:t("o_status"),render:function(x){return G.stBadge(x.rs.every(function(r){return r.status==="active"})?"active":"disabled")}}],list))}).catch(err)}
+function tools(box){box.appendChild(G.head(t("n_tools")));box.appendChild(h("p",{class:"pc-sub",text:t("tl_info")}));
+ var g=h("div",{class:"pc-tools"});TOOLS.forEach(function(grp){var l=h("div",{class:"pc-tl"});grp.items.forEach(function(n){var p=TOOLMAP[n];
+  l.appendChild(p?h("a",{href:"#/"+p,text:n}):h("span",null,n," ",h("em",{text:t("tl_soon")})))});
+  g.appendChild(h("div",{class:"pc-card"},h("h2",{text:grp.icon+" "+grp.name}),l))});box.appendChild(g)}
+G.searchAdd(TOOLS.reduce(function(acc,grp){grp.items.forEach(function(n){acc.push({n:n,h:"#/"+(TOOLMAP[n]||"tools"),s:grp.name})});return acc},[]));
+GP.start([{id:"dashboard",ico:"▦",k:"n_dashboard",fn:dashboard,sec:"sec_main"},{id:"schools",ico:"▤",k:"n_schools",fn:schools,csv:true},{id:"owners",ico:"♔",k:"n_owners",fn:owners,csv:true},{id:"companies",ico:"▣",k:"n_companies",fn:companies,csv:true},
+ {id:"users",ico:"♙",k:"n_users",fn:users,csv:true,sec:"sec_people"},{id:"requests",ico:"✋",k:"n_requests",fn:requestsPage,csv:true},{id:"invites",ico:"✉",k:"n_invites",fn:invites,csv:true},{id:"subadmins",ico:"◈",k:"n_sub",fn:subadmins},
+ {id:"portals",ico:"⬡",k:"n_portals",fn:portals,sec:"sec_sys"},{id:"audit",ico:"☰",k:"n_audit",fn:audit,csv:true},{id:"tools",ico:"▥",k:"n_tools",fn:tools}]);
 })();
 
 </script></body></html>
