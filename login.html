@@ -829,7 +829,7 @@
           <form id="loginForm" novalidate>
             <div class="honeypot-hidden" aria-hidden="true"><label for="company_fax">Leave empty</label><input type="text" id="company_fax" tabindex="-1" autocomplete="off"></div>
             <div class="form-group"><label for="identifier" class="field-label" data-t="emailLabel"></label>
-              <div class="input-wrap"><input type="text" id="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" data-ph="emailPlaceholder" dir="ltr"></div></div>
+              <div class="input-wrap"><input type="text" id="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" data-ph="emailPlaceholder" dir="ltr"></div></div>
             <div class="form-group"><div class="label-row"><label for="password" class="field-label" data-t="passwordLabel"></label><button type="button" id="forgotLink" class="forgot-link" data-t="forgot"></button></div>
               <div class="input-wrap"><input type="password" id="password" class="password-input" autocomplete="current-password" placeholder="••••••••••••" dir="ltr"><button type="button" class="toggle-pwd" data-eye="password" data-t="show"></button></div></div>
             <div class="remember-row"><label class="remember-label"><input type="checkbox" id="rememberMe"><span data-t="remember"></span></label></div>
@@ -891,6 +891,13 @@
             <button type="submit" id="mfaBtn" class="submit-btn" data-t="mfaBtn"></button>
           </form>
           <div class="switch-row"><button type="button" id="mfaOut" data-t="mfaCancel"></button></div>
+        </section>
+
+        <!-- WAITING FOR EMAIL CONFIRMATION -->
+        <section class="view center" id="vWait" hidden>
+          <div class="av pend" aria-hidden="true">&#9993;</div>
+          <div class="heading-wrap"><h1 data-t="waitTitle"></h1><p><span data-t="waitSub"></span> <b id="waitMail" dir="ltr"></b></p><p data-t="waitHint"></p></div>
+          <div class="switch-row"><button type="button" id="waitBack" data-t="waitBack"></button></div>
         </section>
 
         <!-- REQUEST PENDING -->
@@ -959,8 +966,8 @@ var translations = {
         lightMode: "Light",
         title: "Welcome Back",
         subtitle: "Sign in to access your portal and manage school operations.",
-        emailLabel: "Email or User ID",
-        emailPlaceholder: "e.g. admin@gesomp.com or ID-1024",
+        emailLabel: "Email, User ID or Phone",
+        emailPlaceholder: "email, user ID or phone number",
         passwordLabel: "Password",
         forgot: "Forgot password?",
         remember: "Keep me signed in",
@@ -1000,8 +1007,8 @@ var translations = {
         lightMode: "Cadaan",
         title: "Ku Soo Dhawaaw",
         subtitle: "Geli xogtaada si aad u furto qaybtaada maamulka waxbarashada.",
-        emailLabel: "Iimaylka ama Lambarka Aqoonsiga (ID)",
-        emailPlaceholder: "tusaale: admin@gesomp.com ama ID-1024",
+        emailLabel: "Iimaylka, User ID ama Taleefan",
+        emailPlaceholder: "email, user ID ama lambarka taleefanka",
         passwordLabel: "Furaha Sirta ah (Password)",
         forgot: "Ma ilowday furaha?",
         remember: "I xasuusnow",
@@ -1041,8 +1048,8 @@ var translations = {
         lightMode: "فاتح",
         title: "مرحباً بعودتك",
         subtitle: "سجل الدخول للوصول إلى بوابتك وإدارة العمليات المدرسية.",
-        emailLabel: "البريد الإلكتروني أو رقم المستخدم",
-        emailPlaceholder: "مثال: admin@gesomp.com أو ID-1024",
+        emailLabel: "البريد أو المعرّف أو الهاتف",
+        emailPlaceholder: "البريد أو المعرّف أو رقم الهاتف",
         passwordLabel: "كلمة المرور",
         forgot: "نسيت كلمة المرور؟",
         remember: "تذكرني",
@@ -1084,21 +1091,21 @@ en:{mfaTitle:"Two-Step Check",mfaSub:"Open your authenticator app and enter the 
 so:{mfaTitle:"Hubinta Labo-Tallaabo",mfaSub:"Fur app-ka xaqiijinta oo geli koodhka 6-ka lambar ee GESOMP.",mfaLabel:"Koodh 6 lambar ah",mfaBtn:"Xaqiiji",mfaBad:"Koodhkaas ma saxna. Fadlan dib isku day.",mfaCancel:"Ku laabo gelitaanka",codeHint:"Waa loo baahan yahay. Weydii dugsigaaga, shirkaddaada ama maamulahaaga.",codeNeed:"Fadlan geli koodhka casuumaadda.",signupTitle:"Samee Akoonkaaga",signupSub:"Dooro nooca akoonkaaga oo buuxi xogtaada si aad ugu biirto GESOMP.",nameLabel:"Magaca Oo Dhan",namePh:"tusaale: Amina Cali",emailOnly:"Ciwaanka Email-ka",emailPh:"tusaale: magac@dugsiga.com",pw2Label:"Xaqiiji Furaha Sirta ah",pwHint:"Ugu yaraan 8 xaraf oo isugu jira xarfaha iyo lambarada",signupBtn:"Samee Akoon",noAcc:"GESOMP ma cusub tahay?",createLink:"Samee akoon",haveAcc:"Akoon ma leedahay?",signinLink:"Gal",nameErr:"Fadlan geli magacaaga oo dhan.",emailErr:"Fadlan geli email sax ah.",pwErr:"Furuhu waa inuu ahaadaa ugu yaraan 8 xaraf oo xarfo iyo lambarro leh.",mismatch:"Labada fure isma laha.",signupOk:"Akoonka waa la sameeyay. Eeg email-kaaga, taabo link-ga xaqiijinta, kadibna gal.",signupExists:"Haddii email-kan la diiwaangelin karo, link xaqiijin ah ayaa loo diray. Eeg inbox-ka iyo Spam.",need:"Fadlan geli email-ka ama User ID-ga iyo furaha sirta ah.",bad:"Email ama furaha sirta ah waa khalad. Fadlan dib isku day.",net:"Dhibaato isku xirka ah. Hubi internet-kaaga oo dib isku day.",locked:"Isku day khalad ah oo badan. Dib isku day {m} daqiiqo kadib.",opening:"Waad gashay. Portal-kaaga waa la furayaa...",noPortal:"Waad gashay, laakiin akoonkan weli portal ma leh.",codeTitle:"Geli Koodhka Casuumaadda",codeSub:"Dugsigaaga, shirkaddaada ama maamulahaaga ayaa kuu soo bixiyay koodh. Geli si aad portal-kaaga u furto.",codeLabel:"Koodhka Casuumaadda",codePh:"XXXX-XXXX-XXXX",codeBtn:"Ku Biir",codeBad:"Koodhkan ma shaqeynayo ama wuu dhacay. Hubi oo dib isku day.",codeLocked:"Koodh khalad ah oo badan. Dib isku day 15 daqiiqo kadib.",codeOut:"Ka Bax",contTitle:"Sii wad sidii {n}",contSub:"Horeba waad ku gashay qalabkan.",contGo:"Sii Wad",contOther:"Adiga ma tihid? Isticmaal akoon kale",wsTitle:"Dooro Portal-kaaga",wsSub:"Akoonkaaga wuxuu leeyahay in ka badan hal portal. Taabo kan aad rabto inaad furto.",last:"Ugu dambeyntii",wsOut:"Isticmaal akoon kale",resetSent:"Haddii akoon ku habboon email-kan uu jiro, link ammaan ah ayaa laga soo diray noreply@gesomp.com. Eeg inbox-ka iyo Spam.",privacy:"Khaaska",terms:"Shuruudaha",home:"Hoy",needMail:"Fadlan geli email sax ah.",sending:"Waa la dirayaa...",going:"Waa la galayaa...",creating:"Waa la sameynayaa...",joining:"Waa la ku biirayaa..."},
 ar:{mfaTitle:"التحقق بخطوتين",mfaSub:"افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام لـ GESOMP.",mfaLabel:"رمز من 6 أرقام",mfaBtn:"تحقق",mfaBad:"الرمز غير صحيح. حاول مرة أخرى.",mfaCancel:"العودة لتسجيل الدخول",codeHint:"مطلوب. اطلبه من مدرستك أو شركتك أو المسؤول.",codeNeed:"يرجى إدخال رمز الدعوة.",signupTitle:"إنشاء حسابك",signupSub:"اختر نوع حسابك واملأ بياناتك للانضمام إلى GESOMP.",nameLabel:"الاسم الكامل",namePh:"مثال: أمينة علي",emailOnly:"البريد الإلكتروني",emailPh:"مثال: name@school.com",pw2Label:"تأكيد كلمة المرور",pwHint:"8 أحرف على الأقل تتضمن حروفاً وأرقاماً",signupBtn:"إنشاء الحساب",noAcc:"جديد في GESOMP؟",createLink:"إنشاء حساب",haveAcc:"لديك حساب بالفعل؟",signinLink:"تسجيل الدخول",nameErr:"يرجى إدخال اسمك الكامل.",emailErr:"يرجى إدخال بريد إلكتروني صحيح.",pwErr:"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل مع حروف وأرقام.",mismatch:"كلمتا المرور غير متطابقتين.",signupOk:"تم إنشاء الحساب. تحقق من بريدك واضغط رابط التأكيد ثم سجّل الدخول.",signupExists:"إذا أمكن تسجيل هذا البريد فقد أُرسل رابط تأكيد. تحقق من البريد الوارد والرسائل غير المرغوبة.",need:"يرجى إدخال البريد أو رقم المستخدم وكلمة المرور.",bad:"البريد أو كلمة المرور غير صحيحة. حاول مرة أخرى.",net:"مشكلة في الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",locked:"محاولات خاطئة كثيرة. حاول مرة أخرى بعد {m} دقيقة.",opening:"تم الدخول. جارٍ فتح بوابتك...",noPortal:"تم تسجيل الدخول، لكن لا توجد بوابة لهذا الحساب بعد.",codeTitle:"أدخل رمز الدعوة",codeSub:"أعطتك مدرستك أو شركتك أو المسؤول رمزاً. أدخله لفتح بوابتك.",codeLabel:"رمز الدعوة",codePh:"XXXX-XXXX-XXXX",codeBtn:"انضمام",codeBad:"الرمز غير صالح أو منتهي. تحقق منه وحاول مرة أخرى.",codeLocked:"رموز خاطئة كثيرة. حاول مرة أخرى بعد 15 دقيقة.",codeOut:"تسجيل الخروج",contTitle:"المتابعة باسم {n}",contSub:"أنت مسجّل الدخول بالفعل على هذا الجهاز.",contGo:"متابعة",contOther:"لست أنت؟ استخدم حساباً آخر",wsTitle:"اختر بوابتك",wsSub:"لحسابك أكثر من بوابة. اضغط على البوابة التي تريد فتحها.",last:"آخر استخدام",wsOut:"استخدم حساباً آخر",resetSent:"إذا كان هناك حساب مطابق لهذا البريد فقد أُرسل رابط آمن من noreply@gesomp.com. تحقق من البريد الوارد والرسائل غير المرغوبة.",privacy:"الخصوصية",terms:"الشروط",home:"الرئيسية",needMail:"يرجى إدخال بريد إلكتروني صحيح.",sending:"جارٍ الإرسال...",going:"جارٍ الدخول...",creating:"جارٍ الإنشاء...",joining:"جارٍ الانضمام..."}};
 const EXTRA2={
-en:{typeLabel:"Account Type",typePh:"Choose account type",t_teacher:"Teacher",t_accountant:"Accountant",t_student:"Student",t_parent:"Parent / Guardian",t_school_owner:"School Owner",t_school_admin:"School Admin",t_group:"Group (company, NGO, network...)",
+en:{waitTitle:"Confirm your email",waitSub:"We sent a confirmation link to",waitHint:"Open the link in your email. You will be signed in and taken to your portal automatically. If you do not see it, check Spam.",waitBack:"Back to sign in",typeLabel:"Account Type",typePh:"Choose account type",t_teacher:"Teacher",t_accountant:"Accountant",t_student:"Student",t_parent:"Parent / Guardian",t_school_owner:"School Owner",t_school_admin:"School Admin",t_group:"Group (company, NGO, network...)",
  lblSchoolOwner:"School Name",lblSchoolAdmin:"Name of the school you will manage",orgNameLabel:"Group Name",orgTypeLabel:"Group Type",ot_company:"Company",ot_ngo:"NGO / Charity",ot_foundation:"Foundation",ot_school_network:"School network",ot_government:"Ministry / Government",ot_other:"Other",
  countryLabel:"Country",cityLabel:"City",phoneLabel:"Phone",optional:"(optional)",minorConsent:"I am 18 or older, or my parent / guardian agrees to this account.",consentA:"I agree to the",
  typeErr:"Please choose an account type.",schoolErr:"Please enter the school name.",orgErr:"Please enter the group name.",countryErr:"Please enter your country.",consentErr:"Please accept the Privacy Notice and Terms.",minorErr:"Please confirm you are 18 or older, or have your parent / guardian's agreement.",
  pendTitle:"Your Request Is Being Reviewed",pendSub:"Thank you. The GESOMP team is checking your request. Your portal will open here as soon as it is approved. Tap Check again later.",pendAgain:"Check again",stillPending:"Still being reviewed. Please check again later.",
  rejected:"Your last request was not approved.",tsWait:"Please wait for the security check to finish.",tsFail:"Security check failed. Please try again.",
  codeHint2:"Required for this account type. Your school gives it to you.",requestSent:"Request received. We will review it."},
-so:{typeLabel:"Nooca Akoonka",typePh:"Dooro nooca akoonka",t_teacher:"Macallin",t_accountant:"Xisaabiye",t_student:"Arday",t_parent:"Waalid / Mas'uul",t_school_owner:"Milkiilaha Dugsiga",t_school_admin:"Maamulaha Dugsiga",t_group:"Group (shirkad, NGO, shabakad...)",
+so:{waitTitle:"Xaqiiji email-kaaga",waitSub:"Waxaan ku dirnay xiriir xaqiijin ah",waitHint:"Fur xiriirka email-kaaga. Si toos ah ayaa laguugu gelinayaa portal-kaaga. Haddii aadan arkin, eeg Spam.",waitBack:"Ku noqo gelitaanka",typeLabel:"Nooca Akoonka",typePh:"Dooro nooca akoonka",t_teacher:"Macallin",t_accountant:"Xisaabiye",t_student:"Arday",t_parent:"Waalid / Mas'uul",t_school_owner:"Milkiilaha Dugsiga",t_school_admin:"Maamulaha Dugsiga",t_group:"Group (shirkad, NGO, shabakad...)",
  lblSchoolOwner:"Magaca Dugsiga",lblSchoolAdmin:"Magaca dugsiga aad maamuli doonto",orgNameLabel:"Magaca Group-ka",orgTypeLabel:"Nooca Group-ka",ot_company:"Shirkad",ot_ngo:"Urur samafal (NGO)",ot_foundation:"Fondation",ot_school_network:"Shabakad dugsiyo",ot_government:"Wasaarad / Dawlad",ot_other:"Kale",
  countryLabel:"Wadanka",cityLabel:"Magaalada",phoneLabel:"Taleefan",optional:"(ikhtiyaari)",minorConsent:"Waxaan ahay 18+ jir, ama waalidkay / mas'uulkay wuu oggol yahay akoonkan.",consentA:"Waan aqbalay",
  typeErr:"Fadlan dooro nooca akoonka.",schoolErr:"Fadlan geli magaca dugsiga.",orgErr:"Fadlan geli magaca group-ka.",countryErr:"Fadlan geli wadankaaga.",consentErr:"Fadlan aqbal Ogeysiiska Khaaska iyo Shuruudaha.",minorErr:"Fadlan xaqiiji inaad tahay 18+ jir ama waalidkaaga / mas'uulkaaga oggol yahay.",
  pendTitle:"Codsigaaga Waa La Eegayaa",pendSub:"Mahadsanid. Kooxda GESOMP ayaa eegaysa codsigaaga. Portal-kaaga halkan ayaa laga furi doonaa marka la ogolaado. Dib u hubi mar dambe.",pendAgain:"Dib u hubi",stillPending:"Weli waa la eegayaa. Fadlan dib u hubi mar dambe.",
  rejected:"Codsigaagii u dambeeyay lama oggolaan.",tsWait:"Fadlan sug inta hubinta amniga ay dhammaanayso.",tsFail:"Hubinta amniga way fashilantay. Fadlan dib isku day.",
  codeHint2:"Waa loo baahan yahay nooca akoonkan. Dugsigaaga ayaa ku siinaya.",requestSent:"Codsiga waa la helay. Waan eegi doonaa."},
-ar:{typeLabel:"نوع الحساب",typePh:"اختر نوع الحساب",t_teacher:"معلم",t_accountant:"محاسب",t_student:"طالب",t_parent:"ولي أمر",t_school_owner:"مالك مدرسة",t_school_admin:"مدير مدرسة",t_group:"مجموعة (شركة، منظمة، شبكة...)",
+ar:{waitTitle:"أكّد بريدك الإلكتروني",waitSub:"أرسلنا رابط التأكيد إلى",waitHint:"افتح الرابط في بريدك وسيتم إدخالك إلى بوابتك تلقائيًا. إن لم تجده فتحقق من الرسائل غير المرغوبة.",waitBack:"العودة لتسجيل الدخول",typeLabel:"نوع الحساب",typePh:"اختر نوع الحساب",t_teacher:"معلم",t_accountant:"محاسب",t_student:"طالب",t_parent:"ولي أمر",t_school_owner:"مالك مدرسة",t_school_admin:"مدير مدرسة",t_group:"مجموعة (شركة، منظمة، شبكة...)",
  lblSchoolOwner:"اسم المدرسة",lblSchoolAdmin:"اسم المدرسة التي ستديرها",orgNameLabel:"اسم المجموعة",orgTypeLabel:"نوع المجموعة",ot_company:"شركة",ot_ngo:"منظمة غير ربحية",ot_foundation:"مؤسسة",ot_school_network:"شبكة مدارس",ot_government:"وزارة / حكومة",ot_other:"أخرى",
  countryLabel:"الدولة",cityLabel:"المدينة",phoneLabel:"الهاتف",optional:"(اختياري)",minorConsent:"عمري 18 سنة أو أكثر، أو وافق ولي أمري على هذا الحساب.",consentA:"أوافق على",
  typeErr:"يرجى اختيار نوع الحساب.",schoolErr:"يرجى إدخال اسم المدرسة.",orgErr:"يرجى إدخال اسم المجموعة.",countryErr:"يرجى إدخال الدولة.",consentErr:"يرجى الموافقة على سياسة الخصوصية والشروط.",minorErr:"يرجى التأكيد أن عمرك 18 سنة أو أكثر، أو أن ولي أمرك موافق.",
@@ -1126,7 +1133,7 @@ function switchLanguage(l){var t=translations[l]||translations.en;LS("gesomp_lan
  applyTheme(document.documentElement.getAttribute("data-theme")||"light");if(window._refreshDyn)window._refreshDyn();if(window._refreshDyn2)window._refreshDyn2()}
 function msg(text,type,id){var b=$(id||"alertBox");b.className="alert-box "+type;b.textContent=text}
 function clearMsg(){$("alertBox").className="alert-box";$("alertBox").textContent=""}
-var VIEWS=["vIn","vUp","vCode","vPend","vCont","vWs","vMfa"];
+var VIEWS=["vIn","vUp","vCode","vPend","vCont","vWs","vMfa","vWait"];
 function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id});clearMsg()}
 document.querySelectorAll("[data-eye]").forEach(function(b){b.addEventListener("click",function(){var i=$(b.getAttribute("data-eye"));var show=i.type==="password";i.type=show?"text":"password";b.textContent=show?T("hide"):T("show")})});
 /* ============ API ============ */
@@ -1179,13 +1186,24 @@ window.onTsLoad=function(){renderTs("In");renderTs("Up")};
 function secBody(k,o){var t=TS[k].tok;if(t&&t!=="__fallback__")o.gotrue_meta_security={captcha_token:t};return o}
 /* ============ FORMS ============ */
 function human(id){return $(id).checked}
+$("waitBack").onclick=function(){view("vIn")};
 $("toUp").onclick=function(){view("vUp")};$("toIn").onclick=function(){view("vIn")};
 $("loginForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();
  if($("company_fax").value){msg(T("botError"),"error");return}
  var id=$("identifier").value.trim(),pw=$("password").value;if(!id||!pw){msg(T("need"),"error");return}
  var tkn=tsToken("In");if(tkn===null){msg(T("tsWait"),"error");return}if(!tkn){msg(T("humanError"),"error");return}
- var email=(id.indexOf("@")>0?id:id.toLowerCase()+ID_DOMAIN).toLowerCase();var btn=$("submitBtn");btn.disabled=true;btn.textContent=T("going");
+ var btn=$("submitBtn");btn.disabled=true;btn.textContent=T("going");
  var done=function(){btn.disabled=false;btn.textContent=T("submit")};
+ if(id.indexOf("@")<1){
+  var ct=(tkn&&tkn!=="__fallback__")?tkn:null;
+  fetch(SB_URL+"/functions/v1/login-id",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify({identifier:id,password:pw,captcha_token:ct})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(x){
+   tsReset("In");
+   if(!x.ok){if(x.st===429||(x.j&&x.j.locked>0)){lockMsg(x.j.locked||900)}else if(x.j&&x.j.error==="captcha"){msg(T("tsFail"),"error")}else{msg(T("bad"),"error")}return}
+   var fac=((x.j.user&&x.j.user.factors)||[]).filter(function(f){return f.factor_type==="totp"&&f.status==="verified"})[0];
+   if(fac&&aalOf(x.j.access_token)!=="aal2"){MF={j:x.j,fac:fac};$("mfaIn").value="";view("vMfa");setTimeout(function(){$("mfaIn").focus()},50);return}
+   return proceed(x.j)}).catch(function(){msg(T("net"),"error")}).then(done);return}
+ var email=id.toLowerCase();
  rpc("login_check",{p_email:email}).then(function(r){return r.ok?r.json():0}).catch(function(){return 0}).then(function(secs){
   if(secs>0){lockMsg(secs);return}
   return api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify(secBody("In",{email:email,password:pw}))}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
@@ -1232,7 +1250,8 @@ $("upForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();
  var btn=$("upBtn");btn.disabled=true;btn.textContent=T("creating");
  api("/auth/v1/signup?redirect_to="+encodeURIComponent(SITE+"/login"),{method:"POST",body:JSON.stringify(secBody("Up",{email:em,password:p1,data:data}))}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
   tsReset("Up");
-  if(x.ok){$("upForm").reset();applyType();view("vIn");$("identifier").value=em;msg(T("signupOk"),"success")}
+  if(x.ok&&x.j&&x.j.access_token){$("upForm").reset();applyType();return proceed(x.j)}
+  if(x.ok){$("upForm").reset();applyType();$("waitMail").textContent=em;view("vWait")}
   else if(/captcha/i.test(JSON.stringify(x.j)))msg(T("tsFail"),"error");
   else if(/password|weak|short/i.test(JSON.stringify(x.j)))msg(T("pwErr"),"error");
   else{view("vIn");msg(T("signupExists"),"success")}
@@ -1265,6 +1284,12 @@ function freshToken(s){if(s.expires_at&&s.expires_at-30>Date.now()/1000)return P
  var th=LS("gesomp_theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",th);
  switchLanguage($("langSwitcher").value);
  if(/[#?&]signup\b|mode=signup/.test(location.hash+location.search))view("vUp");
+ var hp=new URLSearchParams(location.hash.replace(/^#/,""));
+ if(hp.get("access_token")&&hp.get("refresh_token")&&/^(signup|magiclink|email_change|invite)$/.test(hp.get("type")||"")){
+  var hj={access_token:hp.get("access_token"),refresh_token:hp.get("refresh_token"),expires_at:Math.floor(Date.now()/1000)+(parseInt(hp.get("expires_in"),10)||3600)};
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
+  save(hj,true);getMeta(hj.access_token).then(function(m){return afterLogin(hj.access_token,false,m)}).catch(function(){view("vIn")});return}
+ window.addEventListener("storage",function(ev){if(ev.key==="gesomp_session"&&ev.newValue&&!$("vWait").hidden){location.reload()}});
  var m=/[?&]confirmed=1|type=signup/.test(location.search+location.hash);
  var s=readSess();if(!s||!s.refresh_token)return;
  var sw=/[?&]switch=1/.test(location.search);
