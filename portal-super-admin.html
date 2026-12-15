@@ -40,6 +40,9 @@ r_super_admin:["Super Admin","Super Admin","المشرف العام"],r_sub_admi
 r_school_admin:["School Admin","Maamulaha dugsiga","مدير المدرسة"],r_teacher:["Teacher","Macallin","معلم"],r_accountant:["Accountant","Xisaabiye","محاسب"],r_student:["Student","Arday","طالب"],r_parent:["Parent / Guardian","Waalid / Ilaaliye","ولي أمر"],
 n_dashboard:["Dashboard","Dashboard","لوحة التحكم"],n_account:["Account & security","Akoonka iyo amniga","الحساب والأمان"],
 a_title:["My account","Akoonkayga","حسابي"],a_name:["Full name","Magaca oo dhan","الاسم الكامل"],a_email:["Email","Email","البريد"],a_uid:["User ID","User ID","معرّف المستخدم"],
+a_phone:["Phone number","Lambarka taleefanka","رقم الهاتف"],a_phoneh:["You can sign in with this number.","Waxaad ku gali kartaa lambarkan.","يمكنك الدخول بهذا الرقم."],a_phbad:["Enter a valid phone number.","Geli lambar taleefan oo sax ah.","أدخل رقم هاتف صحيحًا."],a_phtaken:["This phone number is already used.","Lambarkan horay ayaa loo isticmaalay.","هذا الرقم مستخدم بالفعل."],
+a_em:["Change email","Beddel email-ka","تغيير البريد"],a_em1:["New email","Email cusub","البريد الجديد"],a_embad:["Enter a valid email.","Geli email sax ah.","أدخل بريدًا صحيحًا."],a_emok:["Email changed. Use it to sign in from now on.","Email waa la beddelay. Ka hadda ku gal.","تم تغيير البريد. استخدمه للدخول من الآن."],a_empend:["We sent a confirmation to the new email. The change applies after you confirm it.","Waxaan u dirnay xaqiijin email-ka cusub. Beddelku wuu dhacayaa marka aad xaqiijiso.","أرسلنا تأكيدًا إلى البريد الجديد، ويُطبّق التغيير بعد التأكيد."],
+a_id:["Change User ID","Beddel User ID","تغيير معرّف المستخدم"],a_id1:["New User ID","User ID cusub","معرّف المستخدم الجديد"],a_idh:["At least 8 characters, with letters and numbers (a-z, 0-9, . _ -).","Ugu yaraan 8 xaraf, oo leh xarfo iyo lambaro (a-z, 0-9, . _ -).","8 أحرف على الأقل مع أحرف وأرقام."],a_idbad:["User ID needs at least 8 characters with both letters and numbers.","User ID waxa uu u baahan yahay ugu yaraan 8 xaraf oo leh xarfo iyo lambaro.","يلزم 8 أحرف على الأقل مع أحرف وأرقام."],a_idtaken:["This User ID is already taken.","User ID-gan horay ayaa loo qaatay.","معرّف المستخدم مستخدم بالفعل."],a_idok:["User ID changed. Use it to sign in.","User ID waa la beddelay. Ku gal.","تم تغيير المعرّف. استخدمه للدخول."],
 a_pw:["Change password","Beddel erayga sirta","تغيير كلمة المرور"],a_pw1:["New password","Erayga sirta cusub","كلمة المرور الجديدة"],a_pw2:["Repeat new password","Ku celi erayga sirta","أعد كتابة كلمة المرور"],
 a_pwr:["At least 8 characters, with letters and numbers.","Ugu yaraan 8 xaraf, xarfo iyo lambarro.","8 أحرف على الأقل مع حروف وأرقام."],
 a_pwweak:["Password must be at least 8 characters with letters and numbers.","Erayga sirta waa inuu ahaadaa 8 xaraf ugu yaraan, xarfo iyo lambarro.","يجب أن تكون كلمة المرور 8 أحرف على الأقل مع حروف وأرقام."],
@@ -169,12 +172,25 @@ function head(title,sub,right){return h("div",null,h("div",{class:"pc-h"},h("h1"
 function validPw(a){return a.length>=8&&/[A-Za-z]/.test(a)&&/[0-9]/.test(a)}
 function changePw(newpw){return api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:newpw})}).then(parse)
  .then(function(){return rest("profiles?id=eq."+ME.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({must_change_password:false})}).catch(function(){})})}
+function accountReload(){var b=document.querySelector(".pc-main, #view, main");if(typeof route==="function")try{route()}catch(e){}}
 function accountPage(box){
  var name=inp("text",ME.full_name||"");name.maxLength=120;
  var save=btn(t("save"),function(b){busy(b,rest("profiles?id=eq."+ME.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({full_name:name.value.trim()||null})}))
   .then(function(){ME.full_name=name.value.trim();toast(t("saved"),"ok");drawShell();}).catch(function(e){toast(errText(e),"err")})},"pri");
  box.appendChild(head(t("a_title")));
- box.appendChild(card(null,h("div",{class:"pc-f"},field(t("a_email"),h("input",{value:ME.email||"",disabled:true})),ME.login_id?field(t("a_uid"),h("input",{value:ME.login_id,disabled:true})):null,field(t("a_name"),name),h("div",{class:"pc-mact"},save))));
+ var phone=inp("tel",ME.phone||"");phone.maxLength=40;phone.autocomplete="tel";
+ var save2=btn(t("save"),function(b){var p=phone.value.trim();
+  busy(b,rest("profiles?id=eq."+ME.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({full_name:name.value.trim()||null})}).then(function(){return rpc("set_my_phone",{p_phone:p})}))
+  .then(function(r){if(r==="format"){toast(t("a_phbad"),"err");return}if(r==="taken"){toast(t("a_phtaken"),"err");return}ME.full_name=name.value.trim();ME.phone=p;toast(t("saved"),"ok");drawShell()}).catch(function(e){toast(errText(e),"err")})},"pri");
+ box.appendChild(card(null,h("div",{class:"pc-f"},field(t("a_email"),h("input",{value:ME.email||"",disabled:true})),field(t("a_uid"),h("input",{value:ME.login_id||"-",disabled:true})),field(t("a_name"),name),field(t("a_phone"),phone,t("a_phoneh")),h("div",{class:"pc-mact"},save2))));
+ var em=inp("email","");em.autocomplete="email";em.placeholder="name@example.com";var emE=h("div",{class:"pc-err"});
+ box.appendChild(card(t("a_em"),h("div",{class:"pc-f"},field(t("a_em1"),em),emE,h("div",{class:"pc-mact"},btn(t("save"),function(b){emE.textContent="";var v=em.value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){emE.textContent=t("a_embad");return}
+  busy(b,api("/auth/v1/user",{method:"PUT",body:JSON.stringify({email:v})}).then(parse)).then(function(u){if(u&&u.new_email&&u.new_email!==ME.email){toast(t("a_empend"),"ok")}else{ME.email=v;toast(t("a_emok"),"ok");drawShell()}em.value=""}).catch(function(e){emE.textContent=errText(e)})},"pri")))));
+ var uid=inp("text","");uid.maxLength=32;uid.autocomplete="username";uid.placeholder=ME.login_id||"";var uiE=h("div",{class:"pc-err"});
+ box.appendChild(card(t("a_id"),h("div",{class:"pc-f"},field(t("a_id1"),uid,t("a_idh")),uiE,h("div",{class:"pc-mact"},btn(t("save"),function(b){uiE.textContent="";var v=uid.value.trim().toLowerCase();
+  if(!/^[a-z0-9][a-z0-9._-]{7,31}$/.test(v)||!/[a-z]/.test(v)||!/[0-9]/.test(v)){uiE.textContent=t("a_idbad");return}
+  busy(b,rpc("set_my_login_id",{p_id:v})).then(function(r){if(r==="taken"){uiE.textContent=t("a_idtaken");return}if(r!=="ok"){uiE.textContent=t("a_idbad");return}ME.login_id=v;toast(t("a_idok"),"ok");uid.value="";drawShell();accountReload()}).catch(function(e){uiE.textContent=errText(e)})},"pri")))));
  var p1=inp("password"),p2=inp("password");p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});
  var go=btn(t("a_pw"),function(b){er.textContent="";if(!validPw(p1.value)){er.textContent=t("a_pwweak");return}if(p1.value!==p2.value){er.textContent=t("a_pwmis");return}
   busy(b,changePw(p1.value)).then(function(){p1.value=p2.value="";toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
