@@ -49,7 +49,7 @@ a_pwweak:["Password must be at least 8 characters with letters and numbers.","Er
 a_pwmis:["The two passwords do not match.","Labada eray ma isle'eg yihiin.","كلمتا المرور غير متطابقتين."],a_pwok:["Password changed.","Erayga sirta waa la beddelay.","تم تغيير كلمة المرور."],
 a_curpw:["Current (temporary) password","Erayga sirta ah ee hadda (ku-meel-gaarka)","كلمة المرور الحالية (المؤقتة)"],a_curreq:["Enter your current password.","Geli erayga sirta ah ee hadda.","أدخل كلمة المرور الحالية."],force_t:["Please choose a new password","Fadlan dooro eray sir cusub","يرجى اختيار كلمة مرور جديدة"],force_p:["For your security you must change the temporary password before you continue.","Amni darteed waa inaad beddesho erayga sirta ku-meel-gaarka ah ka hor intaadan sii socon.","لأمانك يجب تغيير كلمة المرور المؤقتة قبل المتابعة."],
 confirm:["Please confirm","Fadlan xaqiiji","يرجى التأكيد"],yes:["Yes","Haa","نعم"],
-srch:["Search...","Raadi...","بحث..."],m_nores:["Nothing found.","Waxba lama helin.","لا نتائج."],nt_title:["Notifications","Ogeysiisyada","الإشعارات"],nt_none:["No notifications.","Ogeysiis ma jiro.","لا توجد إشعارات."],nt_markall:["Mark all as read","Ku calaamadi dhammaan la akhriyay","تحديد الكل كمقروء"],
+srch:["Search...","Raadi...","بحث..."],m_nores:["Nothing found.","Waxba lama helin.","لا نتائج."],nt_clear:["Remove","Ka saar","إزالة"],nt_clearall:["Clear all","Tirtir dhammaan","مسح الكل"],nt_title:["Notifications","Ogeysiisyada","الإشعارات"],nt_none:["No notifications.","Ogeysiis ma jiro.","لا توجد إشعارات."],nt_markall:["Mark all as read","Ku calaamadi dhammaan la akhriyay","تحديد الكل كمقروء"],
 nt_request_approved:["Your request was approved","Codsigaaga waa la ogolaaday","تمت الموافقة على طلبك"],nt_request_rejected:["Your request was not approved","Codsigaaga lama ogolaan","لم تتم الموافقة على طلبك"],nt_request_new:["New request waiting for review","Codsi cusub ayaa sugaya eegis","طلب جديد بانتظار المراجعة"],
 nt_note:["Note","Fariin","ملاحظة"],csv:["Export CSV","Dhoofi CSV","تصدير CSV"],
 m_title:["Two-step security","Amniga labo-tallaabo","الأمان بخطوتين"],m_info:["Ask for a 6-digit code from an authenticator app (Google Authenticator, Authy, Microsoft Authenticator) every time you sign in.","Weydii koodh 6 lambar ah oo ka imaanaya app-ka xaqiijinta (Google Authenticator, Authy, Microsoft Authenticator) mar kasta oo aad gasho.","اطلب رمزاً من 6 أرقام من تطبيق المصادقة عند كل تسجيل دخول."],
@@ -270,12 +270,13 @@ function showNotifs(){
   var rows=NOTIF.filter(function(n){return filt==="all"||(filt==="unread"?!n.read_at:ntCat(n.kind)===filt)});
   if(!rows.length)list.appendChild(h("div",{class:"pc-empty",text:t("nt_none")}));
   rows.forEach(function(n){var x=ntKind(n);
-   list.appendChild(h("button",{type:"button",class:"pc-nt"+(n.read_at?"":" unread"),onclick:function(){
+   list.appendChild(h("div",{class:"pc-ntw"},h("button",{type:"button",class:"pc-nt"+(n.read_at?"":" unread"),onclick:function(){
      var done=function(){n.read_at=n.read_at||new Date().toISOString();updBell();if(ntGo(n))m.close();else draw()};
      if(!n.read_at)rpc("notif_read",{p_id:n.id}).then(done).catch(done);else done()}},
-    h("b",{text:x.ttl}),x.body?h("div",{class:"pc-ntb",text:x.body}):null,h("small",{text:fmtT(n.created_at)})))})}
+    h("b",{text:x.ttl}),x.body?h("div",{class:"pc-ntb",text:x.body}):null,h("small",{text:fmtT(n.created_at)})),
+    h("button",{type:"button",class:"pc-ntx","aria-label":t("nt_clear"),title:t("nt_clear"),text:"\u2715",onclick:function(){rpc("notif_clear",{p_id:n.id}).then(function(){NOTIF.splice(NOTIF.indexOf(n),1);updBell();draw()}).catch(function(e){toast(errText(e),"err")})}})))})}
  draw();
- m=modal(t("nt_title"),h("div",null,chips,list),[btn(t("close"),function(){m.close()}),btn(t("np_title"),function(){m.close();prefsModal()}),NOTIF.length?btn(t("nt_markall"),function(){rpc("notif_read",{}).then(function(){NOTIF.forEach(function(n){n.read_at=n.read_at||new Date().toISOString()});updBell();m.close()}).catch(function(){})},"pri"):null].filter(Boolean))}
+ m=modal(t("nt_title"),h("div",null,chips,list),[btn(t("close"),function(){m.close()}),btn(t("np_title"),function(){m.close();prefsModal()}),NOTIF.length?btn(t("nt_clearall"),function(){rpc("notif_clear",{}).then(function(){NOTIF.length=0;updBell();m.close()}).catch(function(e){toast(errText(e),"err")})},"bad"):null,NOTIF.length?btn(t("nt_markall"),function(){rpc("notif_read",{}).then(function(){NOTIF.forEach(function(n){n.read_at=n.read_at||new Date().toISOString()});updBell();m.close()}).catch(function(){})},"pri"):null].filter(Boolean))}
 function prefsModal(){var box=h("div",{class:"pc-f"});var m;
  rpc("my_notif_prefs").then(function(rows){box.appendChild(h("p",{class:"pc-sub",style:"margin:0 0 8px",text:t("np_info")}));
   (rows||[]).forEach(function(r){var cb=h("input",{type:"checkbox"});cb.checked=!!r.enabled;
