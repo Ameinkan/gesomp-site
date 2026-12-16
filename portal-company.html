@@ -47,7 +47,7 @@ a_pw:["Change password","Beddel erayga sirta","تغيير كلمة المرور"
 a_pwr:["At least 8 characters, with letters and numbers.","Ugu yaraan 8 xaraf, xarfo iyo lambarro.","8 أحرف على الأقل مع حروف وأرقام."],
 a_pwweak:["Password must be at least 8 characters with letters and numbers.","Erayga sirta waa inuu ahaadaa 8 xaraf ugu yaraan, xarfo iyo lambarro.","يجب أن تكون كلمة المرور 8 أحرف على الأقل مع حروف وأرقام."],
 a_pwmis:["The two passwords do not match.","Labada eray ma isle'eg yihiin.","كلمتا المرور غير متطابقتين."],a_pwok:["Password changed.","Erayga sirta waa la beddelay.","تم تغيير كلمة المرور."],
-force_t:["Please choose a new password","Fadlan dooro eray sir cusub","يرجى اختيار كلمة مرور جديدة"],force_p:["For your security you must change the temporary password before you continue.","Amni darteed waa inaad beddesho erayga sirta ku-meel-gaarka ah ka hor intaadan sii socon.","لأمانك يجب تغيير كلمة المرور المؤقتة قبل المتابعة."],
+a_curpw:["Current (temporary) password","Erayga sirta ah ee hadda (ku-meel-gaarka)","كلمة المرور الحالية (المؤقتة)"],a_curreq:["Enter your current password.","Geli erayga sirta ah ee hadda.","أدخل كلمة المرور الحالية."],force_t:["Please choose a new password","Fadlan dooro eray sir cusub","يرجى اختيار كلمة مرور جديدة"],force_p:["For your security you must change the temporary password before you continue.","Amni darteed waa inaad beddesho erayga sirta ku-meel-gaarka ah ka hor intaadan sii socon.","لأمانك يجب تغيير كلمة المرور المؤقتة قبل المتابعة."],
 confirm:["Please confirm","Fadlan xaqiiji","يرجى التأكيد"],yes:["Yes","Haa","نعم"],
 srch:["Search...","Raadi...","بحث..."],m_nores:["Nothing found.","Waxba lama helin.","لا نتائج."],nt_title:["Notifications","Ogeysiisyada","الإشعارات"],nt_none:["No notifications.","Ogeysiis ma jiro.","لا توجد إشعارات."],nt_markall:["Mark all as read","Ku calaamadi dhammaan la akhriyay","تحديد الكل كمقروء"],
 nt_request_approved:["Your request was approved","Codsigaaga waa la ogolaaday","تمت الموافقة على طلبك"],nt_request_rejected:["Your request was not approved","Codsigaaga lama ogolaan","لم تتم الموافقة على طلبك"],nt_request_new:["New request waiting for review","Codsi cusub ayaa sugaya eegis","طلب جديد بانتظار المراجعة"],
@@ -195,7 +195,7 @@ function route(){
 function head(title,sub,right){return h("div",null,h("div",{class:"pc-h"},h("h1",{text:title}),right||null),sub?h("p",{class:"pc-sub",text:sub}):null)}
 /* ---------- shared pages: Account + forced password change ---------- */
 function validPw(a){return a.length>=8&&/[A-Za-z]/.test(a)&&/[0-9]/.test(a)}
-function changePw(newpw){return api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:newpw})}).then(parse)
+function changePw(newpw,cur){var b={password:newpw};if(cur)b.current_password=cur;return api("/auth/v1/user",{method:"PUT",body:JSON.stringify(b)}).then(parse)
  .then(function(){return rest("profiles?id=eq."+ME.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({must_change_password:false})}).catch(function(){})})}
 function accountReload(){var b=document.querySelector(".pc-main, #view, main");if(typeof route==="function")try{route()}catch(e){}}
 function accountPage(box){
@@ -216,10 +216,10 @@ function accountPage(box){
  box.appendChild(card(t("a_id"),h("div",{class:"pc-f"},field(t("a_id1"),uid,t("a_idh")),uiE,h("div",{class:"pc-mact"},btn(t("save"),function(b){uiE.textContent="";var v=uid.value.trim().toLowerCase();
   if(!/^[a-z0-9][a-z0-9._-]{7,31}$/.test(v)||!/[a-z]/.test(v)||!/[0-9]/.test(v)){uiE.textContent=t("a_idbad");return}
   busy(b,rpc("set_my_login_id",{p_id:v})).then(function(r){if(r==="taken"){uiE.textContent=t("a_idtaken");return}if(r!=="ok"){uiE.textContent=t("a_idbad");return}ME.login_id=v;toast(t("a_idok"),"ok");uid.value="";drawShell();accountReload()}).catch(function(e){uiE.textContent=errText(e)})},"pri")))));
- var p1=inp("password"),p2=inp("password");p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});
+ var p1=inp("password"),p2=inp("password"),pc=inp("password");pc.autocomplete="current-password";p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});
  var go=btn(t("a_pw"),function(b){er.textContent="";if(!validPw(p1.value)){er.textContent=t("a_pwweak");return}if(p1.value!==p2.value){er.textContent=t("a_pwmis");return}
-  busy(b,changePw(p1.value)).then(function(){p1.value=p2.value="";toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
- box.appendChild(card(t("a_pw"),h("div",{class:"pc-f"},field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er,h("div",{class:"pc-mact"},go))));mfaCard(box)}
+  if(!pc.value){er.textContent=t("a_curreq");return}busy(b,changePw(p1.value,pc.value)).then(function(){p1.value=p2.value=pc.value="";toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
+ box.appendChild(card(t("a_pw"),h("div",{class:"pc-f"},field(t("a_curpw"),pc),field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er,h("div",{class:"pc-mact"},go))));mfaCard(box)}
 
 /* ---------- two-step security (TOTP) ---------- */
 function aalNow(){var s=loadSession();try{return JSON.parse(atob(s.access_token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).aal||"aal1"}catch(e){return"aal1"}}
@@ -316,10 +316,10 @@ function csvExport(){var tb=document.querySelector("#view .pc-t");if(!tb){toast(
  tb.querySelectorAll("tbody tr").forEach(function(tr){rows.push([].slice.call(tr.children).filter(function(x,i){return !skip[i]}).map(function(x){return q(x.innerText)}).join(","))});
  var blob=new Blob(["﻿"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gesomp-"+pageId()+"-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500)}
 function forcePw(){
- var p1=inp("password"),p2=inp("password");p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});var m;
+ var p1=inp("password"),p2=inp("password"),pc=inp("password");pc.autocomplete="current-password";p1.autocomplete=p2.autocomplete="new-password";var er=h("div",{class:"pc-err"});var m;
  var go=btn(t("a_pw"),function(b){er.textContent="";if(!validPw(p1.value)){er.textContent=t("a_pwweak");return}if(p1.value!==p2.value){er.textContent=t("a_pwmis");return}
-  busy(b,changePw(p1.value)).then(function(){ME.must_change_password=false;m.close();toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
- m=modal(t("force_t"),h("div",{class:"pc-f"},h("p",{text:t("force_p")}),field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er),[go]);m.lock=true}
+  if(!pc.value){er.textContent=t("a_curreq");return}busy(b,changePw(p1.value,pc.value)).then(function(){ME.must_change_password=false;m.close();toast(t("a_pwok"),"ok")}).catch(function(e){er.textContent=errText(e)})},"pri");
+ m=modal(t("force_t"),h("div",{class:"pc-f"},h("p",{text:t("force_p")}),field(t("a_curpw"),pc),field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er),[go]);m.lock=true}
 /* ---------- boot ---------- */
 function showCenter(title,text,actions){var app=$("#app");clear(app);var c=h("div",{class:"pc-center"},h("div",{class:"pc-logo"},h("img",{src:"/logo-light.png",alt:""}),"GESOMP"),h("h1",{text:title}),h("p",{text:text}));
  var a=h("div",{class:"pc-mact",style:"justify-content:center"});(actions||[]).forEach(function(x){a.appendChild(x)});c.appendChild(a);app.appendChild(c);var sp=$("#splash");if(sp)sp.remove()}
