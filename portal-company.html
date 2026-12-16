@@ -64,6 +64,25 @@ d_none:["No data yet.","Weli xog ma jirto.","لا توجد بيانات بعد."
 var LANG=sget(localStorage,"gesomp_lang")||(navigator.language||"en").slice(0,2);if(["en","so","ar"].indexOf(LANG)<0)LANG="en";
 var LI={en:0,so:1,ar:2};
 function addDict(x){for(var k in x)D[k]=x[k]}
+addDict({
+help:["Help & support","Caawimaad iyo taageero","المساعدة والدعم"],h_info:["Tell us what you need. Our team replies here.","Noo sheg wixii aad u baahan tahay. Kooxdeenu halkan ayay ku jawaabi doontaa.","أخبرنا بما تحتاج. يرد فريقنا هنا."],
+h_new:["New request","Codsi cusub","طلب جديد"],h_subject:["Subject","Mawduuc","الموضوع"],h_msg:["Message","Fariin","الرسالة"],h_prio:["Priority","Mudnaan","الأولوية"],h_send:["Send","Dir","إرسال"],
+h_mine:["My requests","Codsiyadayda","طلباتي"],h_none:["You have no requests yet.","Weli codsi ma lihid.","لا توجد طلبات بعد."],h_sent:["Sent. We will reply here and notify you.","Waa la diray. Halkan ayaan kugu soo jawaabi doonaa oo ku ogeysiin doonaa.","تم الإرسال. سنرد هنا ونُعلمك."],
+h_reply:["Reply","Jawaab","رد"],h_you:["You","Adiga","أنت"],h_support:["Support","Taageero","الدعم"],h_back:["Back","Dib","رجوع"],h_need:["Write a subject and a message.","Qor mawduuc iyo fariin.","اكتب الموضوع والرسالة."],
+pr_low:["Low","Hoose","منخفضة"],pr_normal:["Normal","Caadi","عادية"],pr_high:["High","Sare","عالية"],pr_urgent:["Urgent","Degdeg","عاجلة"],
+tk_open:["Open","Furan","مفتوحة"],tk_in_progress:["In progress","Socda","قيد المعالجة"],tk_resolved:["Resolved","La xaliyay","تم الحل"],tk_closed:["Closed","La xiray","مغلقة"],
+st_rejected:["Rejected","La diiday","مرفوضة"],
+nt_announcement:["Announcement","Ogeysiis","إعلان"],nt_ticket_new:["New support request","Codsi taageero cusub","طلب دعم جديد"],nt_ticket_reply:["Support replied to your request","Taageeradu waxay ka jawaabtay codsigaaga","ردّ الدعم على طلبك"],
+nt_ticket_user_reply:["New reply on a support request","Jawaab cusub oo codsi taageero ah","رد جديد على طلب دعم"],nt_ticket_status:["Support request status changed","Xaaladda codsiga taageerada way isbeddeshay","تغيّرت حالة طلب الدعم"],
+nt_school_status:["School status changed","Xaaladda dugsiga way isbeddeshay","تغيّرت حالة المدرسة"],nt_school_deleted:["A school was moved to the trash","Dugsi ayaa loo guuriyay qashinka","نُقلت مدرسة إلى المهملات"],nt_school_restored:["A school was restored","Dugsi waa la soo celiyay","تمت استعادة مدرسة"],
+nt_payment_recorded:["Payment recorded","Lacag waa la diiwaangeliyay","تم تسجيل دفعة"],nt_plan_changed:["Plan changed","Qorshaha waa la beddelay","تم تغيير الخطة"],nt_role_assigned:["You were given a role","Door ayaa lagu siiyay","مُنحت دورًا"],
+ct_all:["All","Dhammaan","الكل"],ct_unread:["Unread","Aan la akhriyin","غير مقروءة"],ct_schools:["Schools","Dugsiyada","المدارس"],ct_finance:["Finance","Maaliyadda","المالية"],ct_support:["Support","Taageero","الدعم"],ct_announcement:["Announcements","Ogeysiisyada","الإعلانات"],ct_requests:["Requests","Codsiyada","الطلبات"],ct_security:["Security","Amniga","الأمان"],
+np_title:["Notification settings","Dejinta ogeysiisyada","إعدادات الإشعارات"],np_info:["Choose which notices you want. Security and request notices are always on.","Dooro ogeysiisyada aad rabto. Ogeysiisyada amniga iyo codsiyada had iyo jeer way shidan yihiin.","اختر الإشعارات التي تريدها. إشعارات الأمان والطلبات مفعّلة دائمًا."],
+wh_school_status:["changed a school status","wuxuu beddelay xaaladda dugsi","غيّر حالة مدرسة"],wh_school_created:["added a school","wuxuu ku daray dugsi","أضاف مدرسة"],wh_plan_updated:["edited a plan","wuxuu beddelay qorshe","عدّل خطة"],wh_plan_changed:["changed a school plan","wuxuu beddelay qorshaha dugsi","غيّر خطة مدرسة"],
+wh_payment_recorded:["recorded a payment","wuxuu diiwaangeliyay lacag","سجّل دفعة"],wh_announcement:["sent an announcement","wuxuu diray ogeysiis","أرسل إعلانًا"],wh_ticket_reply:["replied to a support request","wuxuu ka jawaabay codsi taageero","ردّ على طلب دعم"],wh_ticket_updated:["updated a support request","wuxuu cusboonaysiiyay codsi taageero","حدّث طلب دعم"],
+wh_role_assigned:["gave a role to someone","wuxuu qof door siiyay","منح شخصًا دورًا"],wh_data_export:["downloaded platform data","wuxuu soo dejiyay xogta nidaamka","نزّل بيانات المنصة"],wh_request_approved:["approved a request","wuxuu ogolaaday codsi","وافق على طلب"],wh_request_rejected:["rejected a request","wuxuu diiday codsi","رفض طلبًا"],
+mt_default:["The platform is under maintenance. Some actions may be unavailable.","Nidaamku waa dayactir. Ficillo qaar laga yaabo inaysan shaqayn.","المنصة قيد الصيانة. قد لا تتوفر بعض الإجراءات."]});
+
 function t(k){var v=D[k];if(!v)return k;return v[LI[LANG]]||v[0]}
 function tn(obj){return obj?(obj[LANG]||obj.en||""):""}
 /* ---------- theme ---------- */
@@ -109,7 +128,7 @@ function table(cols,rows){
 function modal(title,body,actions){
  var back=h("div",{class:"pc-mod",role:"dialog","aria-modal":"true"});var box=h("div",{class:"pc-mbox"},h("h3",{text:title}),body);
  var api2={close:function(){back.remove();document.removeEventListener("keydown",esc)}};function esc(e){if(e.key==="Escape")api2.close()}
- if(actions&&actions.length){var a=h("div",{class:"pc-mact"});actions.forEach(function(x){a.appendChild(x)});box.appendChild(a)}
+ if(actions&&actions.length){var a=h("div",{class:"pc-mact"});actions.forEach(function(x){if(x)a.appendChild(x)});box.appendChild(a)}
  back.appendChild(box);back.addEventListener("mousedown",function(e){if(e.target===back&&!api2.lock)api2.close()});document.addEventListener("keydown",esc);document.body.appendChild(back);
  var f=back.querySelector("input,select");if(f)setTimeout(function(){try{f.focus()}catch(e){}},50);return api2}
 function ask(msg){return new Promise(function(res){var m;var yes=btn(t("yes"),function(){m.close();res(true)},"pri"),no=btn(t("cancel"),function(){m.close();res(false)});m=modal(t("confirm"),h("p",{text:msg}),[no,yes])})}
@@ -130,7 +149,7 @@ function drawShell(){
  langSel.addEventListener("change",function(){LANG=langSel.value;sset(localStorage,"gesomp_lang",LANG);drawShell();route()});
  var tb=h("button",{type:"button",class:"pc-ibtn",text:theme()==="dark"?t("light"):t("dark"),onclick:function(){setTheme(theme()==="dark"?"light":"dark");tb.textContent=theme()==="dark"?t("light"):t("dark")}});
  var menu=h("div",{class:"pc-menu"},h("div",{class:"who"},h("b",{text:ME.full_name||ME.email||""}),ME.email||""),
-  btn0(t("account"),function(){location.hash="#/account";menu.classList.remove("open")}),
+  btn0(t("account"),function(){location.hash="#/account";menu.classList.remove("open")}),btn0(t("help"),function(){menu.classList.remove("open");helpModal()}),
   WS.length>1?btn0(t("switch_portal"),function(){goLogin(true)}):null,
   btn0(t("signout"),signOut,"danger"));
  var ub=h("button",{type:"button",class:"pc-ibtn","aria-haspopup":"true",text:"👤",onclick:function(e){e.stopPropagation();menu.classList.toggle("open")}});
@@ -224,13 +243,63 @@ var NOTIF=[];
 function unread(){return NOTIF.filter(function(n){return !n.read_at}).length}
 function loadNotifs(){return rpc("my_notifications",{p_limit:30}).then(function(r){NOTIF=r||[];updBell()}).catch(function(){})}
 function updBell(){var b=document.getElementById("pcBell");if(!b)return;var n=unread();var d=b.querySelector(".pc-dot");if(d){d.textContent=n>9?"9+":String(n);d.style.display=n?"":"none"}}
+function ntKind(n){var d=n.data||{},k=n.kind;
+ if(k==="announcement")return{ttl:d.title||t("nt_announcement"),body:d.body||""};
+ if(k==="subadmin_action")return{ttl:t("nt_subadmin_action")+(d.what&&D["wh_"+d.what]?": "+t("wh_"+d.what):""),body:""};
+ if(k==="request_new")return{ttl:t("nt_request_new")+": "+(d.name||"")+(d.country?" ("+d.country+")":""),body:""};
+ if(k==="school_status")return{ttl:t("nt_school_status")+": "+(d.name||"")+" - "+t("st_"+d.status),body:d.note||""};
+ if(k==="payment_recorded"||k==="plan_changed")return{ttl:t("nt_"+k)+": "+(d.name||""),body:[d.plan,d.until?fmt(d.until):""].filter(Boolean).join(" - ")};
+ if(k==="role_assigned")return{ttl:t("nt_role_assigned")+": "+(D["r_"+d.role]?t("r_"+d.role):d.role||""),body:d.name||""};
+ if(k==="ticket_status")return{ttl:t("nt_ticket_status")+": "+(d.name||""),body:D["tk_"+d.status]?t("tk_"+d.status):""};
+ var ttl=D["nt_"+k]?t("nt_"+k):k;if(d.name)ttl+=": "+d.name;return{ttl:ttl,body:d.note?t("nt_note")+": "+d.note:""}}
+var NCATS=["schools","finance","support","announcement","requests","security"];
+function ntCat(k){if(k.indexOf("school_")===0)return"schools";if(k.indexOf("payment_")===0||k.indexOf("plan_")===0)return"finance";if(k.indexOf("ticket_")===0)return"support";if(k==="announcement")return"announcement";if(k.indexOf("request_")===0||k==="role_assigned")return"requests";return"security"}
+function ntGo(n){var m={ticket_new:"support",ticket_user_reply:"support",request_new:"requests"}[n.kind];
+ if(m&&PAGES.some(function(p){return p.id===m})){location.hash="#/"+m;return true}
+ if(n.kind==="ticket_reply"||n.kind==="ticket_status"){helpModal((n.data||{}).id);return true}return false}
 function showNotifs(){
- var list=h("div",{class:"pc-f"});
- if(!NOTIF.length)list.appendChild(h("div",{class:"pc-empty",text:t("nt_none")}));
- NOTIF.forEach(function(n){var dd=n.data||{},ttl=t("nt_"+n.kind);if(n.kind==="request_new")ttl+=": "+(dd.name||"")+(dd.country?" ("+dd.country+")":"");
-  else if(dd.name)ttl+=": "+dd.name;
-  list.appendChild(h("div",{style:"padding:10px 12px;border:1px solid var(--bd,#e3e8f2);border-radius:10px;"+(n.read_at?"opacity:.65":"border-inline-start:4px solid #2563eb")},h("b",{text:ttl}),dd.note?h("div",null,h("small",{text:t("nt_note")+": "+dd.note})):null,h("div",null,h("small",{text:fmtT(n.created_at)}))))});
- var m=modal(t("nt_title"),list,[btn(t("close"),function(){m.close()}),NOTIF.length?btn(t("nt_markall"),function(){rpc("notif_read",{}).then(function(){NOTIF.forEach(function(n){n.read_at=n.read_at||new Date().toISOString()});updBell();m.close()}).catch(function(){})},"pri"):null].filter(Boolean))}
+ var list=h("div",{class:"pc-f"}),filt="all",m;
+ var chips=h("div",{class:"pc-chips",style:"margin-bottom:10px"});
+ function draw(){clear(list);clear(chips);["all","unread"].concat(NCATS).forEach(function(c){chips.appendChild(btn(t("ct_"+c),function(){filt=c;draw()},"sm"+(filt===c?" pri":"")))});
+  var rows=NOTIF.filter(function(n){return filt==="all"||(filt==="unread"?!n.read_at:ntCat(n.kind)===filt)});
+  if(!rows.length)list.appendChild(h("div",{class:"pc-empty",text:t("nt_none")}));
+  rows.forEach(function(n){var x=ntKind(n);
+   list.appendChild(h("button",{type:"button",class:"pc-nt"+(n.read_at?"":" unread"),onclick:function(){
+     var done=function(){n.read_at=n.read_at||new Date().toISOString();updBell();if(ntGo(n))m.close();else draw()};
+     if(!n.read_at)rpc("notif_read",{p_id:n.id}).then(done).catch(done);else done()}},
+    h("b",{text:x.ttl}),x.body?h("div",{class:"pc-ntb",text:x.body}):null,h("small",{text:fmtT(n.created_at)})))})}
+ draw();
+ m=modal(t("nt_title"),h("div",null,chips,list),[btn(t("close"),function(){m.close()}),btn(t("np_title"),function(){m.close();prefsModal()}),NOTIF.length?btn(t("nt_markall"),function(){rpc("notif_read",{}).then(function(){NOTIF.forEach(function(n){n.read_at=n.read_at||new Date().toISOString()});updBell();m.close()}).catch(function(){})},"pri"):null].filter(Boolean))}
+function prefsModal(){var box=h("div",{class:"pc-f"});var m;
+ rpc("my_notif_prefs").then(function(rows){box.appendChild(h("p",{class:"pc-sub",style:"margin:0 0 8px",text:t("np_info")}));
+  (rows||[]).forEach(function(r){var cb=h("input",{type:"checkbox"});cb.checked=!!r.enabled;
+   cb.addEventListener("change",function(){rpc("set_notif_pref",{p_category:r.category,p_enabled:cb.checked}).then(function(){toast(t("saved"),"ok")}).catch(function(e){cb.checked=!cb.checked;toast(errText(e),"err")})});
+   box.appendChild(h("label",{class:"pc-chk"},cb,h("span",{text:t("ct_"+r.category)})))})}).catch(function(e){box.appendChild(h("p",{text:errText(e)}))});
+ m=modal(t("np_title"),box,[btn(t("close"),function(){m.close()},"pri")])}
+/* ---------- help & support (every portal) ---------- */
+function ticketView(id,o){o=o||{};var box=h("div",{class:"pc-f"}),m=o.modal;
+ function load(){return rpc("ticket_thread",{p_id:id}).then(function(r){clear(box);var tk=r.ticket;
+  box.appendChild(h("p",null,h("b",{text:"#"+tk.id+" "+tk.subject}),h("br"),h("small",{text:[tk.email,tk.school,fmtT(tk.created_at)].filter(Boolean).join(" - ")})));
+  var meta=h("div",{class:"pc-chips"});meta.appendChild(badge(t("tk_"+tk.status),tk.status==="resolved"||tk.status==="closed"?"ok":"warn"));meta.appendChild(badge(t("pr_"+tk.priority),tk.priority==="urgent"||tk.priority==="high"?"bad":""));box.appendChild(meta);
+  var th=h("div",{class:"pc-thread"});(r.messages||[]).forEach(function(x){th.appendChild(h("div",{class:"pc-msg"+(x.from_support?" sup":"")},h("b",{text:x.from_support?t("h_support"):(tk.mine?t("h_you"):(tk.email||""))}),h("p",{text:x.body}),h("small",{text:fmtT(x.at)})))});box.appendChild(th);
+  if(o.staff){var st=sel(["open","in_progress","resolved","closed"].map(function(k){return[k,t("tk_"+k)]}),tk.status),pr=sel(["low","normal","high","urgent"].map(function(k){return[k,t("pr_"+k)]}),tk.priority);
+   box.appendChild(h("div",{class:"pc-bar"},st,pr,btn(t("save"),function(b){busy(b,rpc("sa_set_ticket",{p_id:id,p_status:st.value,p_priority:pr.value})).then(function(){toast(t("saved"),"ok");if(o.done)o.done();load()}).catch(function(e){toast(errText(e),"err")})})))}
+  var ta=h("textarea",{rows:"3",maxlength:"4000",placeholder:t("h_reply")});
+  box.appendChild(h("div",{class:"pc-f"},ta,h("div",{class:"pc-mact"},btn(t("h_send"),function(b){if(!ta.value.trim())return;busy(b,rpc("reply_ticket",{p_id:id,p_body:ta.value})).then(function(){toast(t("h_sent"),"ok");if(o.done)o.done();load()}).catch(function(e){toast(errText(e),"err")})},"pri"))))})}
+ var p=load().catch(function(e){box.appendChild(h("p",{text:errText(e)}))});return{el:box,ready:p}}
+function helpModal(openId){var box=h("div",{class:"pc-f"}),m;
+ function listView(){clear(box);box.appendChild(h("p",{class:"pc-sub",style:"margin:0 0 8px",text:t("h_info")}));
+  var su=inp("text"),bd=h("textarea",{rows:"4",maxlength:"4000"}),pr=sel(["low","normal","high"].map(function(k){return[k,t("pr_"+k)]}),"normal");su.maxLength=150;
+  box.appendChild(card(t("h_new"),h("div",{class:"pc-f"},field(t("h_subject"),su),field(t("h_msg"),bd),field(t("h_prio"),pr),h("div",{class:"pc-mact"},btn(t("h_send"),function(b){if(su.value.trim().length<3||!bd.value.trim()){toast(t("h_need"),"err");return}
+   busy(b,rpc("open_ticket",{p_subject:su.value,p_body:bd.value,p_priority:pr.value})).then(function(){toast(t("h_sent"),"ok");listView()}).catch(function(e){toast(errText(e),"err")})},"pri")))));
+  var holder=h("div");box.appendChild(card(t("h_mine"),holder));
+  rpc("my_tickets").then(function(rows){if(!rows||!rows.length){holder.appendChild(h("div",{class:"pc-empty",text:t("h_none")}));return}
+   holder.appendChild(table([{label:t("h_subject"),render:function(r){return h("b",{text:"#"+r.id+" "+r.subject})}},{label:t("status"),render:function(r){return badge(t("tk_"+r.status),r.status==="resolved"||r.status==="closed"?"ok":"warn")}},{label:t("created"),render:function(r){return fmtT(r.updated_at)}},
+    {label:"",acts:true,render:function(r){return btn(r.last_from_support?t("h_reply")+" *":t("h_reply"),function(){threadView(r.id)},"sm")}}],rows))}).catch(function(e){holder.appendChild(h("p",{text:errText(e)}))})}
+ function threadView(id){clear(box);box.appendChild(btn(t("h_back"),listView,"sm"));var v=ticketView(id,{});box.appendChild(v.el)}
+ m=modal(t("help"),box,[btn(t("close"),function(){m.close()},"pri")]);if(openId)threadView(openId);else listView()}
+function showBanner(){rpc("public_settings").then(function(s){var mt=s&&s.maintenance;if(!mt||!mt.on)return;var a=document.getElementById("app");if(!a||document.getElementById("pcMaint"))return;
+ a.insertBefore(h("div",{id:"pcMaint",class:"pc-maint",text:mt.message||t("mt_default")}),a.querySelector(".pc-wrap"))}).catch(function(){})}
 function bellBtn(){var b=h("button",{type:"button",class:"pc-ibtn",id:"pcBell","aria-label":t("nt_title"),style:"position:relative",onclick:showNotifs},"🔔",h("span",{class:"pc-dot",style:"position:absolute;top:-4px;inset-inline-end:-4px;background:#dc2626;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;display:none"}));
  setTimeout(updBell,0);return b}
 /* ---------- CSV export of the table on screen ---------- */
@@ -258,14 +327,14 @@ function start(pages){
   if(!CUR){showCenter(t("denied_t"),t("denied_p"),[btn(t("back_login"),function(){goLogin(true)},"pri")]);return}
   sset(sessionStorage,"gesomp_workspace",CUR.membership_id);
   ctx={rpc:rpc,rest:rest,cur:CUR,me:ME,ws:WS};
-  drawShell();loadNotifs();var sp=$("#splash");if(sp)sp.remove();
+  drawShell();loadNotifs();showBanner();var sp=$("#splash");if(sp)sp.remove();
   PAGES.filter(function(p){return p.hidden}).forEach(function(p){var l=document.querySelector('.pc-side a[data-p="'+p.id+'"]');if(l)l.remove()});
   window.addEventListener("hashchange",route);route();
   if(ME.must_change_password)forcePw();
  }).catch(function(e){
   if(e&&(e.message==="nosession"||e.message==="expired"||e.status===401)){dropSession();goLogin();return}
   showCenter(t("error"),errText(e),[btn(t("retry"),function(){location.reload()},"pri")])})}
-window.GP={h:h,add:add,clear:clear,t:t,tn:tn,addDict:addDict,rpc:rpc,rest:rest,toast:toast,badge:badge,stBadge:stBadge,btn:btn,busy:busy,fmt:fmt,fmtT:fmtT,card:card,stat:stat,table:table,modal:modal,ask:ask,field:field,inp:inp,sel:sel,copyText:copyText,head:head,errText:errText,start:start,lang:function(){return LANG},route:route,mfaList:mfaList,aal:aalNow,searchAdd:function(a){SEARCHX=a}};
+window.GP={h:h,add:add,clear:clear,t:t,tn:tn,addDict:addDict,rpc:rpc,rest:rest,toast:toast,badge:badge,stBadge:stBadge,btn:btn,busy:busy,fmt:fmt,fmtT:fmtT,card:card,stat:stat,table:table,modal:modal,ask:ask,field:field,inp:inp,sel:sel,copyText:copyText,head:head,errText:errText,start:start,lang:function(){return LANG},route:route,mfaList:mfaList,aal:aalNow,searchAdd:function(a){SEARCHX=a},ticketView:ticketView,helpModal:helpModal,prefsModal:prefsModal,pageId:pageId};
 })();
 
 </script>
