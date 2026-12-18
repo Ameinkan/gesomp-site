@@ -180,3 +180,29 @@ html.dsk body{min-width:1100px}
 .dr .soc2 a{width:42px;height:42px;border-radius:50%;display:grid;place-content:center;background:rgba(255,255,255,.1);border:1px solid var(--dbd)}
 .dr .soc2 a svg{width:19px;height:19px;fill:#fff}.dr .soc2 a:hover{background:#2563eb}
 .dr .nores{color:var(--dmu)}
+
+/* v19: no animations, clearer text, steps spacing, stronger logo */
+*,*::before,*::after{animation:none!important;transition:none!important}
+.rv{opacity:1!important;transform:none!important}
+.fl{display:none}
+.card:hover{transform:none!important}
+.dr .mi:hover,[dir=rtl] .dr .mi:hover{transform:none}
+.dr{transform:translateX(-102%)}
+.mq{-webkit-mask-image:none;mask-image:none}
+.mt{width:auto;flex-wrap:wrap;justify-content:center;gap:14px 28px;padding:0 14px}
+.mt>*:nth-child(n+8){display:none}
+.s h2::after{width:64px}
+:root{--mu:#3d4963}
+[data-theme=dark]{--mu:#bcc7e0}
+.hero{padding:40px 0 36px}
+.hero h1{font-size:clamp(26px,5.4vw,44px);letter-spacing:-.5px;line-height:1.15;margin:14px auto 12px;max-width:760px;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--tx)}
+.hero .lead{font-size:clamp(15px,2.2vw,17px);max-width:600px;margin-bottom:20px}
+.fn b{font-size:clamp(28px,6.5vw,44px)!important}
+.top .lg{width:42px;height:42px;border-radius:12px;box-shadow:0 0 0 2px #fff,0 0 0 4px #2563eb,0 4px 12px rgba(37,99,235,.35)}
+.top .brand b{font-size:19px;letter-spacing:1px}
+.top .brand small{color:var(--mu);font-weight:600}
+.steps{row-gap:44px;margin-top:44px!important}
+.steps .card{padding-top:38px}
+.steps .card::before{top:-16px;width:34px;height:34px;box-shadow:0 0 0 4px var(--bg)}
+.steps .card h3{margin:0 0 6px}
+.steps .card{overflow:visible}
