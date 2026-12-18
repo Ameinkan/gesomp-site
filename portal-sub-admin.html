@@ -153,7 +153,7 @@ function drawShell(){
   btn0(t("account"),function(){location.hash="#/account";menu.classList.remove("open")}),
   CUR.role!=="super_admin"?btn0(t("help"),function(){menu.classList.remove("open");helpModal()}):null,
   h("label",{class:"pc-darksw"},h("span",{text:"\u263E "+t("dark")}),dark),
-  WS.length>1?btn0(t("switch_portal"),function(){goLogin(true)}):null,
+  btn0(t("switch_portal"),function(){goLogin(true)}),
   btn0(t("signout"),signOut,"danger"));
  var ub=h("button",{type:"button",class:"pc-profile","aria-haspopup":"true",onclick:function(e){e.stopPropagation();menu.classList.toggle("open")}},h("span",{class:"pc-av",text:ini}),h("span",{class:"pc-pcopy"},h("b",{text:ME.email||nm}),h("small",{text:tn(CUR.portal_name)||t("r_"+CUR.role)})),"\u2304");
  menu.addEventListener("click",function(e){e.stopPropagation()});
