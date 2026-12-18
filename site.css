@@ -138,3 +138,45 @@ details.q p{margin:0 0 15px;color:var(--mu)}
 .doc ul{color:var(--mu);padding-inline-start:22px}.doc li{margin:4px 0}.doc .btn{color:#fff}
 html.dsk body{min-width:1100px}
 .fb svg{width:22px!important;height:22px!important}
+
+/* drawer v2: deep navy, blue + amber accents (same in light and dark) */
+.dr{--dtx:#e8efff;--dmu:#8fa6d6;--dbd:rgba(143,166,214,.18);background:linear-gradient(165deg,#0a1a3f 0%,#0c2a6b 55%,#0b1f4d 100%);color:var(--dtx);width:min(390px,92vw);overflow:hidden}
+.dr .dbg{position:absolute;inset:0;pointer-events:none;opacity:.07}
+.dr .dbg .cap{position:absolute;width:210px;inset-inline-end:-40px;bottom:70px;fill:#fff}
+.dr .dbg .gl{position:absolute;width:190px;inset-inline-start:-50px;bottom:-30px;fill:none;stroke:#fff;stroke-width:.6}
+.dr>*{position:relative}.dr .dbg{position:absolute}
+.dr .dh{border-bottom:1px solid var(--dbd);padding:16px 14px}
+.dr .dh .brand{color:#fff;gap:11px}
+.dr .dh .lg{width:44px;height:44px;border-radius:12px;box-shadow:0 4px 14px rgba(59,130,246,.45)}
+.dr .bn{display:flex;flex-direction:column;line-height:1.15}.dr .bn b{font-size:19px;letter-spacing:1px}
+.dr .bn small{font-size:10.5px;font-weight:500;color:var(--dmu);letter-spacing:.2px;margin-top:3px;max-width:230px}
+.dr .x{color:#fff;border-color:var(--dbd);background:rgba(255,255,255,.06);border-radius:50%}
+.dr .ds{display:flex;gap:10px;padding:14px 14px 4px}
+.dr .sbox{flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--dbd);border-radius:99px;padding:0 14px;min-height:46px}
+.dr .sbox:focus-within{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.25)}
+.dr .sbox svg,.dr .fbtn svg{width:19px;height:19px;fill:none;stroke:var(--dmu);stroke-width:2;stroke-linecap:round;flex:none}
+.dr .ds input{border:0;background:transparent;color:#fff;padding:0;min-height:44px;outline:0;flex:1;min-width:0}
+.dr .ds input::placeholder{color:var(--dmu)}
+.dr .fbtn{width:46px;height:46px;border-radius:50%;display:grid;place-content:center;background:rgba(255,255,255,.08);border:1px solid var(--dbd)}
+.dr .db{padding:6px 12px 18px}
+.dr .db h4{color:#7fa4ff;margin:18px 8px 6px;font-size:11.5px;letter-spacing:1.4px}
+.dr .mi,.dr .db details>summary{color:var(--dtx);border-radius:14px;padding:10px 12px;gap:12px;font-weight:600}
+.dr .mic{width:36px;height:36px;border-radius:11px;display:grid;place-content:center;background:rgba(96,165,250,.14);flex:none}
+.dr .mic svg{width:19px;height:19px;fill:none;stroke:#8fbaff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dr .mt{flex:1}
+.dr .chev{width:8px;height:8px;border-top:2px solid var(--dmu);border-inline-end:2px solid var(--dmu);transform:rotate(45deg);margin-inline-end:4px}
+[dir=rtl] .dr .chev{transform:rotate(-45deg)}.dr .mt{text-align:start}
+.dr .mi:hover,.dr .mi:focus-visible,.dr .db details>summary:hover{background:rgba(255,255,255,.09);color:#fff}
+.dr .mi.act{background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.45)}
+.dr .mi.act .mic{background:rgba(255,255,255,.22)}.dr .mi.act .mic svg{stroke:#fff}.dr .mi.act .chev{border-color:#fff}
+.dr .db details>summary{display:flex;align-items:center}
+.dr .db details>summary::after{color:var(--dmu);font-size:22px;margin-inline-end:4px}
+.dr .db details .mi{color:var(--dmu);padding-inline-start:60px;font-weight:500}
+.dr .mi.cta2{justify-content:center;margin:10px 4px 4px;min-height:52px;border-radius:99px;background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 22px rgba(37,99,235,.5)}
+.dr .mi.cta2:hover{filter:brightness(1.1)}
+.dr .mails{padding:2px 4px;gap:2px}.dr .mails a{display:flex;align-items:center;gap:12px;color:var(--dtx);padding:8px;border-radius:12px}
+.dr .mails a:hover{background:rgba(255,255,255,.08)}
+.dr .soc2{display:flex;flex-wrap:wrap;gap:10px;padding:4px 8px}
+.dr .soc2 a{width:42px;height:42px;border-radius:50%;display:grid;place-content:center;background:rgba(255,255,255,.1);border:1px solid var(--dbd)}
+.dr .soc2 a svg{width:19px;height:19px;fill:#fff}.dr .soc2 a:hover{background:#2563eb}
+.dr .nores{color:var(--dmu)}
