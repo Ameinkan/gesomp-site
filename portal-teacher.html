@@ -63,7 +63,7 @@ input,select,textarea{width:100%;border:1px solid var(--ln);background:var(--pan
 .dot[hidden]{display:none!important}.wf{list-style:none;padding:0;margin:6px 0 14px}.wf li{padding:9px 0;border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.card h3{margin:14px 0 4px;font-size:14px}</style></head><body>
 <div id="net" hidden>You are offline. Changes cannot be saved until the connection returns.</div>
 <div id="app"><aside id="side"><div class="logo"><img id="logoI" alt="GESOMP"></div><div class="scope"><small style="color:#8fb2c9">My school</small><select id="schSel" aria-label="School"></select><b id="scopeN">—</b></div><nav id="nav" aria-label="SubAdmin navigation"></nav><div class="sb"><select id="lang" aria-label="Language"><option>English</option><option>Soomaali</option><option>العربية</option></select></div></aside><div id="ov"></div>
-<div id="main"><header class="top"><div class="tl"><button class="ib" id="menuB" aria-label="Open menu">☰</button><div class="search"><input id="sinp" aria-label="Search" autocomplete="off"><div id="sr"></div></div></div><div class="ta"><span id="stChip"></span><button class="ib" id="bell" aria-label="Notifications">🔔<span class="dot" id="bellDot" hidden><span id="bellN"></span></span></button><button class="pf" id="pbtn" aria-label="Account menu"><span class="av" id="av">SA</span><span class="t"><b id="pName">SubAdmin</b><small id="pRole"></small></span></button></div>
+<div id="main"><header class="top"><div class="tl"><button class="ib" id="menuB" aria-label="Open menu">☰</button><div class="search"><input id="sinp" aria-label="Search" autocomplete="off"><div id="sr"></div></div></div><div class="ta"><span id="stChip"></span><button class="ib" id="themeB" aria-label="Dark / light mode">🌙</button><button class="ib" id="bell" aria-label="Notifications">🔔<span class="dot" id="bellDot" hidden><span id="bellN"></span></span></button><button class="pf" id="pbtn" aria-label="Account menu"><span class="av" id="av">SA</span><span class="t"><b id="pName">SubAdmin</b><small id="pRole"></small></span></button></div>
 <section class="pop" id="np"><div class="nh"><b id="nTitle">Notifications</b><span style="display:flex;gap:6px"><button class="btn sm" id="markAll">Mark all read</button><button class="btn sm danger" id="clearAll">Clear all</button></span></div><div id="nList"></div><div class="nf"><a href="#/notifications">⚙ Notification settings</a></div></section><div class="pop" id="pm"></div></header>
 <div id="banner"></div><main id="view" tabindex="-1"></main></div></div>
 <div id="pa"></div>
@@ -213,8 +213,9 @@ D=mkD(BOOT.data);SNAP=snapAll();SCHSNAP=JSON.stringify(schProfile());
 let saveQ=Promise.resolve();
 function save(){
  const sid=BOOT.sid,ch=[],next={};
- recKeys().forEach(k=>{next[k]={};D[k].forEach(x=>{if(!x||x.school_id!==sid)return;if(x.id==null||x.id==='')x.id=uid();const id=String(x.id),j=JSON.stringify(x);next[k][id]=j;if((SNAP[k]||{})[id]!==j)ch.push({c:k,i:id,d:x})})});
+ recKeys().forEach(k=>{next[k]={};D[k].forEach(x=>{if(!x||x.school_id!==sid)return;if(x.id==null||x.id==='')x.id=uid();const id=String(x.id),j=JSON.stringify(x);next[k][id]=j;if((SNAP[k]||{})[id]!==j){ch.push({c:k,i:id,d:x});if(!(SNAP[k]&&id in SNAP[k]))(window.__new=window.__new||[]).push({c:k,d:x})}})});
  Object.keys(SNAP).forEach(k=>Object.keys(SNAP[k]).forEach(id=>{if(!(next[k]&&id in next[k]))ch.push({c:k,i:id,x:1})}));
+ {const nw=window.__new;window.__new=null;if(nw&&window.__onNew){try{window.__onNew(nw)}catch(e){}}}
  SNAP=next;const sp=JSON.stringify(schProfile()),schCh=sp!==SCHSNAP;SCHSNAP=sp;
  if(!ch.length&&!schCh)return;
  PEND++;
@@ -283,7 +284,9 @@ const fail=x=>toast((x&&x.message)||'Something went wrong.',1);
 const wbtn=(label,act,id,cls='')=>{const ok=canEdit()&&writeOK();return html`<button class="btn ${cls} ${ok?'':'lk'}" data-act="${act}" data-id="${id??''}" title="${ok?'':'Editing is paused for your school'}">${ok?'':'🔒 '}${label}</button>`};
 const empty=(title,msg,btn)=>html`<div class="empty big"><b>${title}</b><p>${msg}</p>${btn||''}</div>`;
 const ACT={};
-document.addEventListener('click',e=>{const x=e.target;if(x.closest('[data-close]')){closeModal();return}const a=x.closest('[data-act]');if(a){e.preventDefault();const f=ACT[a.dataset.act];if(f)Promise.resolve().then(()=>f(a.dataset,a,e)).catch(fail)}
+const RO_OK=new Set(['theme','signout','switch','swto','install','prttt','card','rcpt','receipts','mydata','nsave','nreset','ntest','copycode','genpw','iddl','iddlall','newtk','reqplan']),TEACHER_NO=new Set(['unlock','delexam','delasg','addasg','erase','erasepick']);
+const actBlocked=n=>{if(RO_OK.has(n))return false;const r=R();if(r==='owner'||r==='admin')return false;if(r==='teacher'&&TEACHER_NO.has(n))return true;return !writeOK()};
+document.addEventListener('click',e=>{const x=e.target;if(x.closest('[data-close]')){closeModal();return}const a=x.closest('[data-act]');if(a){e.preventDefault();if(actBlocked(a.dataset.act)){fail(new Error('Your role ('+R()+') cannot change this.'));return}const f=ACT[a.dataset.act];if(f)Promise.resolve().then(()=>f(a.dataset,a,e)).catch(fail)}
  const l=x.closest('a[href^="#/"]');if(l&&dirty&&!confirm(t('unsaved'))){e.preventDefault();e.stopImmediatePropagation()}else if(l)dirty=false},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.modal'))closeModal();else $$('.pop.show').forEach(p=>p.classList.remove('show'))}});
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -320,13 +323,13 @@ $('#markAll').onclick=()=>{D.notifications.filter(n=>n.user_id===ME).forEach(n=>
 document.addEventListener('click',e=>{if(!e.target.closest('#np,#bell'))$('#np').classList.remove('show');if(!e.target.closest('#pm,#pbtn'))$('#pm').classList.remove('show');if(!e.target.closest('.search'))$('#sr').classList.remove('show')});
 const ownerIds=()=>[...new Set(D.memberships.map(m=>m.user_id))];
 function drawMenu(){$('#pm').innerHTML=html`<div class="mh"><b>${me().email}</b><small>${R()} · ${S()?.name||''}</small></div><a href="#/profile">👤 ${t('profile')}</a><a href="#/notifications">🔔 ${t('notifset')}</a><button data-act="switch">⇄ Switch portal</button>${installEvt?html`<button data-act="install">⬇ Install app</button>`:''}<hr><button data-act="theme" data-id="light">☀ Light</button><button data-act="theme" data-id="dark">☾ Dark</button><button data-act="theme" data-id="system">▣ System</button><hr><button data-act="signout" class="dg">↪ Sign out</button>`.s}
-ACT.theme=d=>{localStorage.setItem('sw8-own-theme',d.id);applyTheme()};
+ACT.theme=d=>{localStorage.setItem('gesomp_theme',d.id);applyTheme()};
 ACT.switch=()=>{const sid=SID,rows=D.memberships.filter(m=>m.school_id===sid);modal('Sign in as another person (demo)',html`<p class="muted">Preview each role. In production each person signs in with their own account.</p>${rows.map(m=>html`<button class="btn blk" data-act="swto" data-id="${m.user_id}|${m.role}">${emailOf(m.user_id)} ${chip(m.role,m.user_id===ME&&R()===(m.role==='class_teacher'?'teacher':m.role)?'ok':'')}</button>`)}`)};
 ACT.swto=d=>{const[u,r]=d.id.split('|');ME=u;localStorage.setItem('sw8-own-me',ME);localStorage.setItem('sw8-own-role',r);KID=null;closeModal(true);location.hash='#/';render(true)};
 let installEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});ACT.install=()=>{if(installEvt){installEvt.prompt();installEvt=null}};
 let KID=localStorage.getItem('sw8-own-kid')||null;
 $('#schSel').onchange=e=>BOOT.switchSchool(e.target.value);
-function applyTheme(){const m=localStorage.getItem('sw8-own-theme')||localStorage.getItem('gesomp_theme')||'light';document.documentElement.dataset.theme=m==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m}
+function applyTheme(){const m=localStorage.getItem('gesomp_theme')||localStorage.getItem('gesomp_theme')||'light';document.documentElement.dataset.theme=m==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m}
 function applyLang(){document.documentElement.dir=lang==='العربية'?'rtl':'ltr';document.documentElement.lang=lang==='العربية'?'ar':lang==='Soomaali'?'so':'en';$('#sinp').placeholder=t('search');$('#lang').value=lang;$('#nTitle').textContent=t('notifs');$('#markAll').textContent=t('markAll')}
 $('#lang').onchange=e=>{lang=e.target.value;localStorage.setItem('sw8-own-lang',lang);applyLang();render(true)};
 
@@ -522,13 +525,13 @@ const prof=()=>{let x={};try{x=JSON.parse(localStorage.getItem('sw8-own-profile'
 PAGES.profile=(p,q)=>{const tab=q.tab||'personal',pr=prof(),tabs=[['personal','Personal'],['security','Security'],['prefs','Preferences'],['data','Data']];let b;
  if(tab==='personal')b=html`<section class="card"><form id="pf" novalidate><div class="grid2">${field('name','Display name',{value:pr.name||'',required:1,min:2})}${field('email','Email',{value:me().email,type:'email'})}${field('phone','Phone',{value:pr.phone||'',type:'tel'})}${field('cpw','Confirm with your current password',{type:'password',hint:'Needed only to change your email or phone.',full:1})}${field('tz','Time zone',{options:['Africa/Mogadishu','Africa/Nairobi','Africa/Addis_Ababa','Asia/Riyadh','UTC'],value:pr.tz})}</div><div class="fa"><button class="btn pri">${t('save')}</button></div></form></section>`;
  else if(tab==='security')b=html`<section class="card"><h2>Change password</h2><form id="pw" novalidate><div class="grid2">${field('c','Current password',{type:'password',required:1})}${field('n','New password',{type:'password',required:1,min:12})}${field('m','Confirm new password',{type:'password',required:1})}</div><div class="bar"><u id="pwb" style="width:0"></u></div><small id="pwt" class="muted">12+ characters with upper, lower, number and symbol.</small><div class="fa"><button class="btn pri">Update password</button></div></form></section><section class="card"><h2>Session</h2>${tbl(['Device','Started','Status'],[[navigator.platform||'This browser',fmtT(sessionStorage.getItem('sw8-own-start')||now_()),chip('This session','ok')]])}</section>`;
- else if(tab==='prefs')b=html`<section class="card"><form id="pp"><div class="grid2">${field('theme','Theme',{options:['light','dark','system'],value:localStorage.getItem('sw8-own-theme')||localStorage.getItem('gesomp_theme')||'light'})}${field('lang','Language',{options:LANGS,value:lang})}${field('dens','Table density',{options:['comfortable','compact'],value:pr.dens||'comfortable'})}</div><div class="fa"><button class="btn pri">${t('save')}</button></div></form></section>`;
+ else if(tab==='prefs')b=html`<section class="card"><form id="pp"><div class="grid2">${field('theme','Theme',{options:['light','dark','system'],value:localStorage.getItem('gesomp_theme')||localStorage.getItem('gesomp_theme')||'light'})}${field('lang','Language',{options:LANGS,value:lang})}${field('dens','Table density',{options:['comfortable','compact'],value:pr.dens||'comfortable'})}</div><div class="fa"><button class="btn pri">${t('save')}</button></div></form></section>`;
  else b=html`<section class="card"><h2>Your data</h2><div class="fa" style="justify-content:flex-start"><button class="btn" data-act="mydata">Download my data (JSON)</button></div><h2 style="margin-top:14px">Reset preferences</h2><button class="btn danger" data-act="resetme">Reset on this device</button></section>`;
  return{html:html`${head(t('profile'),'Your identity, security and preferences.',null,['#/',t('dashboard')])}<div class="tabs">${tabs.map(x=>html`<a class="${tab===x[0]?'on':''}" href="#/profile?tab=${x[0]}">${x[1]}</a>`)}</div>${b}`,bind:v=>{const pf=$('#pf',v);if(pf){pf.addEventListener('input',()=>dirty=true);pf.onsubmit=e=>{e.preventDefault();if(!valid(pf))return;const d=readForm(pf);localStorage.setItem('sw8-own-profile',JSON.stringify({tz:d.tz}));BOOT.updateContact(d).then(x=>{if(x.r==='format')return toast('Phone number format is not valid.',1);if(x.r==='taken')return toast('That phone number is already used.',1);me().name=d.name;dirty=false;toast(x.emailPending?'Saved. We sent a confirmation link to your new email. It changes after you confirm it.':'Profile saved.');drawShell(cur);refresh()}).catch(fail)}}
  const pw=$('#pw',v);if(pw){const sc=s=>[s.length>=12,/[a-z]/.test(s),/[A-Z]/.test(s),/\d/.test(s),/[^\w\s]/.test(s)].filter(Boolean).length;pw.addEventListener('input',()=>{const n=sc(pw.elements.n.value);$('#pwb').style.width=n*20+'%';$('#pwt').textContent=['Very weak','Weak','Fair','Good','Strong','Strong'][n]});pw.onsubmit=e=>{e.preventDefault();if(!valid(pw))return;const d=readForm(pw);if(sc(d.n)<5)return toast('Password is not strong enough.',1);if(d.n!==d.m)return toast('Passwords do not match.',1);BOOT.changePw(d.n,d.c).then(()=>{pw.reset();toast('Password updated.')}).catch(fail)}}
- const pp=$('#pp',v);if(pp)pp.onsubmit=e=>{e.preventDefault();const d=readForm(pp);localStorage.setItem('sw8-own-theme',d.theme);lang=d.lang;localStorage.setItem('sw8-own-lang',lang);localStorage.setItem('sw8-own-profile',JSON.stringify({...prof(),dens:d.dens}));document.body.classList.toggle('cmp',d.dens==='compact');applyTheme();applyLang();toast('Preferences saved.');refresh()}}}};
+ const pp=$('#pp',v);if(pp)pp.onsubmit=e=>{e.preventDefault();const d=readForm(pp);localStorage.setItem('gesomp_theme',d.theme);lang=d.lang;localStorage.setItem('sw8-own-lang',lang);localStorage.setItem('sw8-own-profile',JSON.stringify({...prof(),dens:d.dens}));document.body.classList.toggle('cmp',d.dens==='compact');applyTheme();applyLang();toast('Preferences saved.');refresh()}}}};
 ACT.mydata=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({account:me().email,profile:prof(),activity:D.audit.filter(x=>x.email===me().email)},null,2)],{type:'application/json'}));a.download='my-data.json';a.click()};
-ACT.resetme=()=>{if(confirm('Reset your preferences on this device?')){['sw8-own-profile','sw8-own-theme','sw8-own-lang','sw8-own-nprefs'].forEach(k=>localStorage.removeItem(k));location.reload()}};
+ACT.resetme=()=>{if(confirm('Reset your preferences on this device?')){['sw8-own-profile','gesomp_theme','sw8-own-lang','sw8-own-nprefs'].forEach(k=>localStorage.removeItem(k));location.reload()}};
 
 /* ---------- notification settings ---------- */
 const NCAT=[['schools','School updates','Approval, suspension, staff changes',1],['support','Support','Ticket replies and updates'],['announcement','Announcements','Messages from the platform'],['finance','Finance','Payments and plan changes'],['general','General','Everything else']];
@@ -888,6 +891,26 @@ ACT.idedit=d=>{gate();const p=idGet(d.id);if(!p)return;const m=idMerge(p),st=p.t
   if(file){o.photo=await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=300;c.height=380;const x=c.getContext('2d'),k=Math.max(300/im.width,380/im.height);x.drawImage(im,(300-im.width*k)/2,(380-im.height*k)/2,im.width*k,im.height*k);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res(old.photo||'');im.src=URL.createObjectURL(file)})}
   idPut(d.id,r=>{r.o=o});closeModal(true);redraw(d.id);toast('Card saved.')})};
 ACT.idreset=d=>{idPut(d.id,r=>{r.o={}});closeModal(true);redraw(d.id);toast('Card reset.')};
+}
+
+/* ===== Connected workflows between the Admin and Teacher portals + theme button ===== */
+{
+const isAdmR=()=>R()==='owner'||R()==='admin';
+const nm=()=>me().name||(me().email||'').split('@')[0]||'A teacher';
+const toAdmins=(t,b,l)=>BOOT.rpc('os_notify_admins',{p_school:SID,p_title:t,p_body:b,p_link:l}).catch(()=>{});
+window.__onNew=items=>{items.forEach(({c,d})=>{
+ if(c==='leave'&&d.user_id===ME&&d.status==='pending'&&!isAdmR())toAdmins('Leave request',nm()+' asks for leave: '+fmtD(d.from)+' → '+fmtD(d.to),'#/leave');
+ else if(c==='discipline'&&!isAdmR()){const st=(D.students||[]).find(x=>x.id===d.student_id);toAdmins('New behaviour record',nm()+' recorded '+(d.type||'a note')+(st?' for '+st.full_name:''),'#/discipline')}
+ else if(c==='exams'&&!isAdmR())toAdmins('New exam scheduled',nm()+' scheduled "'+(d.name||'exam')+'" for '+clsName(d.class_id),'#/exams');
+ else if(c==='timetable'&&isAdmR()&&d.teacher_id&&d.teacher_id!==ME)notify(d.teacher_id,'New lesson in your timetable',d.day+' period '+d.period+' · '+clsName(d.class_id)+' · '+subName(d.subject_id),'#/timetable');
+ else if(c==='homework'&&!isAdmR()){/* visible to admins on the Homework page */}
+})};
+/* teachers cannot add or change timetable slots */
+{const v=document.getElementById('view');if(v)new MutationObserver(()=>{if(!isAdmR()&&!writeOK())document.querySelectorAll('.slot').forEach(b=>{if(!b.disabled){b.disabled=true;b.style.cursor='default';if(!b.classList.contains('on'))b.textContent=''}})}).observe(v,{childList:true,subtree:true})}
+/* dark / light button */
+{const b=document.getElementById('themeB');if(b){const dk=()=>document.documentElement.dataset.theme==='dark',sync=()=>{b.textContent=dk()?'☀️':'🌙'};b.onclick=()=>{try{localStorage.setItem('gesomp_theme',dk()?'light':'dark')}catch(e){}applyTheme();sync()};sync()}}
+/* keep the two portals in step: refresh the data every minute while the person is idle on a safe page */
+setInterval(async()=>{try{if(document.hidden||PEND>0||document.querySelector('.modal'))return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;await reloadAll(false);if(['dashboard','teachers','leave','announcements','calendar','timetable','homework'].includes(cur))render(false)}catch(e){}},60000);
 }
 
 /* ===== Teacher portal: "My day" dashboard ===== */

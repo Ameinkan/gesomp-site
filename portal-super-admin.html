@@ -158,7 +158,7 @@ function drawShell(){
  var ub=h("button",{type:"button",class:"pc-profile","aria-haspopup":"true",onclick:function(e){e.stopPropagation();menu.classList.toggle("open")}},h("span",{class:"pc-av",text:ini}),h("span",{class:"pc-pcopy"},h("b",{text:ME.email||nm}),h("small",{text:tn(CUR.portal_name)||t("r_"+CUR.role)})),"\u2304");
  menu.addEventListener("click",function(e){e.stopPropagation()});
  document.addEventListener("click",function(){menu.classList.remove("open")});
- var top=h("header",{class:"pc-top"},h("div",{class:"pc-tl2"},burger,searchBox()),h("div",{class:"pc-tr"},bellBtn(),h("div",{class:"pc-user"},ub,menu)));
+ var top=h("header",{class:"pc-top"},h("div",{class:"pc-tl2"},burger,searchBox()),h("div",{class:"pc-tr"},themeBtn(),bellBtn(),h("div",{class:"pc-user"},ub,menu)));
  var nav=h("nav",{class:"pc-side","aria-label":"Menu"});
  nav.appendChild(h("a",{class:"pc-brand",href:"/","aria-label":"GESOMP"}));
  var links=h("div",{class:"pc-navs"});
@@ -308,6 +308,7 @@ function helpModal(openId){var box=h("div",{class:"pc-f"}),m;
  m=modal(t("help"),box,[btn(t("close"),function(){m.close()},"pri")]);if(openId)threadView(openId);else listView()}
 function showBanner(){rpc("public_settings").then(function(s){var mt=s&&s.maintenance;if(!mt||!mt.on)return;var a=document.getElementById("app");if(!a||document.getElementById("pcMaint"))return;
  a.insertBefore(h("div",{id:"pcMaint",class:"pc-maint",text:mt.message||t("mt_default")}),a.querySelector(".pc-wrap"))}).catch(function(){})}
+function themeBtn(){var b=h("button",{type:"button",class:"pc-ibtn",id:"pcTheme","aria-label":"Dark / light"},theme()==="dark"?"☀️":"🌙");b.onclick=function(){setTheme(theme()==="dark"?"light":"dark");b.textContent=theme()==="dark"?"☀️":"🌙";var sw=document.querySelector('input[role=switch]');if(sw)sw.checked=theme()==="dark"};return b}
 function bellBtn(){var b=h("button",{type:"button",class:"pc-ibtn",id:"pcBell","aria-label":t("nt_title"),style:"position:relative",onclick:showNotifs},"🔔",h("span",{class:"pc-dot",style:"position:absolute;top:-4px;inset-inline-end:-4px;background:#dc2626;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;display:none"}));
  setTimeout(updBell,0);return b}
 /* ---------- CSV export of the table on screen ---------- */
