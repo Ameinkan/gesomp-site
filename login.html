@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://gesomp.com/login">
-  <meta name="description" content="Sign in to your GESOMP school portal: school owners, administrators, teachers, accountants, students and parents. English, Somali and Arabic.">
+  <meta name="description" content="Sign in to your GESOMP school portal: school owners, administrators, teachers, accountants, students and parents. Multilingual and free to start.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap">
   <title>GESOMP Login - Sign in to your school portal</title>
   <meta property="og:type" content="website"><meta property="og:site_name" content="GESOMP"><meta property="og:title" content="GESOMP Login - Sign in to your school portal"><meta property="og:description" content="One secure sign-in for school owners, administrators, teachers, accountants, students and parents."><meta property="og:url" content="https://gesomp.com/login"><meta property="og:image" content="https://gesomp.com/image-share.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -809,6 +810,13 @@
 .mini-msg{padding:11px 14px;border-radius:12px;border:1px solid var(--border,#dfe4ec);background:var(--surface,rgba(120,140,170,.08));font-size:13.5px;line-height:1.5;animation:miniIn .35s ease both}
 .mini-msg.ok{border-color:#1f9d6b;background:rgba(31,157,107,.1)}.mini-msg.no{border-color:#c8892b;background:rgba(200,137,43,.1)}
 @keyframes miniIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    .brand-logo-row{gap:.12rem}
+    .brand-mark{height:56px;width:56px;object-fit:contain;display:block}
+    .brand-mark-dark{display:none}
+    [data-theme="dark"] .brand-mark-light{display:none}
+    [data-theme="dark"] .brand-mark-dark{display:block}
+    .brand-wordmark{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:800;font-size:2.15rem;letter-spacing:.005em}
   </style>
 </head>
 <body>
@@ -824,8 +832,9 @@
 
         <a class="brand-hero" href="/" aria-label="GESOMP">
           <div class="brand-logo-row">
-            <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M26.5 11.5C24.4 9.1 21.4 7.6 18 7.6C11.7 7.6 6.6 12.7 6.6 19C6.6 25.3 11.7 30.4 18 30.4C22.4 30.4 26.2 27.9 28.1 24.3" stroke="#3B82F6" stroke-width="5.2" stroke-linecap="round"/><path d="M18.5 19H28.8V24.5C28.8 26.8 27.4 28.9 25.3 29.8" stroke="#F97316" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span class="brand-wordmark"><span>G</span>ESOMP</span>
+            <img class="brand-mark brand-mark-light" src="/logo-light.png" width="56" height="56" alt="">
+            <img class="brand-mark brand-mark-dark" src="/logo-dark.png" width="56" height="56" alt="">
+            <span class="brand-wordmark" aria-hidden="true">ESOMP</span>
           </div>
           <div class="brand-full-title">Global Education &amp; School Operations Management Platform</div>
         </a>

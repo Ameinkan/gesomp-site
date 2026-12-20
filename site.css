@@ -201,3 +201,5 @@ html.dsk body{min-width:1100px}
 [dir=rtl] .steps .card{padding:20px 70px 20px 20px}
 .steps .card::before{top:20px;inset-inline-start:18px;width:38px;height:38px;font-size:17px;box-shadow:0 4px 12px rgba(37,99,235,.35)}
 .steps .card h3{margin:0 0 6px}
+
+.chips span.chip-free{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-color:transparent;font-weight:800;font-size:16px;padding:9px 18px;box-shadow:0 6px 18px rgba(22,163,74,.35)}.chips span.chip-free::before{color:#fff}
