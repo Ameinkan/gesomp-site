@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light"><head><script>if(location.protocol==="http:"&&!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>School page | GESOMP</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="School information on GESOMP."><meta name="theme-color" content="#1d4ed8"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("gesomp_theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--ln:#e2e8f0;--pri:#1d4ed8;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--grey:#475569;--greybg:#e2e8f0}
+:root[data-theme=dark]{--bg:#0b1220;--card:#111b2e;--ink:#e8eefc;--mut:#94a3b8;--ln:#1f2c46;--pri:#60a5fa;--ok:#4ade80;--okbg:#0f2f1d;--warn:#fbbf24;--warnbg:#3a2a07;--bad:#f87171;--badbg:#3b1212;--grey:#cbd5e1;--greybg:#1f2c46}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.5px}.brand img{width:34px;height:34px}.brand .l{display:none}[data-theme=light] .brand .l1,[data-theme=dark] .brand .l2{display:block}
+select,input,button{font:inherit;color:var(--ink)}select{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.banner{display:flex;gap:12px;align-items:center;padding:18px 18px}.banner .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}.banner b{font-size:1.25rem;display:block;line-height:1.2}.banner small{display:block;opacity:.85}
+.ok{background:var(--okbg);color:var(--ok)}.ok .ic{background:var(--ok);color:#fff}.warn{background:var(--warnbg);color:var(--warn)}.warn .ic{background:var(--warn);color:#fff}.bad{background:var(--badbg);color:var(--bad)}.bad .ic{background:var(--bad);color:#fff}.gr{background:var(--greybg);color:var(--grey)}.gr .ic{background:var(--grey);color:#fff}
+.body{padding:18px}.person{display:flex;gap:14px;align-items:center;margin-bottom:12px}.ph{width:88px;height:104px;border-radius:12px;border:1px solid var(--ln);object-fit:cover;background:var(--greybg);display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--pri);flex:none}
+.person h1{margin:0 0 2px;font-size:1.3rem;line-height:1.2}.person .r{color:var(--mut)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}dt{color:var(--mut)}dd{margin:0;font-weight:600;word-break:break-word}
+.sch{border-top:1px solid var(--ln);padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.sch b{display:block}.sch small{color:var(--mut)}
+.vb{display:inline-flex;align-items:center;gap:5px;background:var(--okbg);color:var(--ok);border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+a.btn,button.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none;cursor:pointer}a.btn.alt{background:transparent;color:var(--pri);border:1px solid var(--ln)}
+form.f{display:flex;gap:8px;margin:14px 0}form.f input{flex:1;min-width:0;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;text-transform:uppercase;letter-spacing:1px}
+.note{color:var(--mut);font-size:.85rem;text-align:center;margin:14px 6px}.spin{padding:40px;text-align:center;color:var(--mut)}
+.about{white-space:pre-wrap;margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style></head><body><div class="wrap"><div class="top"><a class="brand" href="/"><img class="l l1" src="/logo-light.png" alt=""><img class="l l2" src="/logo-dark.png" alt="">GESOMP</a>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="so">Soomaali</option><option value="ar">العربية</option></select></div>
+<main id="app"><div class="spin">…</div></main><p class="note" id="foot"></p></div>
+<script>
+var API="https://hshjdzzffunixpkkgfmk.supabase.co",KEY="sb_publishable_2f69K8vTlRVo9BwcihUsLQ_yUk05i2N";
+var T={"en": {"title": "School page", "nf": "School page not found", "nfs": "This school has no public page, or the link is wrong.", "verified": "Verified school", "about": "About", "phone": "Phone", "email": "Email", "address": "Address", "web": "Website", "loc": "Location", "code": "School code", "foot": "Information shared by the school. Listed on GESOMP.", "err": "Could not load the page. Check your internet and try again.", "vinfo": "GESOMP checked this school's registration."}, "so": {"title": "Bogga dugsiga", "nf": "Bogga dugsiga lama helin", "nfs": "Dugsigan bog dadweyne ma lahan, ama link-gu waa khalad.", "verified": "Dugsi la xaqiijiyay", "about": "Ku saabsan", "phone": "Telefoon", "email": "Email", "address": "Ciwaanka", "web": "Website", "loc": "Goobta", "code": "Koodhka dugsiga", "foot": "Macluumaadka waxaa bixiyay dugsiga. Waxaa lagu qoray GESOMP.", "err": "Bogga lama soo qaadi karo. Hubi internet-ka oo isku day mar kale.", "vinfo": "GESOMP ayaa hubisay diiwaangelinta dugsigan."}, "ar": {"title": "صفحة المدرسة", "nf": "لم يتم العثور على صفحة المدرسة", "nfs": "ليس لهذه المدرسة صفحة عامة، أو أن الرابط خاطئ.", "verified": "مدرسة موثّقة", "about": "نبذة", "phone": "الهاتف", "email": "البريد الإلكتروني", "address": "العنوان", "web": "الموقع الإلكتروني", "loc": "الموقع", "code": "رمز المدرسة", "foot": "المعلومات مقدمة من المدرسة. مدرجة على GESOMP.", "err": "تعذر تحميل الصفحة. تحقق من الإنترنت وحاول مرة أخرى.", "vinfo": "تحققت GESOMP من تسجيل هذه المدرسة."}};
+var lang="en";try{lang=localStorage.getItem("gesomp_lang")||(navigator.language||"en").slice(0,2)}catch(e){}if(!T[lang])lang="en";
+function t(k){return(T[lang]&&T[lang][k])||T.en[k]||k}
+function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rpc(fn,body){return fetch(API+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error("x");return r.json()})}
+function qs(k){var m=location.search.match(new RegExp("[?&]"+k+"=([^&]+)"));return m?decodeURIComponent(m[1].replace(/\+/g," ")).trim():""}
+var L=document.getElementById("lang");L.value=lang;L.onchange=function(){lang=L.value;try{localStorage.setItem("gesomp_lang",lang)}catch(e){}apply();run()};
+function apply(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.getElementById("foot").textContent=t("foot")}
+
+var app=document.getElementById("app");
+function run(){var c=qs("c");if(!c){app.innerHTML='<div class="card"><div class="banner gr"><div class="ic">?</div><div><b>'+E(t("nf"))+'</b><small>'+E(t("nfs"))+'</small></div></div></div>';return}
+ app.innerHTML='<div class="spin">…</div>';
+ rpc("school_public",{p_code:c}).then(function(s){
+  if(!s.found){app.innerHTML='<div class="card"><div class="banner gr"><div class="ic">?</div><div><b>'+E(t("nf"))+'</b><small>'+E(t("nfs"))+'</small></div></div></div>';return}
+  document.title=s.name+" | GESOMP";
+  var h='<div class="card"><div class="body"><h1 style="margin:0 0 4px;font-size:1.5rem;line-height:1.2">'+E(s.name)+'</h1><div style="color:var(--mut);margin-bottom:10px">'+E([s.city,s.country].filter(Boolean).join(", "))+'</div>'+(s.verified?'<div style="margin-bottom:12px"><span class="vb">✓ '+E(t("verified"))+'</span><div class="note" style="text-align:start;margin:6px 0 0">'+E(t("vinfo"))+'</div></div>':'')+(s.about?'<p class="about">'+E(s.about)+'</p>':'')+'<dl>';
+  if(s.phone)h+='<dt>'+E(t("phone"))+'</dt><dd><a href="tel:'+E(String(s.phone).replace(/[^+\d]/g,""))+'">'+E(s.phone)+'</a></dd>';
+  if(s.email)h+='<dt>'+E(t("email"))+'</dt><dd><a href="mailto:'+E(s.email)+'">'+E(s.email)+'</a></dd>';
+  if(s.address)h+='<dt>'+E(t("address"))+'</dt><dd>'+E(s.address)+'</dd>';
+  if(s.website&&/^https?:\/\//i.test(s.website))h+='<dt>'+E(t("web"))+'</dt><dd><a href="'+E(s.website)+'" target="_blank" rel="noopener noreferrer nofollow">'+E(s.website.replace(/^https?:\/\//,""))+'</a></dd>';
+  h+='<dt>'+E(t("code"))+'</dt><dd>'+E(s.code)+'</dd></dl></div></div>';app.innerHTML=h}).catch(function(){app.innerHTML='<div class="card"><div class="banner warn"><div class="ic">!</div><div><b>'+E(t("err"))+'</b></div></div></div>'})}
+
+apply();run();
+</script></body></html>
