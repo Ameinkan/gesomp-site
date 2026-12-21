@@ -1,0 +1,36 @@
+/* auth.css - styles for login.html and reset-password.html (on top of style.css) */
+.auth{min-height:calc(100vh - 150px);display:flex;align-items:center;justify-content:center;padding:18px 0 30px;position:relative;isolation:isolate}
+.auth::before,.auth::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+.auth::before{width:280px;height:280px;top:0;inset-inline-start:0;background:rgba(24,72,216,.16);animation:drift 14s ease-in-out infinite alternate}
+.auth::after{width:220px;height:220px;bottom:10px;inset-inline-end:0;background:rgba(248,112,24,.14);animation:drift 17s ease-in-out infinite alternate-reverse}
+[data-theme=dark] .auth::before{background:rgba(58,107,240,.26)}
+.box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 14px 40px rgba(15,26,51,.10);animation:up .6s both}
+.box .lg{display:flex;align-items:center;justify-content:center;gap:4px;direction:ltr;margin-bottom:6px}
+.box .lg img{width:46px;height:46px}.box .lg b{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
+.box h1{font-size:21px;text-align:center;margin:10px 0 4px}
+.box .sub{color:var(--sub);text-align:center;font-size:14px;line-height:1.6;margin-bottom:12px}
+.box label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:14px 0 5px}
+.box input[type=text],.box input[type=email],.box input[type=password]{width:100%;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px}
+.box input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.pw{position:relative}.pw input{padding-inline-end:70px}
+.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--blue);font:700 12px inherit;font-family:inherit;padding:8px 10px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;flex-wrap:wrap}
+.row label.ck{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;color:var(--sub)}.ck input{width:18px;height:18px;accent-color:var(--blue)}
+.row a,.lnk{color:var(--blue);font-weight:700;text-decoration:none;background:none;border:0;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.box .go{width:100%;margin-top:18px;font:800 16px inherit;font-family:inherit;color:#fff;background:var(--blue);border:0;border-radius:12px;padding:14px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.box .go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(24,72,216,.28)}.box .go:disabled{opacity:.6;cursor:wait}
+[data-theme=dark] .box .go{background:#3a6bf0}
+.box .note{margin-top:16px;font-size:13px;color:var(--sub);text-align:center;line-height:1.6}
+.box .note a{color:var(--blue);font-weight:700}
+.view[hidden]{display:none}.view:not([hidden]){animation:fade .3s both}
+.box .msg{margin-top:12px}
+.sec{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--sub);font-size:12px;margin-top:14px}
+.sec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+/* portal chooser */
+.ws{display:grid;gap:10px;margin-top:14px}
+.wsb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:start;font:inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;position:relative;transition:transform .2s,border-color .2s}
+.wsb:hover{transform:translateY(-2px);border-color:var(--orange)}
+.wsb b{font-size:16px}.wsb span{font-size:13px;color:var(--sub)}
+.wsb em{position:absolute;inset-inline-end:12px;top:12px;font-style:normal;font-size:11px;font-weight:700;color:var(--orange);background:rgba(248,112,24,.14);padding:3px 9px;border-radius:99px}
+.av{width:76px;height:76px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1848D8,#F87018)}
+#vCont{text-align:center}#vCont .go{width:100%}

@@ -1,7 +1,10 @@
-/* config.js - SETTINGS YOU CAN EDIT. Change a value between quotes, then Commit. */
-var FORM_ENDPOINT = "https://formspree.io/f/mjyrynzw";
+/* ============================================================
+   config.js  -  SETTINGS YOU CAN EDIT (no coding needed)
+   Change a value between the quotes, then Commit in GitHub.
+   ============================================================ */
+var FORM_ENDPOINT = "https://formspree.io/f/mjyrynzw"; // Formspree. If empty, the form opens the visitor's email app (info@gesomp.com).
 var MAIL_TO = "info@gesomp.com";
-/* SOCIAL LINKS: u = link. Leave empty ("") to hide that button. */
+/* SOCIAL LINKS: u:"" = the link. Leave it empty ("") to hide that button. */
 var SOCIAL = [
  {n:"Instagram",u:"https://www.instagram.com/gesompofficial",p:"M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"},
  {n:"Facebook",u:"https://www.facebook.com/gesompofficial",p:"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"},
