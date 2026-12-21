@@ -681,6 +681,7 @@ function announcements(box){var holder=h("div");
 G.addDict({an_delbtn:["Delete","Tirtir","حذف"],date:["Date","Taariikh","التاريخ"]});
 /* ---- support ---- */
 G.addDict({
+va_btn:["View as Admin","Arag sida Admin","عرض كمدير"],
 hs_title:["Help & Support","Caawimaad & Taageero","المساعدة والدعم"],hs_sub:["Support chats from every portal, live.","Sheekooyinka taageerada ee portal kasta, tooska.","محادثات الدعم من كل البوابات مباشرة."],
 hs_total:["Total chats","Wadarta sheekooyinka","إجمالي المحادثات"],hs_res:["Resolved","La xaliyay","تم الحل"],hs_act:["Active now","Hadda socda","نشطة الآن"],hs_pend:["Pending","Sugaya","قيد الانتظار"],hs_ag:["Agents online","Agents online ah","الوكلاء المتصلون"],hs_avg:["Avg first reply","Celceliska jawaabta ugu horeysa","متوسط أول رد"],hs_min:["min","daqiiqo","دقيقة"],
 hs_chart:["Live chat activity","Hawsha sheekada tooska ah","نشاط المحادثة"],hs_new:["New chats","Sheeko cusub","جديدة"],hs_solved:["Resolved","La xaliyay","محلولة"],
@@ -906,6 +907,7 @@ function schoolPage(box){var id=schoolId();if(!id){box.appendChild(G.card(null,h
   var back=h("a",{class:"pc-btn sm",href:"#/schools",text:"< "+t("s_back")});
   var acts=h("div",{class:"pc-acts"},back);
   if(!s.deleted_at){statusButtons(s,load).forEach(function(b){acts.appendChild(b)});
+   if(can("schools.viewas"))acts.appendChild(G.btn("\uD83D\uDC41 "+t("va_btn"),function(b){G.busy(b,G.rpc("view_as_start",{p_school:s.id})).then(function(){location.href="/portal-school-admin?viewas="+encodeURIComponent(s.id)}).catch(err)},"sm pri"));
    if(can("data.export"))acts.appendChild(G.btn(t("sd_export"),function(b){G.busy(b,G.rpc("sa_export",{p_school:s.id})).then(function(d){dl("gesomp-school-"+(s.code||"school")+".json",JSON.stringify(d,null,2));G.toast(t("saved"),"ok")}).catch(err)},"sm"));
    if(can("schools.delete"))acts.appendChild(G.btn(t("sd_del"),function(){typedModal(t("sd_del")+" - "+s.name,t("sd_delmsg"),s.name,t("sd_del"),true,function(c,rs){return G.rpc("sa_delete_school",{p_school:s.id,p_confirm:c,p_reason:rs||null}).then(function(){G.toast(t("saved"),"ok");location.hash="#/schools"})})},"sm bad"))}
   box.appendChild(G.head(s.name,[s.code,[s.country,s.city].filter(Boolean).join(" / ")].filter(Boolean).join(" - "),acts));

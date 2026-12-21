@@ -111,11 +111,15 @@ BOOT.forcePw=function(){var d=document.createElement("div");d.style.cssText="pos
  document.body.appendChild(d);var f=d.querySelector("form");f.onsubmit=function(e){e.preventDefault();var c=f.c.value,n=f.n.value,m=f.m.value,er=d.querySelector("#fpe");if(n.length<12){er.textContent="Use at least 12 characters.";return}if(n!==m){er.textContent="Passwords do not match.";return}er.textContent="";BOOT.changePw(n,c).then(function(){BOOT.me.must_change_password=false;d.remove()}).catch(function(x){er.textContent=errText(x)})}};
 window.addEventListener("DOMContentLoaded",function(){});
 if(!loadSession()){goLogin();return}
-Promise.all([rpc("my_workspaces"),rpc("my_profile")]).then(function(a){
+var VA=(function(){try{return new URLSearchParams(location.search).get("viewas")}catch(e){return null}})();
+if(VA){BOOT.viewas=true;var ALLOW={os_load:1,my_profile:1,my_workspaces:1,card_list:1,card_history:1,school_page_get:1,faq_list:1,view_as_start:1};var _r=rpc,_rest=rest,_fn=fn;
+ BOOT.rpc=function(n,a){if(n==="my_notifications")return Promise.resolve([]);if(!ALLOW[n])return Promise.reject(new Error("Read-only view: you are viewing this school as its admin."));return _r(n,a)};
+ BOOT.rest=function(p,o){if(o&&o.method&&o.method!=="GET")return Promise.reject(new Error("Read-only view."));return _rest(p,o)};BOOT.fn=function(){return Promise.reject(new Error("Read-only view."))};}
+Promise.all([VA?Promise.resolve([]):rpc("my_workspaces"),rpc("my_profile")]).then(function(a){
  var ws=(a[0]||[]).filter(function(w){return w.portal_key===PORTAL});BOOT.me=a[1]||{};BOOT.meId=BOOT.me.id;BOOT.email=BOOT.me.email||"";BOOT.ws=ws;
- var want=sget(sessionStorage,"gesomp_workspace"),cur=ws.filter(function(w){return w.membership_id===want})[0]||ws[0];
+ var want=sget(sessionStorage,"gesomp_workspace"),cur=VA?{membership_id:"viewas",school_id:VA}:(ws.filter(function(w){return w.membership_id===want})[0]||ws[0]);
  if(!cur){msg("This account has no school in this portal.",'<p><button onclick="location.replace(\'/login?switch=1\')" style="padding:10px 18px;border:0;border-radius:10px;background:#1769aa;color:#fff;font-weight:700">Back to sign in</button></p>');return}
- sset(sessionStorage,"gesomp_workspace",cur.membership_id);BOOT.sid=cur.school_id;
+ if(!VA)sset(sessionStorage,"gesomp_workspace",cur.membership_id);BOOT.sid=cur.school_id;
  return rpc("os_load",{p_school:cur.school_id}).then(function(data){BOOT.data=data;if(!BOOT.email){}return __main(BOOT)})
 }).catch(function(e){if(e&&(e.message==="nosession"||e.message==="expired"||e.status===401)){dropSession();goLogin();return}
  msg(errText(e),'<p><button onclick="location.reload()" style="padding:10px 18px;border:0;border-radius:10px;background:#1769aa;color:#fff;font-weight:700">Try again</button></p>')});
@@ -1301,6 +1305,7 @@ PAGES.support=(p,q)=>{
 /* ---------- boot ---------- */
 sessionStorage.getItem('sw8-own-start')||sessionStorage.setItem('sw8-own-start',now_());
 document.body.classList.toggle('cmp',prof().dens==='compact');applyTheme();applyLang();if(!navigator.onLine)$('#net').hidden=false;$('#logoI').src=LOGO;window.render=render;
+if(BOOT.viewas){const bn=document.createElement('div');bn.id='vaBar';bn.style.cssText='position:sticky;top:0;z-index:99990;background:#b45309;color:#fff;padding:8px 12px;font:600 13px system-ui;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap';const sn=(D.schools.find(x=>x.id===BOOT.sid)||{}).name||'';const tx=document.createElement('span');tx.textContent='👁 Viewing as Admin · '+sn+' · Read-only';const ex=document.createElement('button');ex.textContent='Exit';ex.style.cssText='border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer';ex.onclick=()=>{location.href='/portal-super-admin#/school/'+BOOT.sid};bn.append(tx,ex);document.body.prepend(bn);document.body.classList.add('viewas')}
 loadNotes().then(()=>{render(true);const b=document.getElementById('boot');if(b)b.remove();if(BOOT.me.must_change_password)BOOT.forcePw()});
 
 }
