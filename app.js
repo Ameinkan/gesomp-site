@@ -1,4 +1,4 @@
-/* app.js - GESOMP site logic: language, theme, social buttons, animations and the interest form. Settings are in config.js. */
+/* app.js - GESOMP site logic */
 var COMMON={
  en:{dark:"Dark",light:"Light",foot_priv:"Privacy",foot_terms:"Terms",rights:"All rights reserved.",foot_note:"GESOMP is under development. Features described are planned and not yet available.",follow:"Follow our journey",contact:"Contact",c_info:"General inquiries",c_support:"Support",back:"← Back to home"},
  so:{dark:"Madow",light:"Cadaan",foot_priv:"Khaaska (Privacy)",foot_terms:"Shuruudaha",rights:"Dhammaan xuquuqdu way dhowrsan tahay.",foot_note:"GESOMP waa la dhisayaa. Waxyaabaha lagu qeexay waa kuwo la qorsheeyay, weli diyaar ma aha.",follow:"Nala soco",contact:"La xiriir",c_info:"Weydiimaha guud",c_support:"Taageero",back:"← Ku laabo bogga hore"},
@@ -26,7 +26,6 @@ if(soc){SOCIAL.forEach(function(s){if(!s.u)return;var a=document.createElement("
  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+s.p+'"/></svg>';a.appendChild(document.createTextNode(s.n));soc.appendChild(a)})}
 var yr=document.getElementById("yr");if(yr)yr.textContent=new Date().getFullYear();
 setLang(lg);
-/* Interest form (only on pages that have it) */
 var fS=document.getElementById("fSchool"),fC=document.getElementById("fCompany");
 if(fS&&fC){
  var tS=document.getElementById("tabS"),tC=document.getElementById("tabC");
@@ -52,8 +51,6 @@ if(fS&&fC){
    window.location.href="mailto:"+MAIL_TO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines);show(f,"ok","mail_ok");
   }})});
 }
-
-/* Scroll-reveal animation: content stays visible if JavaScript or animations are off. */
 (function(){
  try{
   if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
