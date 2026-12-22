@@ -626,6 +626,19 @@ function subadminPage(box){var m=(location.hash||"").match(/^#\/subadmin\/([0-9a
    {label:t("actions"),acts:true,render:function(r){return r.revoked_at?null:G.btn(t("b_revoke"),function(b){G.busy(b,G.rpc("sa_revoke_authority",{p_id:r.id})).then(function(){r.revoked_at=new Date().toISOString();drawA();G.toast(t("saved"),"ok")}).catch(err)},"sm bad")}}],mine):h("div",{class:"pc-empty",text:t("sbd_noauth")}));
    if(active.length>1)ah.appendChild(h("div",{class:"pc-mact",style:"justify-content:flex-start"},G.btn(t("b_revokeall"),function(b){G.ask(t("b_revokeallq")).then(function(ok){if(!ok)return;G.busy(b,active.reduce(function(p,r){return p.then(function(){return G.rpc("sa_revoke_authority",{p_id:r.id}).then(function(){r.revoked_at=new Date().toISOString()})})},Promise.resolve())).then(function(){active=[];drawA()}).catch(err)})},"sm bad")))}
   drawA();
+  /* assigned schools */
+  (function(){var BUNDLE=["schools.view","users.view","support.manage","schools.viewas","verification.manage"],box2=h("div",{class:"pc-f"}),list=h("div",{style:"max-height:260px;overflow:auto;border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:6px 10px"}),boxes=[];
+   var assigned={};active.forEach(function(x){if(x.school_name&&x.scope==="support.manage")assigned[x.school_name]=true});var global=active.some(function(x){return x.scope==="support.manage"&&!x.school_name&&!x.country});
+   box2.appendChild(h("p",{class:"pc-sub",text:t("as2_info")}));if(global)box2.appendChild(h("p",{class:"pc-sub",style:"color:#b45309",text:t("as2_global")}));
+   schools.forEach(function(sc){var c=h("input",{type:"checkbox"});c.checked=!!assigned[sc.name];boxes.push([c,sc]);list.appendChild(h("label",{style:"display:flex;gap:8px;align-items:center;padding:5px 0"},c,h("span",{text:sc.name+(sc.code?" \u00B7 "+sc.code:"")})))});
+   if(!schools.length)list.appendChild(h("div",{class:"pc-empty",text:t("d_none")}));box2.appendChild(list);
+   box2.appendChild(h("div",{class:"pc-mact"},G.btn(t("as2_save"),function(b){var jobs=[];
+     boxes.forEach(function(x){var c=x[0],sc=x[1],cur=active.filter(function(a){return a.school_name===sc.name});
+      if(c.checked){BUNDLE.forEach(function(sp){if(!cur.some(function(a){return a.scope===sp}))jobs.push(function(){return G.rpc("sa_grant_authority",{p_user:uid,p_scope:sp,p_school:sc.id,p_country:null,p_expires:null})})})}
+      else cur.forEach(function(a){jobs.push(function(){return G.rpc("sa_revoke_authority",{p_id:a.id})})})});
+     if(!jobs.length){G.toast(t("saved"),"ok");return}
+     G.busy(b,jobs.reduce(function(p,j){return p.then(j)},Promise.resolve())).then(function(){G.toast(t("saved"),"ok");G.route&&G.route()}).catch(err)},"pri")));
+   box.appendChild(G.card(t("as2_title"),box2))})();
   /* grant more */
   var ck=checks(CATALOG_.map(function(c){return[c.scope,t("pc_"+c.scope)]})),wh=G.sel([["all",t("w_all")],["country",t("w_country")],["school",t("w_school")]],"all"),ww=h("div"),until=G.inp("date"),ge=h("div",{class:"pc-err"}),country=G.inp("text","",t("country")),sch=G.sel([["",t("i_pick")]].concat(schools.map(function(s){return[s.id,s.name]})),"");
   wh.addEventListener("change",function(){G.clear(ww);if(wh.value==="country")ww.appendChild(country);if(wh.value==="school")ww.appendChild(sch)});
@@ -800,6 +813,7 @@ function announcements(box){var holder=h("div");
 G.addDict({an_delbtn:["Delete","Tirtir","حذف"],date:["Date","Taariikh","التاريخ"]});
 /* ---- support ---- */
 G.addDict({
+as2_title:["Assigned schools","Dugsiyada loo qoondeeyay","المدارس المخصصة"],as2_info:["This SubAdmin helps only the ticked schools: support chats, View as Admin, verification, people and school details. Users of these schools talk to this SubAdmin automatically.","SubAdmin-kan wuxuu caawiyaa dugsiyada la calaamadeeyay oo keliya: chat-ka support, View as Admin, xaqiijinta, dadka iyo faahfaahinta dugsiga. Isticmaalayaasha dugsiyadan si toos ah ayay ula hadlaan SubAdmin-kan.","يساعد هذا المشرف الفرعي المدارس المحددة فقط: الدعم، العرض كمدير، التوثيق، الأشخاص وتفاصيل المدرسة. يتحدث مستخدمو هذه المدارس معه تلقائياً."],as2_global:["Note: this SubAdmin also has a permission for ALL schools. Revoke it below to limit them to the ticked schools.","Fiiro gaar ah: SubAdmin-kan wuxuu sidoo kale leeyahay permission DUGSIYADA OO DHAN. Ka noqo hoos si loogu xaddido dugsiyada la calaamadeeyay.","ملاحظة: لهذا المشرف صلاحية على كل المدارس. ألغها أدناه لتقييده."],as2_save:["Save assignment","Kaydi qoondaynta","حفظ التخصيص"],
 va_btn:["View as Admin","Arag sida Admin","عرض كمدير"],
 hs_title:["Help & Support","Caawimaad & Taageero","المساعدة والدعم"],hs_sub:["Support chats from every portal, live.","Sheekooyinka taageerada ee portal kasta, tooska.","محادثات الدعم من كل البوابات مباشرة."],
 hs_total:["Total chats","Wadarta sheekooyinka","إجمالي المحادثات"],hs_res:["Resolved","La xaliyay","تم الحل"],hs_act:["Active now","Hadda socda","نشطة الآن"],hs_pend:["Pending","Sugaya","قيد الانتظار"],hs_ag:["Agents online","Agents online ah","الوكلاء المتصلون"],hs_avg:["Avg first reply","Celceliska jawaabta ugu horeysa","متوسط أول رد"],hs_min:["min","daqiiqo","دقيقة"],
