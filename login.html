@@ -1203,7 +1203,7 @@ function dropSess(){try{localStorage.removeItem("gesomp_session");sessionStorage
 function lockMsg(secs,id){msg(T("locked").replace("{m}",Math.max(1,Math.ceil(secs/60))),"error",id)}
 function pwOk(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/[0-9]/.test(p)}
 function wname(w){var n=w.portal_name||{};return n[L()]||n.en||w.role}
-function openPortal(w,tk){rpc("set_workspace",{p_membership:w.membership_id},tk).catch(function(){});try{sessionStorage.setItem("gesomp_workspace",w.membership_id)}catch(e){}setTimeout(function(){location.href=w.path},400)}
+function openPortal(w,tk){try{if(window.__fresh&&w.portal_key)sessionStorage.setItem("gesomp_ok_"+w.portal_key,"1")}catch(e){}rpc("set_workspace",{p_membership:w.membership_id},tk).catch(function(){});try{sessionStorage.setItem("gesomp_workspace",w.membership_id)}catch(e){}setTimeout(function(){location.href=w.path},400)}
 var CUR={tk:null,ws:[]};
 function showChooser(list,tk){CUR.tk=tk;CUR.ws=list;var box=$("wsList");box.innerHTML="";
  list.slice().sort(function(a,b){return (b.is_last===true)-(a.is_last===true)}).forEach(function(w){var b=document.createElement("button");b.type="button";b.className="ws-btn";
@@ -1225,7 +1225,7 @@ function noPortal(tk,meta){meta=meta||{};
   return rpc("redeem_invitation",{p_code:meta.invite_code},tk).then(function(r){return jsonOr(r,"invalid")}).then(function(res){
    if(res&&res!=="invalid"&&res!=="locked")return afterLogin(tk,false,{});return next().then(function(){if(!$("vPend").hidden)return false;msg(T("codeBad"),"error");return false})})}
  return next()}
-function afterLogin(tk,auto,meta){return rpc("my_profile",{},tk).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(p){if(p&&p.must_change_password){CUR.tk=tk;CUR.auto=auto;CUR.meta=meta;CUR.email=p.email;view("vPw");return true}return afterLogin0(tk,auto,meta)})}
+function afterLogin(tk,auto,meta){if(!auto)window.__fresh=true;return rpc("my_profile",{},tk).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(p){if(p&&p.must_change_password){CUR.tk=tk;CUR.auto=auto;CUR.meta=meta;CUR.email=p.email;view("vPw");return true}return afterLogin0(tk,auto,meta)})}
 function afterLogin0(tk,auto,meta){return rpc("my_workspaces",{},tk).then(function(r){return jsonOr(r,[])}).catch(function(){return[]}).then(function(list){
  CUR.tk=tk;
  if(!list||!list.length)return noPortal(tk,meta);

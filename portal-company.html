@@ -98,6 +98,13 @@ function refresh(){if(refreshing)return refreshing;var s=loadSession();if(!s||!s
  .then(function(r){return r.ok?r.json():Promise.reject(new Error("expired"))})
  .then(function(j){saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});return j.access_token})
  .then(function(x){refreshing=null;return x},function(e){refreshing=null;throw e});return refreshing}
+var STEPUP=["super_admin","sub_admin","company","school_owner"];
+function needStep(){try{return STEPUP.indexOf(PORTAL)>=0&&!sessionStorage.getItem("gesomp_ok_"+PORTAL)}catch(e){return false}}
+function stepUp(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.94);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif";
+ o.innerHTML='<form style="background:#fff;border-radius:14px;padding:22px;max-width:360px;width:100%;color:#111"><h2 style="margin:0 0 6px;font-size:18px">Confirm it is you</h2><p style="margin:0 0 12px;color:#555;font-size:14px">This portal needs your password again before it opens.</p><input type="password" autocomplete="current-password" placeholder="Password" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box"><p class="e" style="color:#b00020;font-size:13px;min-height:16px;margin:6px 0"></p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border:0;border-radius:8px;background:#1769aa;color:#fff;font-weight:700">Continue</button><button type="button" class="x" style="padding:10px;border:1px solid #ccc;border-radius:8px;background:#fff">Cancel</button></div></form>';
+ document.body.appendChild(o);var f=o.querySelector("form"),i=f.querySelector("input"),e=f.querySelector(".e");i.focus();
+ o.querySelector(".x").onclick=function(){location.replace("/login?switch=1")};
+ f.onsubmit=function(ev){ev.preventDefault();var pw=i.value;if(!pw)return;e.textContent="";api("/functions/v1/account-secure",{method:"POST",body:JSON.stringify({action:"verify",current:pw})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&!(j&&j.error)){try{sessionStorage.setItem("gesomp_ok_"+PORTAL,"1")}catch(x){}location.reload()}else e.textContent="That password is not correct."})}).catch(function(){e.textContent="Could not check the password. Try again."})}}
 function api(path,opt){opt=opt||{};var s=loadSession();if(!s)return Promise.reject(new Error("nosession"));
  function go(tok){var hd={apikey:KEY,Authorization:"Bearer "+tok,"Content-Type":"application/json"};for(var k in (opt.headers||{}))hd[k]=opt.headers[k];
   return fetch(SB_URL+path,{method:opt.method||"GET",headers:hd,body:opt.body})}
@@ -248,7 +255,7 @@ function mfaCard(box){
 /* ---------- notifications ---------- */
 var NOTIF=[];
 function unread(){return NOTIF.filter(function(n){return !n.read_at}).length}
-function loadNotifs(){return rpc("my_notifications",{p_limit:30}).then(function(r){NOTIF=r||[];updBell()}).catch(function(){})}
+function loadNotifs(){return rpc("my_notifications",{p_limit:30,p_portal:PORTAL}).then(function(r){NOTIF=r||[];updBell()}).catch(function(){})}
 function updBell(){var b=document.getElementById("pcBell");if(!b)return;var n=unread();var d=b.querySelector(".pc-dot");if(d){d.textContent=n>9?"9+":String(n);d.style.display=n?"":"none"}}
 function ntKind(n){var d=n.data||{},k=n.kind;
  if(k==="announcement")return{ttl:d.title||t("nt_announcement"),body:d.body||""};
@@ -286,7 +293,7 @@ function showNotifs(){
     h("b",{text:x.ttl}),x.body?h("div",{class:"pc-ntb",text:x.body}):null,h("small",{text:fmtT(n.created_at)})),
     h("button",{type:"button",class:"pc-ntx","aria-label":t("nt_clear"),title:t("nt_clear"),text:"\u2715",onclick:function(){rpc("notif_clear",{p_id:n.id}).then(function(){NOTIF.splice(NOTIF.indexOf(n),1);updBell();draw()}).catch(function(e){toast(errText(e),"err")})}})))})}
  draw();
- m=modal(t("nt_title"),h("div",null,chips,list),[btn(t("close"),function(){m.close()}),btn(t("np_title"),function(){m.close();prefsModal()}),NOTIF.length?btn(t("nt_clearall"),function(){rpc("notif_clear",{}).then(function(){NOTIF.length=0;updBell();m.close()}).catch(function(e){toast(errText(e),"err")})},"bad"):null,NOTIF.length?btn(t("nt_markall"),function(){rpc("notif_read",{}).then(function(){NOTIF.forEach(function(n){n.read_at=n.read_at||new Date().toISOString()});updBell();m.close()}).catch(function(){})},"pri"):null].filter(Boolean))}
+ m=modal(t("nt_title"),h("div",null,chips,list),[btn(t("close"),function(){m.close()}),btn(t("np_title"),function(){m.close();prefsModal()}),NOTIF.length?btn(t("nt_clearall"),function(){rpc("notif_clear",{p_portal:PORTAL}).then(function(){NOTIF.length=0;updBell();m.close()}).catch(function(e){toast(errText(e),"err")})},"bad"):null,NOTIF.length?btn(t("nt_markall"),function(){rpc("notif_read",{p_portal:PORTAL}).then(function(){NOTIF.forEach(function(n){n.read_at=n.read_at||new Date().toISOString()});updBell();m.close()}).catch(function(){})},"pri"):null].filter(Boolean))}
 function prefsModal(){var box=h("div",{class:"pc-f"});var m;
  rpc("my_notif_prefs").then(function(rows){box.appendChild(h("p",{class:"pc-sub",style:"margin:0 0 8px",text:t("np_info")}));
   (rows||[]).forEach(function(r){var cb=h("input",{type:"checkbox"});cb.checked=!!r.enabled;
@@ -462,6 +469,7 @@ function start(pages){
   var want=sget(sessionStorage,"gesomp_workspace");
   CUR=WS.filter(function(w){return w.membership_id===want&&w.portal_key===PORTAL})[0]||WS.filter(function(w){return w.portal_key===PORTAL})[0];
   if(!CUR){showCenter(t("denied_t"),t("denied_p"),[btn(t("back_login"),function(){goLogin(true)},"pri")]);return}
+  if(needStep()){stepUp();return}
   sset(sessionStorage,"gesomp_workspace",CUR.membership_id);
   ctx={rpc:rpc,rest:rest,cur:CUR,me:ME,ws:WS};
   drawShell();loadNotifs();showBanner();var sp=$("#splash");if(sp)sp.remove();
