@@ -307,7 +307,7 @@ const PG={dashboard:[ALLR,ADM],group:[ADM,[]],school:[[...ADM,'principal'],ADM],
 const viewOK=k=>{const g=PG[k];return !g||g[0].includes(R())};
 const writeOK=()=>{const g=PG[cur];return !g?true:g[1].includes(R())};
 const NAV=[['workspace',[['dashboard','#/','▦'],['group','#/group','🏢'],['school','#/school','🏫'],['settings','#/settings','⚙'],['schoolpage','#/schoolpage','🌐'],['calendar','#/calendar','📅']]],['academics',[['classes','#/classes','📚'],['subjects','#/subjects','📖'],['students','#/students','🎓'],['admissions','#/admissions','📥'],['staff','#/staff','👥'],['teachers','#/teachers','🧑‍🏫'],['attendance','#/attendance','✓'],['timetable','#/timetable','🗓'],['homework','#/homework','📒'],['exams','#/exams','📝'],['reportcards','#/reportcards','📄'],['discipline','#/discipline','⚖'],['yearend','#/yearend','🎓'],['idcards','#/idcards','🪪'],['documents','#/documents','🗂']]],['teaching',[['lessonplans','#/lessonplans','📝'],['materials','#/materials','📎'],['lates','#/lates','⏰'],['ptm','#/ptm','🤝'],['myid','#/myid','🪪']]],['money',[['fees','#/fees','💳'],['expenses','#/expenses','🧾'],['payroll','#/payroll','💼'],['plan','#/plan','＄']]],['comm',[['messages','#/messages','💬'],['announcements','#/announcements','📣'],['outbox','#/outbox','📤'],['consents','#/consents','✍'],['support','#/support','✉']]],['insights',[['reports','#/reports','📊'],['leave','#/leave','🌴'],['privacy','#/privacy','🛡'],['activity','#/activity','◷']]],['account',[['profile','#/profile','👤'],['notifset','#/notifications','🔔']]]];
-const navFor=()=>NAV.map(g=>[g[0],g[1].filter(n=>viewOK(n[0])&&n[0]!=='group')]).filter(g=>g[1].length);
+const navFor=()=>NAV.map(g=>[g[0],g[1].filter(n=>viewOK(n[0])&&true)]).filter(g=>g[1].length);
 Object.assign(L,{group:['All my schools','Dugsiyadayda oo dhan','كل مدارسي'],settings:['School Settings','Habaynta Dugsiga','إعدادات المدرسة'],calendar:['Calendar','Kalandarka','التقويم'],admissions:['Admissions','Gelitaanka','القبول'],homework:['Homework','Hawlaha Guriga','الواجبات'],discipline:['Behaviour','Anshaxa','السلوك'],yearend:['Year-end','Dhamaadka Sannadka','نهاية العام'],idcards:['ID Cards','Kaararka Aqoonsiga','بطاقات الهوية'],documents:['Documents','Dukumeentiyada','المستندات'],expenses:['Expenses & Budget','Kharashka & Miisaaniyadda','المصروفات والميزانية'],payroll:['Payroll','Mushaharka','الرواتب'],messages:['Messages','Fariimaha','الرسائل'],outbox:['Outbox','Dibadda u socda','الصادر'],consents:['Consents','Oggolaanshaha','الموافقات'],leave:['Staff Leave','Fasaxa Shaqaalaha','إجازات الموظفين'],privacy:['Privacy & Data','Asturnaanta & Xogta','الخصوصية والبيانات']});
 Object.assign(L,{schoolpage:['School page & verification','Bogga dugsiga & xaqiijinta','صفحة المدرسة والتوثيق'],teaching:['Teaching','Waxbarida','التدريس'],lessonplans:['Lesson plans','Qorshaha casharka','خطط الدروس'],materials:['Courses & materials','Agabka waxbarasho','المواد التعليمية'],lates:['Lates','Daahitaanka','التأخر'],ptm:['Parent meetings','Kulamada waalidka','اجتماعات أولياء الأمور'],myid:['My ID card','Kaarkayga','بطاقتي'],announcements:['Notices','Ogeysiisyada','الإشعارات'],comm:['Communication','Isgaarsiinta','التواصل'],insights:['Insights','Kormeer','التحليلات']});
 const PAGEKEY={'':'dashboard',teacher:'teachers',notifications:'notifset',student:'students',ticket:'support',exam:'exams',card:'reportcards',apply:'admissions'};
@@ -1401,27 +1401,55 @@ ACT.newtk=()=>{location.hash='#/support'};
 PAGES.support=()=>({html:html`<section class="card" style="max-width:760px;margin:0 auto"><div id="supRoot"></div></section>`,
  bind:()=>{const r=document.getElementById('supRoot');if(!r)return;SUPW.mount(r,{rpc:(n,a)=>BOOT.rpc(n,a),lang:()=>['en','so','ar'][LI()],school:SID||null,toast:(m,k)=>toast(m,k==='err'?1:0),errText:BOOT.errText})}});
 })();
-/* ===== School Owner portal: executive overview ===== */
-{
-const _dash=PAGES.dashboard;
-PAGES.dashboard=()=>{if(window.OS_PORTAL!=='school_owner')return _dash();
- const s=S(),pl=planOf(s),d=today(),m=d.slice(0,7),cur=cur_(),sN=studs().length,tN=teachersN(),
-  inv=invOf(),billed=inv.reduce((a,i)=>a+effTot(i),0),got=inv.reduce((a,i)=>a+paidOf(i),0),out=inv.reduce((a,i)=>a+Math.max(0,dueOf(i)),0),
-  pm=col('fee_payments').filter(p=>String(p.paid_at||p.date||p.created_at||'').startsWith(m)).reduce((a,p)=>a+(+p.amount||0),0),
-  rate=billed?Math.round(got/billed*100):null,od=inv.filter(i=>invSt(i)==='overdue').length,
-  att=classes().map(c=>{const n=studs().filter(x=>x.class_id===c.id).length,r=col('attendance').find(a=>a.class_id===c.id&&a.date===d);if(!n)return null;if(!r)return{c,n,none:1};const v=Object.values(r.marks||{});const p=v.filter(x=>x==='P'||x==='L').length;return{c,n,p,a:v.filter(x=>x==='A').length}}).filter(Boolean),
-  marked=att.filter(x=>!x.none),pres=marked.reduce((a,x)=>a+x.p,0),tot=marked.reduce((a,x)=>a+x.n,0),
-  days=s.paid_until?Math.ceil((new Date(s.paid_until)-Date.now())/864e5):null,
-  admins=members().filter(x=>['owner','admin'].includes(x.role)&&!x.suspended),
-  act=D.audit.filter(a=>a.school_id===SID).slice(0,8),
-  pend=col('leave').filter(v=>v.status==='pending').length;
- return html`${head(t('welcome')+', '+(me().name||me().email.split('@')[0]),s.name+' · '+(s.code||'School ID pending'),html`<a class="btn" href="#/fees">💳 Finance</a> <a class="btn" href="#/staff">👥 Staff</a>`)}
- <div class="stats"><div class="st"><span>Students</span><b>${sN}<i>/${pl.max_students??'∞'}</i></b></div><div class="st"><span>Teachers</span><b>${tN}<i>/${pl.max_teachers??'∞'}</i></b></div><div class="st"><span>Attendance today</span><b>${tot?Math.round(pres/tot*100)+'%':'—'}</b><small>${marked.length}/${att.length} classes marked</small></div><div class="st"><span>Collected this month</span><b>${pm}</b><small>${cur}</small></div></div>
- <div class="stats"><div class="st"><span>Total billed</span><b>${billed}</b><small>${cur}</small></div><div class="st"><span>Collected</span><b>${got}</b><small>${rate==null?'':rate+'% of billed'}</small></div><div class="st"><span>Outstanding</span><b>${out}</b><small>${od} overdue invoice${od===1?'':'s'}</small></div><div class="st"><span>Plan</span><b style="font-size:18px">${pl.name||s.plan_id||'—'}</b><small>${days==null?'':days>=0?'Ends in '+days+' days':'Expired'}</small></div></div>
- <div class="cols"><div><section class="card"><h2>Attendance today</h2>${att.length?tbl(['Class','Students','Present','Absent'],att.map(x=>[html`<b>${clsName(x.c.id)}</b>`,x.n,x.none?html`<span class="muted">Not marked</span>`:x.p,x.none?'—':x.a]),''):html`<div class="empty">No classes with students yet.</div>`}</section>
- <section class="card"><h2>Needs your attention</h2><div class="todo"><a class="td ${od?'':'z'}" href="#/fees?tab=invoices"><b>${od}</b><small>Overdue invoices</small></a><a class="td ${pend?'':'z'}" href="#/leave"><b>${pend}</b><small>Leave requests</small></a><a class="td ${att.filter(x=>x.none).length?'':'z'}" href="#/attendance"><b>${att.filter(x=>x.none).length}</b><small>Classes unmarked</small></a><a class="td ${openTk().length?'':'z'}" href="#/support"><b>${openTk().length}</b><small>Support tickets</small></a></div></section></div>
- <div><section class="card"><div class="sh"><h2>Owners and admins</h2>${wbtn('＋ Invite','invite','','sm pri')}</div>${admins.map(x=>html`<div class="row"><span>${x.name||emailOf(x.user_id)} <small class="muted">${x.role==='owner'?'Owner':'Admin'}</small></span><small>${emailOf(x.user_id)}</small></div>`)}</section>
- <section class="card"><h2>${t('recent')}</h2>${act.length?act.map(a=>html`<div class="row"><span><b>${a.action}</b> ${a.table_name} <small class="muted">${a.email||''}</small></span><small>${ago(a.created_at)}</small></div>`):html`<div class="empty">Actions in your school are recorded here.</div>`}</section></div></div>`};
+/* ===== School Owner portal: oversight only (no daily operations) ===== */
+if(window.OS_PORTAL==='school_owner'){
+const ALLOW=new Set(['dashboard','group','ofin','owners','reports','staff','school','schoolpage','plan','activity','support','ticket','profile','notifications','nf','calendar']);
+Object.keys(PG).forEach(k=>{if(!ALLOW.has(k))PG[k]=[[],[]]});
+PG.group=[['owner'],[]];PG.ofin=[['owner'],[]];PG.owners=[['owner'],[]];
+NAV[0][1].splice(1,0,['ofin','#/ofin','💰'],['owners','#/owners','🤝']);
+Object.assign(L,{ofin:['Finance','Maaliyadda','المالية'],owners:['Owners & Shares','Mulkiilayaasha & Saamiyada','الملاك والحصص'],group:['My schools','Dugsiyadayda','مدارسي'],staff:['Admins & Staff','Maamulayaasha & Shaqaalaha','المديرون والموظفون']});
+const cur=()=>S().currency||'USD',m0=()=>today().slice(0,7),sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const fin=(inv,pays,exps,m)=>{const eT=i=>(+i.total||0)-(+i.discount||0)+(+i.late||0),pd=p=>String(p.paid_at||p.date||p.created_at||'').slice(0,10),
+ billed=sum(inv.map(eT)),got=sum(pays.map(p=>p.amount)),exp=sum(exps.map(e=>e.amount));
+ return{billed,got,out:Math.max(0,billed-got),exp,net:got-exp,pm:sum(pays.filter(p=>pd(p).startsWith(m)).map(p=>p.amount)),em:sum(exps.filter(e=>String(e.date||'').startsWith(m)).map(e=>e.amount)),rate:billed?Math.round(got/billed*100):null}};
+const mine=()=>fin(invOf(),col('fee_payments'),(D.expenses||[]).filter(e=>e.school_id===SID),m0());
+const ldShares=()=>BOOT.rpc('owner_shares',{p_school:SID});
+const myShare=sh=>{const o=(sh.owners||[]).find(x=>x.user_id===ME);return o&&o.share_pct!=null?+o.share_pct:null};
+const TS=x=>x.s??String(x);
+const money=n=>(Math.round(n*100)/100).toLocaleString();
+
+PAGES.dashboard=()=>{const s=S(),pl=planOf(s),sN=studs().length,tN=teachersN(),f=mine(),d=today(),
+  att=classes().map(c=>{const n=studs().filter(x=>x.class_id===c.id).length,r=col('attendance').find(a=>a.class_id===c.id&&a.date===d);return n&&r?{n,p:Object.values(r.marks||{}).filter(x=>x==='P'||x==='L').length}:null}).filter(Boolean),
+  pres=sum(att.map(x=>x.p)),tot=sum(att.map(x=>x.n)),days=s.paid_until?Math.ceil((new Date(s.paid_until)-Date.now())/864e5):null,
+  admins=members().filter(x=>['owner','admin'].includes(x.role)&&!x.suspended),act=D.audit.filter(a=>a.school_id===SID).slice(0,8);
+ return{html:html`${head(t('welcome')+', '+(me().name||me().email.split('@')[0]),s.name+' · '+(s.code||''),html`<a class="btn" href="#/ofin">💰 Finance</a> <a class="btn" href="#/owners">🤝 Owners</a>`)}
+ <div class="stats"><div class="st"><span>Students</span><b>${sN}<i>/${pl.max_students??'∞'}</i></b></div><div class="st"><span>Teachers</span><b>${tN}<i>/${pl.max_teachers??'∞'}</i></b></div><div class="st"><span>Attendance today</span><b>${tot?Math.round(pres/tot*100)+'%':'—'}</b></div><div class="st"><span>Plan</span><b style="font-size:18px">${pl.name||s.plan_id||'—'}</b><small>${days==null?'':days>=0?'Ends in '+days+' days':'Expired'}</small></div></div>
+ <div class="stats"><div class="st"><span>Collected this month</span><b>${money(f.pm)}</b><small>${cur()}</small></div><div class="st"><span>Expenses this month</span><b>${money(f.em)}</b><small>${cur()}</small></div><div class="st"><span>Outstanding fees</span><b>${money(f.out)}</b><small>${f.rate==null?'':f.rate+'% collected'}</small></div><div class="st"><span>My share</span><b id="mysh">…</b><small>of this school</small></div></div>
+ <div class="cols"><section class="card"><div class="sh"><h2>Admins</h2><a class="btn sm" href="#/staff">Manage</a></div>${admins.map(x=>html`<div class="row"><span>${x.name||emailOf(x.user_id)} <small class="muted">${x.role==='owner'?'Owner':'Admin'}</small></span><small>${emailOf(x.user_id)}</small></div>`)}</section>
+ <section class="card"><h2>${t('recent')}</h2>${act.length?act.map(a=>html`<div class="row"><span><b>${a.action}</b> ${a.table_name} <small class="muted">${a.email||''}</small></span><small>${ago(a.created_at)}</small></div>`):html`<div class="empty">Actions in your school are recorded here.</div>`}</section></div>`,
+ bind:v=>{ldShares().then(sh=>{const x=myShare(sh),e=v.querySelector('#mysh');if(e)e.textContent=x==null?'Not set':x+'%'}).catch(()=>{const e=v.querySelector('#mysh');if(e)e.textContent='—'})}}};
+
+PAGES.ofin=()=>{const f=mine(),C=cur(),inv=invOf(),pays=col('fee_payments'),ex=(D.expenses||[]).filter(e=>e.school_id===SID);
+ const ms=[];{const x=new Date();for(let i=5;i>=0;i--){const y=new Date(x.getFullYear(),x.getMonth()-i,1);ms.push(y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0'))}}
+ const pd=p=>String(p.paid_at||p.date||p.created_at||'').slice(0,7),row=m=>{const a=sum(pays.filter(p=>pd(p)===m).map(p=>p.amount)),b=sum(ex.filter(e=>String(e.date||'').startsWith(m)).map(e=>e.amount));return[m,money(a),money(b),money(a-b)]};
+ return{html:html`${head(t('ofin'),'Read-only view of the school finances. Fees are recorded by the accountant.')}
+ <div class="stats"><div class="st"><span>Total billed</span><b>${money(f.billed)}</b><small>${C}</small></div><div class="st"><span>Collected</span><b>${money(f.got)}</b><small>${f.rate==null?'':f.rate+'% of billed'}</small></div><div class="st"><span>Outstanding</span><b>${money(f.out)}</b><small>${C}</small></div><div class="st"><span>Net (collected − expenses)</span><b>${money(f.net)}</b><small>${C} · expenses ${money(f.exp)}</small></div></div>
+ <section class="card"><h2>Last 6 months</h2>${tbl(['Month','Collected','Expenses','Net'],ms.map(row),'')}</section>
+ <section class="card"><h2>Profit by owner</h2><div id="osh"><div class="empty">…</div></div><p class="muted">Figures come from the fee payments and expenses recorded by the accountant. They show each owner's share of the net result; they do not move any money.</p></section>`,
+ bind:v=>{ldShares().then(sh=>{const o=sh.owners||[];v.querySelector('#osh').innerHTML=o.length?TS(tbl(['Owner','Share','Net share ('+C+')'],o.map(x=>[html`<b>${x.name||x.email}</b>`,x.share_pct==null?'Not set':x.share_pct+'%',x.share_pct==null?'—':money(f.net*x.share_pct/100)]),'')):'<div class="empty">No owners.</div>'}).catch(e=>{v.querySelector('#osh').innerHTML='<div class="empty">Could not load shares.</div>'})}}};
+
+PAGES.owners=()=>({html:html`${head(t('owners'),'Who owns this school and how much each owner holds. Shares are set by the platform.',html`<a class="btn" href="#/support">Request a change</a>`)}<section class="card"><div id="ol"><div class="empty">…</div></div></section>`,
+ bind:v=>{ldShares().then(sh=>{const o=sh.owners||[],f=mine();v.querySelector('#ol').innerHTML=o.length?TS(tbl(['Owner','Email','Share'],o.map(x=>[html`<b>${x.name||'—'}${x.user_id===ME?' (you)':''}</b>`,x.email,x.share_pct==null?'Not set':x.share_pct+'%']),''))+'<p class="muted" style="margin-top:10px">Total: '+(+sh.total||0)+'% of 100%'+((+sh.total||0)<100?' · the rest is not assigned.':'')+'</p>':'<div class="empty">No owners.</div>'}).catch(()=>{v.querySelector('#ol').innerHTML='<div class="empty">Could not load owners.</div>'})}});
+
+/* all schools of this owner */
+PAGES.group=()=>({html:html`${head(t('group'),'All schools you own, side by side.')}<section class="card"><div id="gl"><div class="empty">Loading your schools…</div></div></section>`,
+ bind:async v=>{const box=v.querySelector('#gl');try{const list=await BOOT.rpc('owner_group',{});if(!list.length){box.innerHTML='<div class="empty">No schools.</div>';return}
+  const rows=await Promise.all(list.map(async s=>{try{const r=await BOOT.rpc('os_load',{p_school:s.id}),rec=r.records||{},st=(rec.students||[]).filter(x=>!x.archived_at).length,tc=(r.members||[]).filter(x=>x.role==='teacher'&&x.status==='active').length,cu=(r.school&&r.school.settings&&r.school.settings.cfg&&r.school.settings.cfg.fin&&r.school.settings.cfg.fin.currency)||(r.school&&r.school.currency)||'USD',
+    f=fin(rec.invoices||[],rec.fee_payments||[],rec.expenses||[],m0());return{s,st,tc,f,cu}}catch(e){return{s,err:1}}}));
+  const tot={};rows.filter(x=>!x.err).forEach(x=>{const t_=tot[x.cu]=tot[x.cu]||{pm:0,out:0,net:0,st:0};t_.pm+=x.f.pm;t_.out+=x.f.out;t_.net+=x.f.net;t_.st+=x.st});
+  box.innerHTML=TS(tbl(['School','Students','Teachers','Collected (month)','Outstanding','Net','My share',''],rows.map(x=>x.err?[html`<b>${x.s.name}</b>`,'—','—','—','—','—',x.s.share_pct==null?'—':x.s.share_pct+'%','']:[html`<b>${x.s.name}</b><br><small class="muted">${x.s.code||''}</small>`,x.st,x.tc,money(x.f.pm)+' '+x.cu,money(x.f.out)+' '+x.cu,money(x.f.net)+' '+x.cu,x.s.share_pct==null?'Not set':x.s.share_pct+'%',raw('<a class="btn sm" href="#/" data-open="'+x.s.id+'">Open</a>')]),''))
+   +'<h3 style="margin-top:14px">Total</h3>'+Object.entries(tot).map(([c,x])=>'<div class="row"><span><b>'+c+'</b> · '+x.st+' students</span><span>collected '+money(x.pm)+' · outstanding '+money(x.out)+' · net '+money(x.net)+'</span></div>').join('');
+  box.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();BOOT.switchSchool(a.dataset.open)})}catch(e){box.innerHTML='<div class="empty">Could not load your schools.</div>'}}});
 }
 /* ---------- boot ---------- */
 sessionStorage.getItem('sw8-own-start')||sessionStorage.setItem('sw8-own-start',now_());
