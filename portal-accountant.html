@@ -120,7 +120,7 @@ Promise.all([VA?Promise.resolve([]):rpc("my_workspaces"),rpc("my_profile")]).the
  var want=sget(sessionStorage,"gesomp_workspace"),cur=VA?{membership_id:"viewas",school_id:VA}:(ws.filter(function(w){return w.membership_id===want})[0]||ws[0]);
  if(!cur){msg("This account has no school in this portal.",'<p><button onclick="location.replace(\'/login?switch=1\')" style="padding:10px 18px;border:0;border-radius:10px;background:#1769aa;color:#fff;font-weight:700">Back to sign in</button></p>');return}
  if(!VA)sset(sessionStorage,"gesomp_workspace",cur.membership_id);BOOT.sid=cur.school_id;
- return rpc("os_load",{p_school:cur.school_id}).then(function(data){BOOT.data=data;if(!BOOT.email){}return __main(BOOT)})
+ return rpc(PORTAL==="student"?"os_load_student":"os_load",{p_school:cur.school_id}).then(function(data){BOOT.data=data;if(!BOOT.email){}return __main(BOOT)})
 }).catch(function(e){if(e&&(e.message==="nosession"||e.message==="expired"||e.status===401)){dropSession();goLogin();return}
  msg(errText(e),'<p><button onclick="location.reload()" style="padding:10px 18px;border:0;border-radius:10px;background:#1769aa;color:#fff;font-weight:700">Try again</button></p>')});
 /* auto sign-out after 5 minutes without activity, unless "Keep me signed in" was ticked */
@@ -226,7 +226,7 @@ function save(){
  PEND++;
  saveQ=saveQ.then(async()=>{for(let i=0;i<ch.length;i+=300)await BOOT.rpc('os_save',{p_school:sid,p_changes:ch.slice(i,i+300)});if(schCh){const p=JSON.parse(sp);await BOOT.rpc('os_save_school',{p_school:sid,p_name:p.name,p_city:p.city,p_settings:p.settings})}})
  .then(()=>{PEND--},async e=>{PEND--;toast(BOOT.errText(e),1);try{await resync()}catch(x){}})}
-async function reloadAll(keep){const data=await BOOT.rpc('os_load',{p_school:BOOT.sid});BOOT.data=data;const nd=mkD(data);if(keep){['plans','schools','memberships','extraUsers','payments','announcements','tickets','ticket_messages'].forEach(k=>D[k]=nd[k])}else{D=nd;SNAP=snapAll();SCHSNAP=JSON.stringify(schProfile())}}
+async function reloadAll(keep){const data=await BOOT.rpc(window.OS_PORTAL==='student'?'os_load_student':'os_load',{p_school:BOOT.sid});BOOT.data=data;const nd=mkD(data);if(keep){['plans','schools','memberships','extraUsers','payments','announcements','tickets','ticket_messages'].forEach(k=>D[k]=nd[k])}else{D=nd;SNAP=snapAll();SCHSNAP=JSON.stringify(schProfile())}}
 async function resync(){await reloadAll(false);if(!$('.modal'))render(false)}
 addEventListener('beforeunload',e=>{if(PEND>0){e.preventDefault();e.returnValue=''}});
 let ME=BOOT.meId,SID=BOOT.sid;
@@ -1269,6 +1269,26 @@ ACT.subasg=d=>{gate();const s=D.subjects.find(x=>x.id===d.id);if(!hasTeachers())
 ACT.editsub=d=>{const c=D.subjects.find(x=>x.id===d.id);formModal('Edit subject',subForm2(c,false),'Save',async v=>{const nm=v.name.trim();if(!nm)throw new Error('Enter the subject name.');if(subjects().some(x=>x.id!==c.id&&x.name.toLowerCase()===nm.toLowerCase()))throw new Error('This subject already exists.');Object.assign(c,{name:nm,code:v.code});log('UPDATE','subjects',null,{name:nm});save();closeModal(true);refresh()})};
 {const _ps=PAGES.subjects;PAGES.subjects=(p,q)=>{const r=_ps(p,q);return raw(r.s.replace('<div class="pa">','<div class="pa"><button class="btn sm" data-act="levels">Levels</button> '))}}
 }
+/* ===== Student login accounts (created by the school admin) ===== */
+{
+const gp=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ',b='abcdefghijkmnopqrstuvwxyz',c='23456789',s='!@#$%&*?',all=a+b+c,rn=n=>{const x=new Uint32Array(n);crypto.getRandomValues(x);return x},pk=(set,x)=>set[x%set.length];let o=[pk(a,rn(1)[0]),pk(b,rn(1)[0]),pk(c,rn(1)[0]),pk(s,rn(1)[0])];rn(10).forEach(x=>o.push(pk(all,x)));const z=rn(o.length);return o.map((v,i)=>[v,z[i]]).sort((p,q)=>p[1]-q[1]).map(v=>v[0]).join('')};
+const _ps=PAGES.student;
+PAGES.student=p=>{const r=_ps(p);const s=(D.students||[]).find(x=>x.id===p[0]);if(!s||!isAdm()||!r||!r.s)return r;
+ const has=s.user_id?`<button class="btn sm" data-act="stacct" data-id="${s.id}">🔑 Login account</button>`:`<button class="btn sm pri" data-act="stacct" data-id="${s.id}">🔑 Create login account</button>`;
+ return raw(r.s.replace('<div class="pa">','<div class="pa">'+has+' '))};
+ACT.stacct=d=>{gate();const s=D.students.find(x=>x.id===d.id);if(!s)return;
+ if(s.user_id){const m=(D.memberships||[]).find(x=>x.user_id===s.user_id&&x.role==='student');
+  return modal('Login account · '+s.full_name,html`<p>This student has a login account.</p><div class="card" style="padding:12px;margin:10px 0"><div><b>Email:</b> ${emailOf(s.user_id)}</div><div><b>Status:</b> ${m&&m.suspended?'suspended':'active'}</div></div><p class="muted">The student signs in at gesomp.com/login and sees their own timetable, homework, attendance, results and fees only. If they forget the password, ask GESOMP support or the school owner to reset it.</p><div class="fa">${m?(m.suspended?wbtn('Reactivate','msus',m.id+'|0','pri'):wbtn('Suspend','msus',m.id+'|1','danger')):''} ${wbtn('Unlink account','stunlink',s.id,'danger')}</div>`)}
+ formModal('Create login account · '+s.full_name,html`<div class="grid2">${field('email','Email',{type:'email',required:1,full:1,ph:'student@example.com'})}${field('pw','Temporary password',{required:1,full:1,value:gp(),hint:'At least 12 characters. The student must choose a new password the first time they sign in.'})}</div><p><button type="button" class="btn sm" data-act="genpw">Generate another password</button></p>`,'Create account',async v=>{
+  const pw=String(v.pw||'');if(pw.length<12)throw new Error('The password must have at least 12 characters.');
+  const email=v.email.trim().toLowerCase(),r=await BOOT.fn('school-add-user',{school:SID,role:'student',name:s.full_name,email,password:pw,phone:s.guardian_phone||''});
+  if(!r.user_id)throw new Error('The account was created but could not be linked. Open this student again and try once more.');
+  await BOOT.rpc('os_link_student',{p_school:SID,p_student:s.id,p_user:r.user_id});
+  closeModal(true);try{await reloadAll(true)}catch(e){}
+  const card=r.created?html`<p>Account created and linked. Give these details to the student:</p><div class="card" style="padding:12px;margin:10px 0;direction:ltr"><div><b>Email:</b> ${email}</div><div><b>Temporary password:</b> <code>${pw}</code></div><div><b>Sign in at:</b> gesomp.com/login</div></div><p class="muted">The student chooses a new password at first sign-in. This password is shown only now; share it privately.</p><div class="fa"><button class="btn pri" data-act="copycode" data-id="${'GESOMP sign-in\nEmail: '+email+'\nTemporary password: '+pw+'\nSign in: https://gesomp.com/login'}">Copy details</button></div>`:html`<p>This email already had a GESOMP account. It was added to your school as a student and linked to ${s.full_name}. Their own password is unchanged.</p>`;
+  modal('Student account',card);toast('Account linked.');refresh()})};
+ACT.stunlink=async d=>{gate();const s=D.students.find(x=>x.id===d.id);if(!s||!confirm('Unlink this login account from '+s.full_name+'? They will no longer see this student’s data.'))return;await BOOT.rpc('os_unlink_student',{p_school:SID,p_student:s.id});closeModal(true);try{await reloadAll(true)}catch(e){}toast('Account unlinked.');refresh()};
+}
 var WAF=(function(){
  var U='https://hshjdzzffunixpkkgfmk.supabase.co',K='sb_publishable_2f69K8vTlRVo9BwcihUsLQ_yUk05i2N',B='support-files',MAX=10485760,cache={};
  var OKT=/^(image\/(jpeg|png|webp|gif)|application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|spreadsheetml\.sheet|presentationml\.presentation)|application\/vnd\.ms-excel|text\/plain|text\/csv)$/;
@@ -1408,14 +1428,14 @@ PAGES.dashboard=()=>{if(window.OS_PORTAL!=='accountant')return _dash();
  const s=S(),d=today(),m=d.slice(0,7),cur=cur_(),inv=invOf(),
   billed=inv.reduce((a,i)=>a+effTot(i),0),got=inv.reduce((a,i)=>a+paidOf(i),0),out=inv.reduce((a,i)=>a+Math.max(0,dueOf(i)),0),
   pays=col('fee_payments').slice().sort((a,b)=>String(b.paid_at||b.date||b.created_at||'').localeCompare(String(a.paid_at||a.date||a.created_at||''))),
-  pm=pays.filter(p=>String(p.paid_at||p.date||p.created_at||'').startsWith(m)).reduce((a,p)=>a+(+p.amount||0),0),
+  pm=pays.filter(p=>String(p.at||p.paid_at||p.date||p.created_at||'').startsWith(m)).reduce((a,p)=>a+(+p.amount||0),0),
   exp=(D.expenses||[]).filter(e=>e.school_id===SID&&String(e.date||'').startsWith(m)).reduce((a,e)=>a+(+e.amount||0),0),
   od=inv.filter(i=>invSt(i)==='overdue').sort((a,b)=>dueOf(b)-dueOf(a)),rate=billed?Math.round(got/billed*100):null,
   stu=id=>{const x=D.students.find(z=>z.id===id);return x?(x.name||x.full_name||((x.first_name||'')+' '+(x.last_name||'')).trim()):'—'};
  return html`${head(t('welcome')+', '+(me().name||me().email.split('@')[0]),s.name+' · '+(s.code||''),html`<a class="btn pri" href="#/fees">💳 Fees</a> <a class="btn" href="#/expenses">🧾 Expenses</a>`)}
  <div class="stats"><div class="st"><span>Collected this month</span><b>${pm}</b><small>${cur}</small></div><div class="st"><span>Expenses this month</span><b>${exp}</b><small>${cur}</small></div><div class="st"><span>Outstanding</span><b>${out}</b><small>${od.length} overdue invoice${od.length===1?'':'s'}</small></div><div class="st"><span>Collection rate</span><b>${rate==null?'—':rate+'%'}</b><small>${got} of ${billed} ${cur}</small></div></div>
  <div class="cols"><section class="card"><div class="sh"><h2>Overdue invoices</h2><a class="btn sm" href="#/fees?tab=invoices">All invoices</a></div>${od.length?tbl(['Student','Due','Balance'],od.slice(0,8).map(i=>[html`<b>${stu(i.student_id)}</b>`,fmtD(i.due),dueOf(i)+' '+cur]),''):html`<div class="empty">✅ No overdue invoices.</div>`}</section>
- <section class="card"><h2>Recent payments</h2>${pays.length?pays.slice(0,8).map(p=>{const i=inv.find(x=>x.id===p.invoice_id);return html`<div class="row"><span><b>${p.amount} ${cur}</b> <small class="muted">${i?stu(i.student_id):''}</small></span><small>${fmtD(String(p.paid_at||p.date||p.created_at||'').slice(0,10))}</small></div>`}):html`<div class="empty">No payments recorded yet.</div>`}</section></div>`};
+ <section class="card"><h2>Recent payments</h2>${pays.length?pays.slice(0,8).map(p=>{const i=inv.find(x=>x.id===p.invoice_id);return html`<div class="row"><span><b>${p.amount} ${cur}</b> <small class="muted">${i?stu(i.student_id):''}</small></span><small>${fmtD(String(p.at||p.paid_at||p.date||p.created_at||'').slice(0,10))}</small></div>`}):html`<div class="empty">No payments recorded yet.</div>`}</section></div>`};
 }
 /* ---------- boot ---------- */
 sessionStorage.getItem('sw8-own-start')||sessionStorage.setItem('sw8-own-start',now_());
