@@ -926,6 +926,7 @@
             <div class="form-group"><label for="mfaIn" class="field-label" data-t="mfaLabel"></label><input type="text" id="mfaIn" class="code-input" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="123456" dir="ltr"></div>
             <button type="submit" id="mfaBtn" class="submit-btn" data-t="mfaBtn"></button>
           </form>
+          <div class="switch-row"><button type="button" id="mfaBk"></button></div>
           <div class="switch-row"><button type="button" id="mfaOut" data-t="mfaCancel"></button></div>
         </section>
 
@@ -1277,13 +1278,25 @@ function aalOf(tk){try{return JSON.parse(atob(tk.split(".")[1].replace(/-/g,"+")
 function proceed(j){save(j,$("rememberMe").checked);var tk=j.access_token,meta=(j.user&&j.user.user_metadata)||{},nm=meta.full_name,ph=meta.phone;
    var patch=function(col,val){return val?api("/rest/v1/profiles?id=eq."+j.user.id+"&"+col+"=is.null",{method:"PATCH",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal"},body:JSON.stringify(Object.fromEntries([[col,String(val).slice(0,col==="phone"?40:120)]]))}).catch(function(){}):Promise.resolve()};
    return patch("full_name",nm).then(function(){return patch("phone",ph)}).then(function(){return afterLogin(tk,false,meta)})}
-$("mfaForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();var c=$("mfaIn").value.replace(/\s/g,"");if(!/^\d{6}$/.test(c)||!MF){msg(T("mfaBad"),"error");return}
+
+var BKT={en:["Use a backup code instead","Backup code","Enter one of your backup codes (like ABCD-EFGH).","Use the authenticator app instead","Backup code accepted. The authenticator was turned off. You can turn it on again in your Security settings.","That backup code is not correct."],
+ so:["Isticmaal koodh gurmad","Koodh gurmad","Geli mid ka mid ah koodhadhkaaga gurmad (sida ABCD-EFGH).","Isticmaal authenticator app","Koodhka gurmadka waa la aqbalay. Authenticator-ka waa la demiyay. Mar kale waad shidi kartaa Security settings.","Koodhkaas gurmad ma saxna."],
+ ar:["استخدم رمزًا احتياطيًا","رمز احتياطي","أدخل أحد رموزك الاحتياطية (مثل ABCD-EFGH).","استخدم تطبيق المصادقة","تم قبول الرمز الاحتياطي. تم إيقاف تطبيق المصادقة. يمكنك تفعيله مجددًا من إعدادات الأمان.","الرمز الاحتياطي غير صحيح."]};
+var BKMODE=false;
+function bkT(i){return (BKT[L()]||BKT.en)[i]}
+function bkUI(){var m=BKMODE;$("mfaBk").textContent=m?bkT(3):bkT(0);$("mfaIn").value="";$("mfaIn").maxLength=m?9:7;$("mfaIn").inputMode=m?"text":"numeric";$("mfaIn").placeholder=m?"ABCD-EFGH":"123456";$("mfaIn").setAttribute("dir","ltr");
+ var lb=document.querySelector('label[for="mfaIn"]');if(lb)lb.textContent=m?bkT(1):T("mfaLabel");var sb=document.querySelector("#vMfa .heading-wrap p");if(sb)sb.textContent=m?bkT(2):T("mfaSub")}
+$("mfaBk").addEventListener("click",function(){BKMODE=!BKMODE;clearMsg();bkUI()});
+$("mfaBk").textContent=bkT(0);
+$("mfaForm").addEventListener("submit",function(e){e.preventDefault();clearMsg();if(BKMODE&&MF){var bc=$("mfaIn").value.trim();if(bc.length<8){msg(bkT(5),"error");return}var bb=$("mfaBtn");bb.disabled=true;
+  api("/functions/v1/mfa-backup",{method:"POST",headers:{Authorization:"Bearer "+MF.j.access_token},body:JSON.stringify({action:"recover",code:bc})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&j&&j.ok){var nj=MF.j;MF=null;BKMODE=false;msg(bkT(4),"success");setTimeout(function(){proceed(nj)},1800)}else{msg((j&&j.error&&r.status===429)?j.error:bkT(5),"error")}})}).catch(function(){msg(T("net"),"error")}).then(function(){bb.disabled=false});return}
+var c=$("mfaIn").value.replace(/\s/g,"");if(!/^\d{6}$/.test(c)||!MF){msg(T("mfaBad"),"error");return}
  var b=$("mfaBtn");b.disabled=true;var H={Authorization:"Bearer "+MF.j.access_token};
  api("/auth/v1/factors/"+MF.fac.id+"/challenge",{method:"POST",headers:H,body:"{}"}).then(function(r){return r.ok?r.json():Promise.reject()})
  .then(function(ch){return api("/auth/v1/factors/"+MF.fac.id+"/verify",{method:"POST",headers:H,body:JSON.stringify({challenge_id:ch.id,code:c})})})
  .then(function(r){return r.ok?r.json():Promise.reject("bad")}).then(function(v){var nj={access_token:v.access_token,refresh_token:v.refresh_token,expires_at:v.expires_at||Math.floor(Date.now()/1000)+(v.expires_in||3600),user:MF.j.user};MF=null;return proceed(nj)})
  .catch(function(){msg(T("mfaBad"),"error")}).then(function(){b.disabled=false})});
-$("mfaOut").onclick=function(){MF=null;view("vIn")};
+$("mfaOut").onclick=function(){MF=null;BKMODE=false;bkUI();view("vIn")};
 function reqKind(v){return INVITE.indexOf(v)>=0?"invite":v}
 function applyType(){var v=$("upType").value;$("upMore").hidden=false;
  document.querySelectorAll("#upMore [data-for]").forEach(function(e){var f=e.getAttribute("data-for").split(" ");e.hidden=!(f.indexOf(v)>=0||(f.indexOf("invite")>=0&&INVITE.indexOf(v)>=0))});

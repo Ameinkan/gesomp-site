@@ -115,7 +115,7 @@ var VA=(function(){try{return new URLSearchParams(location.search).get("viewas")
 if(VA){BOOT.viewas=true;var ALLOW={os_load:1,my_profile:1,my_workspaces:1,card_list:1,card_history:1,school_page_get:1,faq_list:1,view_as_start:1};var _r=rpc,_rest=rest,_fn=fn;
  BOOT.rpc=function(n,a){if(n==="my_notifications")return Promise.resolve([]);if(!ALLOW[n])return Promise.reject(new Error("Read-only view: you are viewing this school as its admin."));return _r(n,a)};
  BOOT.rest=function(p,o){if(o&&o.method&&o.method!=="GET")return Promise.reject(new Error("Read-only view."));return _rest(p,o)};BOOT.fn=function(){return Promise.reject(new Error("Read-only view."))};}
-var STEPUP=["super_admin","sub_admin","company","school_owner"];
+var STEPUP=[]; /* the password re-check was removed: extra protection is now the optional 2FA */
 function needStep(){try{return STEPUP.indexOf(PORTAL)>=0&&!sessionStorage.getItem("gesomp_ok_"+PORTAL)}catch(e){return false}}
 function stepUp(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.94);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif";
  o.innerHTML='<form style="background:#fff;border-radius:14px;padding:22px;max-width:360px;width:100%;color:#111"><h2 style="margin:0 0 6px;font-size:18px">Confirm it is you</h2><p style="margin:0 0 12px;color:#555;font-size:14px">This portal needs your password again before it opens.</p><input type="password" autocomplete="current-password" placeholder="Password" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box"><p class="e" style="color:#b00020;font-size:13px;min-height:16px;margin:6px 0"></p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border:0;border-radius:8px;background:#1769aa;color:#fff;font-weight:700">Continue</button><button type="button" class="x" style="padding:10px;border:1px solid #ccc;border-radius:8px;background:#fff">Cancel</button></div></form>';
@@ -1577,6 +1577,48 @@ PAGES.dashboard=()=>{if(window.OS_PORTAL!=='accountant')return _dash();
  <div class="cols"><section class="card"><div class="sh"><h2>Overdue invoices</h2><a class="btn sm" href="#/fees?tab=invoices">All invoices</a></div>${od.length?tbl(['Student','Due','Balance'],od.slice(0,8).map(i=>[html`<b>${stu(i.student_id)}</b>`,fmtD(i.due),dueOf(i)+' '+cur]),''):html`<div class="empty">✅ No overdue invoices.</div>`}</section>
  <section class="card"><h2>Recent payments</h2>${pays.length?pays.slice(0,8).map(p=>{const i=inv.find(x=>x.id===p.invoice_id);return html`<div class="row"><span><b>${p.amount} ${cur}</b> <small class="muted">${i?stu(i.student_id):''}</small></span><small>${fmtD(String(p.at||p.paid_at||p.date||p.created_at||'').slice(0,10))}</small></div>`}):html`<div class="empty">No payments recorded yet.</div>`}</section></div>`};
 }
+
+/* ---------- optional 2FA (authenticator app + backup codes) on Profile > Security ---------- */
+(()=>{const prev=PAGES.profile;
+const tt=(en,so,ar)=>({so,ar}[['en','so','ar'][LI()]]||en);
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BK=(a)=>api('/functions/v1/mfa-backup',{method:'POST',body:JSON.stringify({action:a})}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||(j&&j.error))throw new Error((j&&j.error)||'Something went wrong.');return j}));
+const facs=()=>api('/auth/v1/user').then(parse).then(u=>((u&&u.factors)||[]).filter(f=>f.factor_type==='totp'));
+PAGES.profile=(p,q)=>{const r=prev(p,q);if((q.tab||'personal')!=='security'||!r||!r.html)return r;
+ const add='<section class="card" id="mfa2"><h2>'+esc(tt('Extra protection (2FA)','Ilaalin dheeraad ah (2FA)','حماية إضافية (2FA)'))+'</h2><div id="mfa2Box"><p class="muted">…</p></div></section>';
+ return{html:raw(r.html.s+add),bind:v=>{if(r.bind)r.bind(v);mount()}}};
+function mount(){const box=document.getElementById('mfa2Box');if(!box)return;
+ const fail=e=>toast((e&&e.message)||'Something went wrong.',1);
+ const B=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn '+(cls||'');b.textContent=txt;b.onclick=()=>{b.disabled=true;Promise.resolve(fn(b)).catch(fail).then(()=>{b.disabled=false})};return b};
+ const P=(txt,cls)=>{const d=document.createElement('p');d.className=cls||'muted';d.textContent=txt;return d};
+ const clearBox=()=>{box.textContent=''};
+ function showCodes(codes,done){clearBox();box.appendChild(P(tt('Your backup codes. Each one works once if you lose your phone. Save them somewhere safe. They are shown only now.','Koodhadhkaaga gurmad. Mid walba hal mar ayuu shaqeeyaa haddii telefoonkaagu lumo. Meel ammaan ah ku keydi. Hadda keliya ayaa la muujiyay.','رموزك الاحتياطية. كل رمز يعمل مرة واحدة إذا فقدت هاتفك. احفظها في مكان آمن. تظهر الآن فقط.'),''));
+  const pre=document.createElement('pre');pre.style.cssText='direction:ltr;user-select:all;background:var(--bg2,#f1f5f9);padding:12px;border-radius:10px;font-size:16px;line-height:1.7;columns:2';pre.textContent=codes.join('\n');box.appendChild(pre);
+  const fa=document.createElement('div');fa.className='fa';fa.style.justifyContent='flex-start';
+  fa.appendChild(B(tt('Copy','Koobiyee','نسخ'),'',()=>navigator.clipboard.writeText(codes.join('\n')).then(()=>toast(tt('Copied.','La koobiyeeyay.','تم النسخ.')))));
+  fa.appendChild(B(tt('I saved them','Waan keydiyay','حفظتها'),'pri',()=>{draw()}));box.appendChild(fa)}
+ function enroll(fs){clearBox();box.appendChild(P('…'));
+  return Promise.all(fs.filter(f=>f.status!=='verified').map(f=>api('/auth/v1/factors/'+f.id,{method:'DELETE'}).catch(()=>{}))).then(()=>api('/auth/v1/factors',{method:'POST',body:JSON.stringify({factor_type:'totp',friendly_name:'GESOMP '+Date.now(),issuer:'GESOMP'})}).then(parse)).then(f=>{
+   clearBox();box.appendChild(P(tt('1. Open Google Authenticator, Authy or Microsoft Authenticator. 2. Scan this code. 3. Type the 6-digit number.','1. Fur Google Authenticator, Authy ama Microsoft Authenticator. 2. Iskaan garee koodhkan. 3. Ku qor lambarka 6-ka ah.','1. افتح تطبيق المصادقة. 2. امسح هذا الرمز. 3. اكتب الرقم المكون من 6 أرقام.'),''));
+   const img=document.createElement('img');img.src=f.totp.qr_code;img.alt='QR';img.style.cssText='width:200px;height:200px;background:#fff;border-radius:10px;padding:6px';box.appendChild(img);
+   const k=document.createElement('p');k.innerHTML='<small>'+esc(tt('Or type the key','Ama qor furaha','أو اكتب المفتاح'))+': </small><code style="user-select:all;word-break:break-all;direction:ltr">'+esc(f.totp.secret)+'</code>';box.appendChild(k);
+   const inp=document.createElement('input');inp.inputMode='numeric';inp.maxLength=6;inp.autocomplete='one-time-code';inp.placeholder='123456';inp.style.cssText='width:100%;max-width:220px;padding:10px;font-size:18px;letter-spacing:4px;direction:ltr';box.appendChild(inp);
+   const fa=document.createElement('div');fa.className='fa';fa.style.justifyContent='flex-start';
+   fa.appendChild(B(tt('Verify and turn on','Hubi oo shid','تحقق وفعّل'),'pri',()=>api('/auth/v1/factors/'+f.id+'/challenge',{method:'POST',body:'{}'}).then(parse).then(ch=>api('/auth/v1/factors/'+f.id+'/verify',{method:'POST',body:JSON.stringify({challenge_id:ch.id,code:inp.value.replace(/\s/g,'')})}).then(parse)).then(j=>{
+     if(j&&j.access_token)saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)});
+     toast(tt('Two-step protection is on.','Ilaalinta 2-tallaabo waa shidan tahay.','تم تفعيل الحماية بخطوتين.'));return BK('generate').then(r=>showCodes(r.codes)).catch(()=>draw())}).catch(e=>{toast(tt('That code is not correct.','Koodhkaas ma saxna.','الرمز غير صحيح.'),1)})));
+   fa.appendChild(B(tt('Cancel','Jooji','إلغاء'),'',()=>{draw()}));box.appendChild(fa)})}
+ function draw(){clearBox();box.appendChild(P(tt('Optional. When on, you also type a 6-digit code from an authenticator app each time you sign in, on every GESOMP portal.','Ikhtiyaari. Marka la shido, waxaad kale geliysaa koodh 6-lambar ah oo ka imanaya authenticator app mar kasta oo aad gasho, portal kasta oo GESOMP ah.','اختياري. عند التفعيل تكتب أيضًا رمزًا من 6 أرقام من تطبيق المصادقة عند كل تسجيل دخول.')));
+  facs().then(fs=>{const ok=fs.filter(f=>f.status==='verified')[0];
+   if(!ok){box.appendChild(P(tt('Status: OFF','Xaalad: MID','الحالة: متوقف'),'chip warn'));const fa=document.createElement('div');fa.className='fa';fa.style.justifyContent='flex-start';fa.appendChild(B(tt('Turn on authenticator app','Shid authenticator app','تفعيل تطبيق المصادقة'),'pri',()=>enroll(fs)));box.appendChild(fa);return}
+   box.appendChild(P(tt('Status: ON','Xaalad: SHIDAN','الحالة: مفعّل'),'chip ok'));
+   BK('status').then(s=>{box.appendChild(P(tt('Backup codes left: ','Koodhadhka gurmad ee harsan: ','الرموز الاحتياطية المتبقية: ')+s.remaining));
+    const fa=document.createElement('div');fa.className='fa';fa.style.justifyContent='flex-start';
+    fa.appendChild(B(tt('Create new backup codes','Samee koodhadh gurmad cusub','إنشاء رموز احتياطية جديدة'),'',()=>BK('generate').then(r=>showCodes(r.codes))));
+    fa.appendChild(B(tt('Turn off 2FA','Dami 2FA','إيقاف 2FA'),'danger',()=>{if(!confirm(tt('Turn off two-step protection?','Ma damisaa ilaalinta 2-tallaabo?','إيقاف الحماية بخطوتين؟')))return;return api('/auth/v1/factors/'+ok.id,{method:'DELETE'}).then(parse).then(()=>{toast(tt('Turned off.','La demiyay.','تم الإيقاف.'));draw()})}));
+    box.appendChild(fa)}).catch(()=>{})}).catch(fail)}
+ draw()}
+})();
 /* ---------- boot ---------- */
 sessionStorage.getItem('sw8-own-start')||sessionStorage.setItem('sw8-own-start',now_());
 document.body.classList.toggle('cmp',prof().dens==='compact');applyTheme();applyLang();if(!navigator.onLine)$('#net').hidden=false;$('#logoI').src=LOGO;window.render=render;

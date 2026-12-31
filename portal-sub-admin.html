@@ -98,7 +98,7 @@ function refresh(){if(refreshing)return refreshing;var s=loadSession();if(!s||!s
  .then(function(r){return r.ok?r.json():Promise.reject(new Error("expired"))})
  .then(function(j){saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});return j.access_token})
  .then(function(x){refreshing=null;return x},function(e){refreshing=null;throw e});return refreshing}
-var STEPUP=["super_admin","sub_admin","company","school_owner"];
+var STEPUP=[]; /* the password re-check was removed: extra protection is now the optional 2FA */
 function needStep(){try{return STEPUP.indexOf(PORTAL)>=0&&!sessionStorage.getItem("gesomp_ok_"+PORTAL)}catch(e){return false}}
 function stepUp(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.94);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif";
  o.innerHTML='<form style="background:#fff;border-radius:14px;padding:22px;max-width:360px;width:100%;color:#111"><h2 style="margin:0 0 6px;font-size:18px">Confirm it is you</h2><p style="margin:0 0 12px;color:#555;font-size:14px">This portal needs your password again before it opens.</p><input type="password" autocomplete="current-password" placeholder="Password" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box"><p class="e" style="color:#b00020;font-size:13px;min-height:16px;margin:6px 0"></p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border:0;border-radius:8px;background:#1769aa;color:#fff;font-weight:700">Continue</button><button type="button" class="x" style="padding:10px;border:1px solid #ccc;border-radius:8px;background:#fff">Cancel</button></div></form>';
@@ -230,6 +230,16 @@ function accountPage(box){
  box.appendChild(card(t("a_pw"),h("div",{class:"pc-f"},field(t("a_curpw"),pc),field(t("a_pw1"),p1,t("a_pwr")),field(t("a_pw2"),p2),er,h("div",{class:"pc-mact"},go))));mfaCard(box)}
 
 /* ---------- two-step security (TOTP) ---------- */
+function tt3(en,so,ar){return LANG==="so"?so:LANG==="ar"?ar:en}
+function bkApi(a){return api("/functions/v1/mfa-backup",{method:"POST",body:JSON.stringify({action:a})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||(j&&j.error))throw new Error((j&&j.error)||"Something went wrong.");return j})})}
+function bkShow(holder,codes,again){clear(holder);holder.appendChild(h("p",{class:"pc-sub",text:tt3("Your backup codes. Each one works once if you lose your phone. Save them somewhere safe. They are shown only now.","Koodhadhkaaga gurmad. Mid walba hal mar ayuu shaqeeyaa haddii telefoonkaagu lumo. Meel ammaan ah ku keydi. Hadda keliya ayaa la muujiyay.","رموزك الاحتياطية. كل رمز يعمل مرة واحدة إذا فقدت هاتفك. احفظها في مكان آمن. تظهر الآن فقط.")}));
+ holder.appendChild(h("pre",{text:codes.join("\n"),style:"direction:ltr;user-select:all;padding:12px;border-radius:10px;font-size:16px;line-height:1.7;columns:2;background:rgba(127,127,127,.12)"}));
+ holder.appendChild(btn(tt3("Copy","Koobiyee","نسخ"),function(){try{navigator.clipboard.writeText(codes.join("\n"));toast(tt3("Copied.","La koobiyeeyay.","تم النسخ."),"ok")}catch(e){}}));
+ holder.appendChild(btn(tt3("I saved them","Waan keydiyay","حفظتها"),again,"pri"))}
+function bkBlock(holder,redraw){var b=h("div",{class:"pc-f",style:"margin-top:12px"});holder.appendChild(b);
+ bkApi("status").then(function(s){b.appendChild(h("p",{class:"pc-sub",text:tt3("Backup codes left: ","Koodhadhka gurmad ee harsan: ","الرموز الاحتياطية المتبقية: ")+s.remaining}));
+  b.appendChild(btn(tt3("Create new backup codes","Samee koodhadh gurmad cusub","إنشاء رموز احتياطية جديدة"),function(bt){busy(bt,bkApi("generate")).then(function(r){bkShow(holder,r.codes,redraw)}).catch(function(e){toast(errText(e),"err")})}))}).catch(function(){})}
+
 function aalNow(){var s=loadSession();try{return JSON.parse(atob(s.access_token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).aal||"aal1"}catch(e){return"aal1"}}
 function mfaList(){return api("/auth/v1/user").then(parse).then(function(u){return (u&&u.factors||[]).filter(function(f){return f.factor_type==="totp"})})}
 function mfaCard(box){
@@ -238,7 +248,7 @@ function mfaCard(box){
  function draw(){clear(holder);holder.appendChild(h("p",{class:"pc-sub",text:t("m_info")}));
   mfaList().then(function(fs){var ok=fs.filter(function(f){return f.status==="verified"})[0];
    if(ok){holder.appendChild(h("p",null,badge(t("m_on"),"ok")));
-    holder.appendChild(btn(t("m_disable"),function(b){ask(t("m_confirmoff")).then(function(y){if(!y)return;busy(b,api("/auth/v1/factors/"+ok.id,{method:"DELETE"}).then(parse)).then(function(){toast(t("m_gone"),"ok");draw()}).catch(er)})},"bad"))}
+    holder.appendChild(btn(t("m_disable"),function(b){ask(t("m_confirmoff")).then(function(y){if(!y)return;busy(b,api("/auth/v1/factors/"+ok.id,{method:"DELETE"}).then(parse)).then(function(){toast(t("m_gone"),"ok");draw()}).catch(er)})},"bad"));bkBlock(holder,draw)}
    else{holder.appendChild(h("p",null,badge(t("m_off"),"warn")));holder.appendChild(btn(t("m_enable"),function(b){enroll(b,fs)},"pri"))}}).catch(er)}
  function enroll(b,fs){var stale=fs.filter(function(f){return f.status!=="verified"});
   busy(b,Promise.all(stale.map(function(f){return api("/auth/v1/factors/"+f.id,{method:"DELETE"}).catch(function(){})})).then(function(){
@@ -250,7 +260,7 @@ function mfaCard(box){
    holder.appendChild(btn(t("m_verify"),function(b2){e2.textContent="";
     busy(b2,api("/auth/v1/factors/"+f.id+"/challenge",{method:"POST",body:"{}"}).then(parse).then(function(ch){
      return api("/auth/v1/factors/"+f.id+"/verify",{method:"POST",body:JSON.stringify({challenge_id:ch.id,code:code.value.replace(/\s/g,"")})}).then(parse)}))
-    .then(function(j){if(j&&j.access_token)saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)});toast(t("m_done"),"ok");draw()}).catch(function(){e2.textContent=t("m_bad")})},"pri"))}).catch(er)}
+    .then(function(j){if(j&&j.access_token)saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)});toast(t("m_done"),"ok");bkApi("generate").then(function(r){bkShow(holder,r.codes,draw)}).catch(function(){draw()})}).catch(function(){e2.textContent=t("m_bad")})},"pri"))}).catch(er)}
  draw()}
 /* ---------- notifications ---------- */
 var NOTIF=[];
