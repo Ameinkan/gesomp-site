@@ -1726,23 +1726,23 @@ const stu=id=>(OWN?(D.students||[]):studs(true)).find(x=>x.id===id);
 ACT.odtr=d=>{const s=stu(d.id);if(s)preview('Academic transcript · '+s.full_name,transcriptHtml(s))};
 ACT.odfs=d=>{const s=stu(d.id);if(s)preview('Fee statement · '+s.full_name,statementHtml(s))};
 OSKIT.allow('odtr','odfs','odprint','odpick');
-const CAN_TR=['school_admin','school_owner','teacher','student','parent'].includes(PORTAL),CAN_FS=['school_admin','school_owner','accountant','student','parent'].includes(PORTAL);
+/* ---------- where each document lives (only where it fits) ----------
+   transcript : admin (student page + Report Cards) · student / parent (Report Cards page)
+   statement  : admin (student page + Fees > Invoices) · accountant (Fees > Invoices) · student / parent (Fees page)
+   nobody else: teachers and owners do not issue these documents, so they get no buttons. */
+const CAN_TR=['school_admin','student','parent'].includes(PORTAL),CAN_FS=['school_admin','accountant','student','parent'].includes(PORTAL);
 const btn=(a,id,l,c)=>'<button class="btn '+(c||'')+'" data-act="'+a+'" data-id="'+esc(id)+'">'+l+'</button>';
-/* student page (staff): two buttons */
-if(!OWN&&PAGES.student){const prev=PAGES.student;PAGES.student=p=>{const r=prev(p);const s=studs(true).find(x=>x.id===p[0]);if(!s||!r||!r.s)return r;const b=(CAN_TR?btn('odtr',s.id,'🎓 Academic transcript','sm'):'')+' '+(CAN_FS?btn('odfs',s.id,'🧾 Fee statement','sm'):'')+' ';return raw(r.s.replace('<div class="pa">','<div class="pa">'+b))}}
-/* documents page */
-const dTitle=['Transcript & statements','Natiijada & lacagaha','السجل الأكاديمي والرسوم'];
-OSKIT.page('studocs',{read:['admin','owner','accountant','teacher','student','parent'],write:['admin','owner','accountant','teacher','student','parent'],label:dTitle,nav:[OWN?'academics':'insights','📄']});
-const KEY='gesomp_kid';
-PAGES.studocs=()=>{let list=OWN?(D.students||[]):studs(true).sort((a,b)=>a.full_name.localeCompare(b.full_name));
- if(PORTAL==='teacher')list=list.filter(s=>true);
- if(!list.length)return html`${head(t('studocs'),'')}<section class="card"><div class="empty">No student records yet.</div></section>`;
- let cur=null;try{cur=sessionStorage.getItem(KEY)}catch(e){}if(!list.some(s=>s.id===cur))cur=list[0].id;
- const kids=OWN&&list.length>1?raw('<div class="tabs">'+list.map(s=>'<a href="#" class="'+(s.id===cur?'on':'')+'" data-act="odpick" data-id="'+esc(s.id)+'">'+esc((s.full_name||'').split(' ')[0])+'</a>').join('')+'</div>'):'';
- const picker=OWN?'':raw('<div class="tb"><select id="odsel">'+list.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===cur?' selected':'')+'>'+esc(s.full_name)+' · '+esc(s.admission_no||'')+' · '+esc(clsName(s.class_id))+'</option>').join('')+'</select></div>');
- const s=list.find(x=>x.id===cur);
- return{html:html`${head(t('studocs'),OWN?s.full_name+' · '+clsName(s.class_id):'Print or save official documents with the school logo and details.')}${kids}<section class="card">${picker}<div class="row"><span><b>🎓 Academic transcript</b><br><small class="muted">${OWN?'Released results only.':'All recorded results, by term.'}</small></span>${CAN_TR?raw(btn('odtr',cur,'View / Download','pri')):''}</div><div class="row"><span><b>🧾 Fee statement</b><br><small class="muted">Fees billed, payments received and balance.</small></span>${CAN_FS?raw(btn('odfs',cur,'View / Download','pri')):''}</div></section>`,bind:()=>{const sel=document.getElementById('odsel');if(sel)sel.onchange=()=>{try{sessionStorage.setItem(KEY,sel.value)}catch(e){}refresh()}}}};
-ACT.odpick=d=>{try{sessionStorage.setItem(KEY,d.id)}catch(e){}refresh()};
+const inject=(r,fn)=>{if(!r)return r;if(r.html&&r.html.s!=null)return Object.assign({},r,{html:raw(fn(r.html.s))});if(r.s!=null)return raw(fn(r.s));return r};
+const kidId=()=>{let k=null;try{k=sessionStorage.getItem('gesomp_kid')}catch(e){}const l=D.students||[];return (l.find(x=>x.id===k)||l[0]||{}).id};
+/* admin: student page */
+if(PORTAL==='school_admin'&&PAGES.student){const prev=PAGES.student;PAGES.student=p=>{const r=prev(p);const s=studs(true).find(x=>x.id===p[0]);if(!s)return r;return inject(r,h=>h.replace('<div class="pa">','<div class="pa">'+btn('odtr',s.id,'🎓 Academic transcript','sm')+' '+btn('odfs',s.id,'🧾 Fee statement','sm')+' '))}}
+/* admin: Report Cards page, a Transcript button next to each student */
+if(PORTAL==='school_admin'&&PAGES.reportcards){const prev=PAGES.reportcards;PAGES.reportcards=(p,q)=>inject(prev(p,q),h=>h.replace(/(<button class="btn sm"[^>]*data-act="card"[^>]*data-id="([^|"]+)\|[^"]*"[^>]*>View \/ print<\/button>)/g,(m,a,sid)=>a+' '+btn('odtr',sid,'Transcript','sm')))}
+/* admin + accountant: Fees > Invoices, a Statement button on each invoice row */
+if((PORTAL==='school_admin'||PORTAL==='accountant')&&PAGES.fees){const prev=PAGES.fees;PAGES.fees=(p,q)=>{const r=prev(p,q);if((q.tab||'summary')!=='invoices')return r;const sid=id=>(invOf().find(x=>x.id===id)||{}).student_id;return inject(r,h=>h.replace(/(<button[^>]*data-act="(?:paynow|receipts)"[^>]*data-id="([^"]+)"[^>]*>[^<]*<\/button>)/g,(m,a,id)=>sid(id)?a+' '+btn('odfs',sid(id),'Statement','sm'):a))}}
+/* student + parent: Report Cards page gets the transcript, Fees page gets the statement */
+if(OWN&&PAGES.reportcards){const prev=PAGES.reportcards;PAGES.reportcards=(p,q)=>inject(prev(p,q),h=>h+'<section class="card"><div class="row"><span><b>🎓 Academic transcript</b><br><small class="muted">All released results, by term, with the school logo.</small></span>'+btn('odtr',kidId(),'View / Download','pri')+'</div></section>')}
+if(OWN&&PAGES.myfees){const prev=PAGES.myfees;PAGES.myfees=(p,q)=>inject(prev(p,q),h=>h+'<section class="card"><div class="row"><span><b>🧾 Fee statement</b><br><small class="muted">Fees billed, payments received and balance.</small></span>'+btn('odfs',kidId(),'View / Download','pri')+'</div></section>')}
 })();
 /* ---------- boot ---------- */
 sessionStorage.getItem('sw8-own-start')||sessionStorage.setItem('sw8-own-start',now_());
