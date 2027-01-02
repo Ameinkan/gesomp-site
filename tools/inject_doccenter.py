@@ -17,6 +17,11 @@ for p in PORTALS:
     if 'OWN||!!window.__odRel' not in h:
         a='const T=terms(s,OWN),'; assert h.count(a)==1,p
         h=h.replace(a,'const T=terms(s,OWN||!!window.__odRel),')
+    if 'lab.code' not in h:
+        a="function header(title,sub){const s=S(),b=brand(),"; assert h.count(a)==1,p
+        h=h.replace(a,"function header(title,sub,lab){lab=lab||{};const s=S(),b=brand(),")
+        a="s.code?'School code: '+esc(s.code):'','Reg. no: '+esc(s.reg_no||b.regno||'not set')"; assert h.count(a)==1,p
+        h=h.replace(a,"s.code?esc(lab.code||'School code')+': '+esc(s.code):'',esc(lab.reg||'Reg. no')+': '+esc(s.reg_no||b.regno||'not set')")
     # 2) the module
     if BEGIN in h:
         i=h.index(BEGIN); j=h.index(END)+len(END); h=h[:i]+SRC+h[j:]
