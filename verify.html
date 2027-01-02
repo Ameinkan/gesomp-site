@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light"><head><script>if(location.protocol==="http:"&&!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verify an ID card | GESOMP</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Check that a school ID card is real."><meta name="theme-color" content="#1d4ed8"><meta name="color-scheme" content="light dark">
+<title>Verify an ID card or document | GESOMP</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Check that a school ID card is real."><meta name="theme-color" content="#1d4ed8"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("gesomp_theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
 <style>
@@ -42,11 +42,23 @@ function bind(){var f=document.getElementById("f");if(f)f.onsubmit=function(e){e
 function fmtD(d){try{return new Date(d).toLocaleDateString(lang==="so"?"en-GB":lang,{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}}
 var ST={valid:["ok","✓"],expired:["warn","!"],cancelled:["bad","✕"],lost:["bad","✕"],replaced:["gr","↻"],inactive:["gr","–"],school_inactive:["gr","–"],nf:["gr","?"],limit:["warn","!"],err:["warn","!"]};
 function banner(k){var s=ST[k]||ST.err;return '<div class="banner '+s[0]+'"><div class="ic">'+s[1]+'</div><div><b>'+E(t(k))+'</b><small>'+E(t(k+"s"))+'</small></div></div>'}
-function run(){var c=qs("c");if(!c){app.innerHTML=form();bind();return}
+
+(function(){var X={en:{dvalid:"Valid document",dvalids:"This document was issued by the school and is valid.",drevoked:"Document cancelled",drevokeds:"Do not accept this document.",doc:"Document",issued:"Issued on",studentn:"Student",enter2:"Enter the code printed on the card or document",title2:"Verify an ID card or document"},
+so:{dvalid:"Warqad sax ah",dvalids:"Warqaddan dugsigu wuu bixiyay oo way shaqeysaa.",drevoked:"Warqadda waa la joojiyay",drevokeds:"Ha aqbalin warqaddan.",doc:"Warqad",issued:"La bixiyay",studentn:"Arday",enter2:"Geli koodhka ku qoran kaarka ama warqadda",title2:"Hubi kaarka ama warqadda"},
+ar:{dvalid:"وثيقة صالحة",dvalids:"صدرت هذه الوثيقة عن المدرسة وهي صالحة.",drevoked:"وثيقة ملغاة",drevokeds:"لا تقبل هذه الوثيقة.",doc:"الوثيقة",issued:"تاريخ الإصدار",studentn:"الطالب",enter2:"أدخل الرمز المطبوع على البطاقة أو الوثيقة",title2:"تحقق من بطاقة أو وثيقة"}};
+for(var l in X){for(var k in X[l])T[l][k]=X[l][k];T[l].title=X[l].title2;T[l].enter=X[l].enter2}
+ST.dvalid=["ok","✓"];ST.drevoked=["bad","✕"];})();
+function docRun(c,first){rpc("doc_verify_public",{p_code:c}).then(function(r){var h;
+ if(r.limit)h='<div class="card">'+banner("limit")+'</div>';
+ else if(!r.found)h='<div class="card">'+banner("nf")+'</div>';
+ else{var s=r.school||{},k=r.state==="valid"?"dvalid":r.state==="revoked"?"drevoked":"school_inactive";
+  h='<div class="card">'+banner(k)+'<div class="body"><h1 style="margin:0 0 8px">'+E(r.title||"")+'</h1><dl>'+(r.student?'<dt>'+E(t("studentn"))+'</dt><dd>'+E(r.student)+'</dd>':'')+'<dt>'+E(t("issued"))+'</dt><dd>'+E(fmtD(r.issued_at))+'</dd></dl></div><div class="sch"><div><small>'+E(t("school"))+'</small><b>'+E(s.name||"")+'</b><small>'+E([s.city,s.country].filter(Boolean).join(", "))+'</small></div><div>'+(s.verified?'<span class="vb">✓ '+E(t("verified"))+'</span>':'')+'</div></div></div>'}
+ h+='<div class="row"><a class="btn alt" href="/verify">'+E(t("again"))+'</a></div>';app.innerHTML=h}).catch(function(){app.innerHTML='<div class="card">'+banner("err")+'</div>'})}
+function run(){var d=qs("d");if(d){app.innerHTML='<div class="spin">'+E(t("checking"))+'</div>';docRun(d);return}var c=qs("c");if(!c){app.innerHTML=form();bind();return}
  app.innerHTML='<div class="spin">'+E(t("checking"))+'</div>';
  rpc("card_verify",{p_code:c}).then(function(r){var h;
   if(r.limit)h='<div class="card">'+banner("limit")+'</div>';
-  else if(!r.found)h='<div class="card">'+banner("nf")+'</div>';
+  else if(!r.found){docRun(c,1);return}
   else{var s=r.school||{},st=r.state;h='<div class="card">'+banner(st);
    if(r.name){var ini=(r.name||"?").trim().split(/\s+/).slice(0,2).map(function(x){return x[0]}).join("").toUpperCase();
     h+='<div class="body"><div class="person">'+(r.photo?'<img class="ph" alt="" src="'+E(r.photo)+'">':'<div class="ph">'+E(ini)+'</div>')+'<div><h1>'+E(r.name)+'</h1><div class="r">'+E(r.kind==="student"?t("student"):r.role||"")+'</div></div></div><dl><dt>'+E(t("id"))+'</dt><dd>'+E(r.id_no||"—")+'</dd>'+(r.class?'<dt>'+E(t("cls"))+'</dt><dd>'+E(r.class)+'</dd>':'')+(r.kind==="staff"&&r.role?'<dt>'+E(t("role"))+'</dt><dd>'+E(r.role)+'</dd>':'')+(r.valid_until?'<dt>'+E(t("until"))+'</dt><dd>'+E(fmtD(r.valid_until))+'</dd>':'')+'</dl></div>'}
